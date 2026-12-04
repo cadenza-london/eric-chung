@@ -429,14 +429,16 @@ body{font-size:17px}
   <h1><span class="hl-pink">Not sure where to start?</span> Talk it through <span class="hl-mari">with Eric</span></h1>
   <p>A relaxed chat about lessons, exams and goals, for children and adults. Eric will suggest the lessons or course that suit you best.</p>
   <div class="chips"><span>Free, no commitment</span><span>Weekdays 11am to 3pm</span><span>English · Cantonese · Mandarin</span></div>
+  <p class="prep">To hold your time we save your card with Stripe. Nothing is charged: we only charge £10 if you miss the call without cancelling at least 24 hours before.</p>
   <div class="meet"><img src="/sight-reading-club/eric-chung.jpg" alt="Eric Chung"><div><b>Eric Chung</b><span>Headteacher of Cadenza London Music Academy. He’ll listen, answer your questions and suggest the best next step.</span></div></div>
 </section>
 
 <main class="stage" id="stage">
   <section class="step on" id="s1">
     <h2>What would you like to talk about?</h2>
-    <p class="lead">Pick the closest. You can tell Eric more later.</p>
-    <div class="topics" id="topics"></div>
+    <p class="lead">Pick the closest. You’ll tell Eric your questions in step 3.</p>
+    <div class="fld" id="wTopic"><label for="fTopic">Topic</label><select class="sel" id="fTopic" onchange="pickTopic(this.value)"><option value="">Choose a lesson or course…</option></select></div>
+    <div class="fld" id="wLevel"><label for="fLevel">Current level</label><select class="sel" id="fLevel" onchange="pickLevel(this.value)"><option value="">Choose a level…</option></select></div>
     <p class="err" id="err1" role="alert" aria-live="polite"></p>
   </section>
 
@@ -458,16 +460,26 @@ body{font-size:17px}
 
   <section class="step" id="s3">
     <h2>Your details</h2>
-    <p class="lead">We’ll email your Zoom link straight away.</p>
+    <p class="lead">Next you’ll save a card with Stripe (nothing is charged), then we email your Zoom link straight away.</p>
     <div class="fld" id="wName"><label for="fName">Your name</label><input id="fName" placeholder="e.g. Sarah Lee" autocomplete="name"></div>
     <div class="fld" id="wEmail"><label for="fEmail">Email</label><input id="fEmail" type="email" placeholder="you@example.com" autocomplete="email" inputmode="email"></div>
     <div class="fld"><label for="fPhone">Phone or WhatsApp <i>· optional</i></label><input id="fPhone" type="tel" placeholder="e.g. 07123 456789" autocomplete="tel" inputmode="tel"></div>
     <div class="fld"><label for="fStudent">Student’s name <i>· optional, if it’s not you</i></label><input id="fStudent" placeholder="e.g. Emily, age 8" autocomplete="off"></div>
-    <div class="fld"><label for="fLevel">Current level <i>· optional</i></label><input id="fLevel" placeholder="e.g. Beginner, Grade 4, Diploma" autocomplete="off"></div>
-    <div class="fld"><label for="fNotes">What would you like to ask Eric? <i>· optional</i></label><textarea id="fNotes" rows="3" placeholder="Exam plans, pieces, how often to have lessons, online or in person…"></textarea></div>
+    <div class="fld" id="wNotes"><label for="fNotes">What would you like to ask Eric?</label><textarea id="fNotes" rows="3" placeholder="e.g. Is Ava ready for Grade 6? How often should she have lessons? Online or in person?"></textarea></div>
     <input class="hp" id="fWebsite" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="review" id="review" style="margin-top:6px"></div>
+    <div class="note" style="margin-top:14px">💳 <b>Free, with a card to hold your time.</b> Nothing is charged now. We only charge <b>£10</b> if you miss the call without cancelling at least 24 hours before. You can cancel free from your confirmation email.</div>
     <p class="err" id="err3" role="alert" aria-live="polite"></p>
+  </section>
+
+  <section class="step" id="s5">
+    <div class="done">
+      <div class="ring" id="cxRing"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></div>
+      <h2 id="cxH">Cancel your consultation?</h2>
+      <p class="lead" id="cxLead">Loading your booking…</p>
+      <div class="card" id="cxCard" hidden><div class="when" id="cxWhen"></div><div class="what" id="cxWhat"></div></div>
+      <div id="cxActs" style="margin-top:18px"></div>
+    </div>
   </section>
 
   <section class="step" id="s4">
@@ -499,14 +511,15 @@ var API = 'https://cadenza-consult.jessiemovement.workers.dev';
 var RULES = { from: 11*60, to: 15*60, len: 20, step: 20, minDays: 1, maxDays: 28 };   /* keep in step with the worker */
 var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 var DAYS_L = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+/* the lessons and courses Eric teaches (keep in step with TOPICS in the worker) */
 var TOPICS = [
-  { id:'piano', icon:'🎹', name:'Piano lessons' }, { id:'violin', icon:'🎻', name:'Violin lessons' },
-  { id:'singing', icon:'🎤', name:'Classical vocal' }, { id:'theory', icon:'📘', name:'Music theory' },
-  { id:'aural', icon:'👂', name:'Aural training' }, { id:'exam', icon:'📝', name:'Exams (ABRSM / Trinity)' },
-  { id:'accomp', icon:'🎼', name:'Accompaniment' }, { id:'aptitude', icon:'🎯', name:'Music aptitude test' },
-  { id:'interview', icon:'🎓', name:'Conservatoire interview' }, { id:'pop', icon:'🎛️', name:'Pop music production' },
-  { id:'other', icon:'💬', name:'Something else' }
+  { id:'piano', name:'Piano lessons' }, { id:'violin', name:'Violin lessons' }, { id:'singing', name:'Classical vocal lessons' },
+  { id:'theory', name:'Music theory' }, { id:'aural', name:'Aural training' }, { id:'accomp', name:'Accompaniment' },
+  { id:'aptitude', name:'Music aptitude test prep' }, { id:'interview', name:'Conservatoire interview coaching' },
+  { id:'examready', name:'Digital Exam Ready Course' }, { id:'feedback', name:'Video Feedback (Online Coaching)' }, { id:'other', name:'Something else' }
 ];
+var LEVELS = ['Complete beginner', 'Initial · Grade 1 to 3', 'Grade 4', 'Grade 5', 'Grade 6 to 7', 'Grade 8', 'Diploma', 'Conservatoire or above', 'Adult returning to music', 'Not sure'];
+var level = '';
 var step = 1, topic = null, avail = null, taken = [], pickDate = null, pickStart = null, calM = null, calY = null, sending = false, db = null;
 function $(id){ return document.getElementById(id); }
 function esc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -536,9 +549,11 @@ function hasFree(k){ return startsFor(k).length > 0; }
 
 /* step 1 */
 function drawTopics(){
-  $('topics').innerHTML = TOPICS.map(function(t){ return '<button type="button" class="topic' + (topic === t.id ? ' on' : '') + '" aria-pressed="' + (topic === t.id) + '" onclick="pickTopic(\'' + t.id + '\')"><span class="ic">' + t.icon + '</span>' + esc(t.name) + '</button>'; }).join('');
+  $('fTopic').innerHTML = '<option value="">Choose a lesson or course…</option>' + TOPICS.map(function(t){ return '<option value="' + t.id + '"' + (topic === t.id ? ' selected' : '') + '>' + esc(t.name) + '</option>'; }).join('');
+  $('fLevel').innerHTML = '<option value="">Choose a level…</option>' + LEVELS.map(function(l){ return '<option' + (level === l ? ' selected' : '') + '>' + esc(l) + '</option>'; }).join('');
 }
-function pickTopic(id){ topic = id; $('err1').textContent = ''; drawTopics(); drawDock(); }
+function pickTopic(id){ topic = id || null; $('wTopic').classList.remove('bad'); $('err1').textContent = ''; drawDock(); }
+function pickLevel(v){ level = v || ''; $('wLevel').classList.remove('bad'); $('err1').textContent = ''; drawDock(); }
 
 /* step 2 */
 function moveMonth(n){ var d = new Date(calY, calM + n, 1); calM = d.getMonth(); calY = d.getFullYear(); drawCal(); }
@@ -576,30 +591,31 @@ function whenLong(){ var d = new Date(pickDate + 'T12:00:00Z'); return DAYS_L[d.
 /* step 3 */
 function topicName(){ var t = TOPICS.find(function(x){ return x.id === topic; }); return t ? t.name : ''; }
 function drawReview(){
-  $('review').innerHTML = '<div class="row"><span class="l">WHEN</span><span class="v">' + esc(whenText()) + ' (20 min)</span></div><div class="row"><span class="l">ABOUT</span><span class="v">' + esc(topicName()) + '</span></div><div class="row"><span class="l">WHERE</span><span class="v">Zoom · link sent by email</span></div>';
+  $('review').innerHTML = '<div class="row"><span class="l">WHEN</span><span class="v">' + esc(whenText()) + ' (20 min)</span></div><div class="row"><span class="l">ABOUT</span><span class="v">' + esc(topicName()) + ' · ' + esc(level) + '</span></div><div class="row"><span class="l">WHERE</span><span class="v">Zoom · link sent by email</span></div>';
 }
 function validDetails(show){
-  var name = $('fName').value.trim(), email = $('fEmail').value.trim(), eOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  if(show){ $('wName').classList.toggle('bad', !name); $('wEmail').classList.toggle('bad', !eOk); $('err3').textContent = !name ? 'Please tell us your name.' : !eOk ? 'Please enter a valid email so we can send your Zoom link.' : ''; }
-  return !!name && eOk;
+  var name = $('fName').value.trim(), email = $('fEmail').value.trim(), eOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email), qOk = $('fNotes').value.trim().length >= 3;
+  if(show){ $('wName').classList.toggle('bad', !name); $('wEmail').classList.toggle('bad', !eOk); $('wNotes').classList.toggle('bad', !qOk); $('err3').textContent = !name ? 'Please tell us your name.' : !eOk ? 'Please enter a valid email so we can send your Zoom link.' : !qOk ? 'Please tell Eric what you’d like to ask.' : ''; }
+  return !!name && eOk && qOk;
 }
-['fName','fEmail'].forEach(function(id){ $(id).addEventListener('input', function(){ $('w' + id.slice(1)).classList.remove('bad'); $('err3').textContent = ''; drawDock(); }); });
+['fName','fEmail','fNotes'].forEach(function(id){ $(id).addEventListener('input', function(){ $('w' + id.slice(1)).classList.remove('bad'); $('err3').textContent = ''; drawDock(); }); });
 
 /* navigation */
-function canNext(){ return step === 1 ? !!topic : step === 2 ? !!(pickDate && pickStart != null) : step === 3 ? validDetails(false) : false; }
+function canNext(){ return step === 1 ? !!(topic && level) : step === 2 ? !!(pickDate && pickStart != null) : step === 3 ? validDetails(false) : false; }
 function go(n){
-  if(n > 0 && step === 1 && !topic){ $('err1').textContent = 'Please choose what you’d like to talk about.'; return; }
+  if(n > 0 && step === 1 && !(topic && level)){ $('wTopic').classList.toggle('bad', !topic); $('wLevel').classList.toggle('bad', !level); $('err1').textContent = !topic ? 'Please choose what you’d like to talk about.' : 'Please choose the current level.'; return; }
   if(n > 0 && step === 3){ if(!validDetails(true)) return; return book(); }
   var to = step + n; if(to < 1 || to > 3) return; step = to; show(n < 0);
 }
 function show(back){
-  for(var i = 1; i <= 4; i++) $('s' + i).classList.remove('on','back');
+  for(var i = 1; i <= 5; i++) $('s' + i).classList.remove('on','back');
   var cur = $('s' + step); if(back) cur.classList.add('back'); void cur.offsetWidth; cur.classList.add('on');
   $('stepLbl').innerHTML = step <= 3 ? 'STEP <b>' + step + '</b> OF 3' : '<b>DONE</b>';
   $('barFill').style.width = (step <= 3 ? step * 33.4 : 100) + '%';
   $('hero').style.display = step === 1 ? '' : 'none';
-  $('dock').classList.toggle('hide', step === 4);
+  $('dock').classList.toggle('hide', step >= 4);
   $('backBtn').style.display = step > 1 && step < 4 ? '' : 'none';
+  if(step >= 4) $('hero').style.display = 'none';
   if(step === 2) drawCal();
   if(step === 3) drawReview();
   drawDock();
@@ -608,7 +624,7 @@ function show(back){
 function drawDock(){
   var nb = $('nextBtn'), arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   nb.disabled = sending || (step !== 1 && !canNext()); nb.classList.toggle('dim', step === 1 && !canNext());
-  nb.innerHTML = step === 3 ? (sending ? '<span class="spin"></span> Booking' : 'Book my free call ' + arrow) : 'Continue ' + arrow;
+  nb.innerHTML = step === 3 ? (sending ? '<span class="spin"></span> Opening Stripe' : 'Save card &amp; book ' + arrow) : 'Continue ' + arrow;
   $('dockSum').innerHTML = '<b>Free consultation · 20 min</b>' + esc(whenText() || (step === 2 ? 'Choose a date and time' : topic ? topicName() : 'Choose a topic to begin'));
 }
 
@@ -620,38 +636,86 @@ function calLinks(r){
     '<a target="_blank" rel="noopener" href="https://outlook.live.com/calendar/0/deeplink/compose?subject=' + encodeURIComponent('Consultation with Eric (Cadenza London)') + '&startdt=' + st.toISOString() + '&enddt=' + en.toISOString() + '&body=' + encodeURIComponent(details) + '&location=' + encodeURIComponent(r.zoom ? r.zoom.url : 'Zoom') + '">+ Outlook</a>';
 }
 function slotUtcIso(k, m){ /* UK time → UTC */ var noon = new Date(k + 'T12:00:00Z'), off = 0; try{ var p = new Intl.DateTimeFormat('en-GB', { timeZone:'Europe/London', timeZoneName:'shortOffset' }).formatToParts(noon).find(function(x){ return x.type === 'timeZoneName'; }).value; off = Number((p.match(/[+-]\d+/) || ['0'])[0]); }catch(e){} return new Date(Date.parse(k + 'T' + m2t(m) + ':00Z') - off * 3600e3).toISOString(); }
+var PEND = 'cadenzaConsultDraft';
+function draft(){ return { topic:topic, level:level, pickDate:pickDate, pickStart:pickStart, name:$('fName').value, email:$('fEmail').value, phone:$('fPhone').value, student:$('fStudent').value, notes:$('fNotes').value }; }
+function restore(d){ if(!d) return; topic = d.topic || null; level = d.level || ''; pickDate = d.pickDate || null; pickStart = d.pickStart == null ? null : d.pickStart; ['name','email','phone','student','notes'].forEach(function(k){ var el = $('f' + k.charAt(0).toUpperCase() + k.slice(1)); if(el && d[k] != null) el.value = d[k]; }); drawTopics(); }
 function book(){
   if(sending) return; sending = true; drawDock(); $('err3').textContent = '';
-  var body = { date:pickDate, start:pickStart, topic:topic, name:$('fName').value.trim(), email:$('fEmail').value.trim(), phone:$('fPhone').value.trim(),
-    student:$('fStudent').value.trim(), level:$('fLevel').value.trim(), notes:$('fNotes').value.trim(), website:$('fWebsite').value };
-  var p = window.SANDBOX
-    ? new Promise(function(r){ setTimeout(function(){ r({ ok:true, id:'demo', zoom:{ url:'https://zoom.us/j/1234567890?pwd=demo', passcode:'cadenza' } }); }, 700); })
-    : fetch(API + '/api/book', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(body) }).then(function(r){ return r.json().then(function(j){ j._status = r.status; return j; }); });
+  var body = { date:pickDate, start:pickStart, topic:topic, level:level, name:$('fName').value.trim(), email:$('fEmail').value.trim(), phone:$('fPhone').value.trim(),
+    student:$('fStudent').value.trim(), notes:$('fNotes').value.trim(), website:$('fWebsite').value };
+  try{ sessionStorage.setItem(PEND, JSON.stringify(draft())); }catch(e){}
+  var p = window.SANDBOX ? new Promise(function(r){ setTimeout(function(){ r({ ok:true, url:'?cs=cs_demo' }); }, 600); })
+    : fetch(API + '/api/book', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(body) }).then(function(r){ return r.json(); });
   p.then(function(j){
+    if(j && j.ok && j.url){ $('nextBtn').innerHTML = '<span class="spin"></span> Opening Stripe'; location.href = j.url; return; }
     sending = false;
+    if(j && j.error === 'taken'){ taken.push(pickDate + ' ' + m2t(pickStart)); pickStart = null; step = 2; show(true); $('times').insertAdjacentHTML('afterbegin', '<p class="err" style="margin-bottom:10px">' + esc(j.message) + '</p>'); return; }
+    $('err3').textContent = (j && j.message) || 'Sorry, that didn’t go through. Please try again, or email music@cadenza-london.com.'; drawDock();
+  }).catch(function(){ sending = false; drawDock(); $('err3').textContent = 'Sorry, that didn’t go through. Please check your connection and try again.'; });
+}
+/* back from Stripe with the card saved: confirm, show the Zoom link */
+function confirmBooking(cs){
+  step = 4; show(false);
+  $('doneLead').textContent = 'Confirming your booking…'; $('doneWhen').textContent = '…';
+  var p = window.SANDBOX ? new Promise(function(r){ setTimeout(function(){ var d = {}; try{ d = JSON.parse(sessionStorage.getItem(PEND) || '{}'); }catch(e){}
+        r({ ok:true, date:d.pickDate, start:d.pickStart, zoom:{ url:'https://zoom.us/j/1234567890?pwd=demo', passcode:'cadenza' }, booking:{ name:d.name, email:d.email, phone:d.phone, student:d.student, level:d.level, topic:d.topic, notes:d.notes } }); }, 700); })
+    : fetch(API + '/api/confirm', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ cs:cs }) }).then(function(r){ return r.json(); });
+  p.then(function(j){
+    history.replaceState(null, '', location.pathname);
     if(!j || !j.ok){
-      if(j && j.error === 'taken'){ taken.push(pickDate + ' ' + m2t(pickStart)); pickStart = null; step = 2; show(true); $('times').insertAdjacentHTML('afterbegin', '<p class="err" style="margin-bottom:10px">' + esc(j.message) + '</p>'); return; }
-      $('err3').textContent = (j && j.message) || 'Sorry, that didn’t go through. Please try again, or email music@cadenza-london.com.'; drawDock(); return;
+      var d = null; try{ d = JSON.parse(sessionStorage.getItem(PEND) || 'null'); }catch(e){}
+      restore(d); step = j && j.error === 'taken' ? 2 : 3; if(j && j.error === 'taken' && d){ taken.push(d.pickDate + ' ' + m2t(d.pickStart)); pickStart = null; }
+      show(true); var m = (j && j.message) || 'We couldn’t confirm your booking. Please try again.';
+      if(step === 2) $('times').insertAdjacentHTML('afterbegin', '<p class="err" style="margin-bottom:10px">' + esc(m) + '</p>'); else $('err3').textContent = m;
+      return;
     }
-    var rec = { kind:'consultation', status:'pending', createdAt:Date.now(), name:body.student || body.name, parent:body.student ? body.name : '', email:body.email, phone:body.phone,
-      instrument:topic, level:body.level, teacher:'Eric', notes:('Free 20-min consultation (Zoom) · ' + topicName() + (body.notes ? ' · ' + body.notes : '')).slice(0,500),
-      date:pickDate, start:m2t(pickStart), dur:RULES.len, fee:0, mode:'online', payNow:0, payStatus:'free', zoom:j.zoom ? j.zoom.url : '', consultId:j.id };
-    if(db && !window.SANDBOX) db.collection('requests').add(rec).catch(function(e){ console.warn('scheduling app save failed', e); });
-    var r = { startUtc: slotUtcIso(pickDate, pickStart), zoom: j.zoom };
+    try{ sessionStorage.removeItem(PEND); }catch(e){}
+    var bk = j.booking || {}; pickDate = j.date; pickStart = j.start; topic = bk.topic; level = bk.level;
+    var rec = { kind:'consultation', status:'pending', createdAt:Date.now(), name:bk.student || bk.name, parent:bk.student ? bk.name : '', email:bk.email, phone:bk.phone || '',
+      instrument:bk.topic, level:bk.level, teacher:'Eric', notes:('Free 20-min consultation (Zoom) · ' + topicName() + ' · ' + (bk.notes || '')).slice(0,500),
+      date:j.date, start:m2t(j.start), dur:RULES.len, fee:0, mode:'online', payNow:0, payStatus:'card saved (£10 if missed)', zoom:j.zoom ? j.zoom.url : '', consultId:j.id };
+    if(db && !window.SANDBOX){ try{ sessionStorage.getItem('sentRec_' + j.id) || db.collection('requests').add(rec).then(function(){ try{ sessionStorage.setItem('sentRec_' + j.id, '1'); }catch(e){} }).catch(function(e){ console.warn('scheduling app save failed', e); }); }catch(e){} }
+    $('doneLead').textContent = 'Eric is looking forward to meeting you.';
     $('doneWhen').innerHTML = whenLong(); $('doneWhat').textContent = 'Free consultation with Eric · ' + topicName();
-    $('doneEmail').textContent = body.email;
+    $('doneEmail').textContent = bk.email || 'you';
     var zb = $('zoomBox'); zb.hidden = false;
     zb.innerHTML = j.zoom ? '<b>Your Zoom link</b><span style="font-size:13.5px;color:var(--ink-2)">Save it, or use the button in your email on the day.</span><a class="btn" href="' + esc(j.zoom.url) + '" target="_blank" rel="noopener">Open Zoom link</a>' + (j.zoom.passcode ? '<div class="pc">Passcode: <b style="display:inline">' + esc(j.zoom.passcode) + '</b></div>' : '')
       : '<b>Your Zoom link is on its way</b><span style="font-size:13.5px;color:var(--ink-2)">We’ll email it to you before the call.</span>';
-    $('addCal').innerHTML = calLinks(r);
-    step = 4; show(false);
-  }).catch(function(){ sending = false; drawDock(); $('err3').textContent = 'Sorry, that didn’t go through. Please check your connection and try again.'; });
+    $('addCal').innerHTML = calLinks({ startUtc: slotUtcIso(j.date, j.start), zoom: j.zoom });
+  }).catch(function(){ $('doneLead').textContent = 'We couldn’t reach our server to confirm. Your card is saved, so please check your email in a few minutes, or contact music@cadenza-london.com.'; });
+}
+/* cancel link from the confirmation email */
+function cancelScreen(id, k){
+  step = 5; show(false);
+  var get = window.SANDBOX ? Promise.resolve({ id:id, when:'Wednesday 9 December, 11:20am to 11:40am', topic:'Piano lessons', status:'booked', canCancel:true })
+    : fetch(API + '/api/booking?id=' + encodeURIComponent(id) + '&k=' + encodeURIComponent(k)).then(function(r){ return r.ok ? r.json() : null; });
+  get.then(function(b){
+    if(!b){ $('cxH').textContent = 'Booking not found'; $('cxLead').textContent = 'Please use the full link from your email, or contact music@cadenza-london.com.'; return; }
+    $('cxCard').hidden = false; $('cxWhen').textContent = b.when; $('cxWhat').textContent = 'Free consultation with Eric · ' + b.topic;
+    if(b.status === 'cancelled'){ $('cxH').textContent = 'Already cancelled'; $('cxLead').textContent = 'This consultation is cancelled. Nothing has been charged.'; $('cxActs').innerHTML = '<a class="btn" href="' + location.pathname + '">Book another time</a>'; return; }
+    if(!b.canCancel){ $('cxH').textContent = b.status === 'booked' ? 'Less than 24 hours to go' : 'Can’t cancel online'; $('cxLead').textContent = b.status === 'booked' ? 'It’s too late to cancel online. Please reply to your confirmation email and we’ll help.' : 'Please reply to your confirmation email and we’ll help.'; return; }
+    $('cxLead').textContent = 'It’s free to cancel now. Nothing will be charged, and the time will be offered to someone else.';
+    $('cxActs').innerHTML = '<button class="btn" id="cxGo" type="button">Yes, cancel my consultation</button><p class="fine" style="margin-top:12px"><a href="' + location.pathname + '">Keep my booking</a></p>';
+    $('cxGo').onclick = function(){
+      this.disabled = true; this.innerHTML = '<span class="spin"></span> Cancelling';
+      var c = window.SANDBOX ? Promise.resolve({ ok:true }) : fetch(API + '/api/cancel', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ id:id, k:k }) }).then(function(r){ return r.json(); });
+      c.then(function(j){
+        if(j && j.ok){ $('cxH').textContent = 'Cancelled'; $('cxLead').textContent = 'Your consultation is cancelled and nothing has been charged. We’ve emailed you a confirmation.'; $('cxActs').innerHTML = '<a class="btn" href="' + location.pathname + '">Book another time</a>'; $('cxRing').innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'; }
+        else { $('cxLead').textContent = (j && j.message) || 'Sorry, that didn’t work. Please reply to your confirmation email.'; $('cxActs').innerHTML = ''; }
+      }).catch(function(){ $('cxLead').textContent = 'Couldn’t reach our server. Please try again.'; });
+    };
+  });
 }
 
 /* boot */
 function ready(){ if(step === 2) drawCal(); drawDock(); }
 function boot(){
-  drawTopics(); show(false);
+  drawTopics();
+  var qs = new URLSearchParams(location.search);
+  if(qs.get('cancel') && qs.get('k')){ cancelScreen(qs.get('cancel'), qs.get('k')); return; }
+  if(qs.get('cs')){ confirmBooking(qs.get('cs')); }
+  else if(qs.get('card') === 'cancelled'){ var d = null; try{ d = JSON.parse(sessionStorage.getItem(PEND) || 'null'); }catch(e){} history.replaceState(null, '', location.pathname); if(d){ restore(d); step = 3; } show(false); if(d) $('err3').textContent = 'No card was saved, so nothing is booked yet. Tap the yellow button to try again.'; }
+  else show(false);
   if(window.SANDBOX){ avail = window.SANDBOX_AVAIL || { days:{} }; taken = window.SANDBOX_TAKEN || []; return ready(); }
   fetch(API + '/api/taken').then(function(r){ return r.json(); }).then(function(j){ taken = j.taken || []; ready(); }).catch(function(){});
   try{
