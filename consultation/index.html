@@ -610,7 +610,7 @@ function go(n){
 function show(back){
   for(var i = 1; i <= 5; i++) $('s' + i).classList.remove('on','back');
   var cur = $('s' + step); if(back) cur.classList.add('back'); void cur.offsetWidth; cur.classList.add('on');
-  $('stepLbl').innerHTML = step <= 3 ? 'STEP <b>' + step + '</b> OF 3' : '<b>DONE</b>';
+  $('stepLbl').innerHTML = step <= 3 ? 'STEP <b>' + step + '</b> OF 3' : step === 5 ? '<b>CANCEL</b>' : '<b>DONE</b>';
   $('barFill').style.width = (step <= 3 ? step * 33.4 : 100) + '%';
   $('hero').style.display = step === 1 ? '' : 'none';
   $('dock').classList.toggle('hide', step >= 4);
