@@ -470,7 +470,7 @@ body{font-size:17px}
   <div class="callcard"><img src="/sight-reading-club/eric-chung.jpg" alt="Eric Chung"><div><b>Eric Chung</b><span>Headteacher, Cadenza London Music Academy. He’ll listen, answer your questions and suggest the best next step.</span><br><span class="live">ZOOM · WEEKDAYS 11AM–3PM</span></div></div>
   <ol class="how3"><li><b>Pick a time</b>20 minutes, on a weekday</li><li><b>Save a card</b>Nothing is charged</li><li><b>Join on Zoom</b>Link sent straight away</li></ol>
   <div class="chips"><span>Free, no commitment</span><span>English · Cantonese · Mandarin</span><span>Change or cancel free up to 24h before</span></div>
-  <p class="prep">💳 We save your card with Stripe to hold your time. Nothing is charged: we only charge £10 if you miss the call without changing or cancelling at least 24 hours before.</p>
+  <p class="prep">💳 We save your card with Stripe to hold your time. Nothing is charged: we only charge £10 if you miss the call, or cancel less than 24 hours before.</p>
 </section>
 
 <main class="stage" id="stage">
@@ -509,7 +509,7 @@ body{font-size:17px}
     <div class="fld" id="wNotes"><label for="fNotes">What would you like to ask Eric?</label><textarea id="fNotes" rows="3" placeholder="e.g. Is Ava ready for Grade 6? How often should she have lessons? Online or in person?"></textarea></div>
     <input class="hp" id="fWebsite" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="review" id="review" style="margin-top:6px"></div>
-    <div class="note" style="margin-top:14px">💳 <b>Free, with a card to hold your time.</b> Nothing is charged now. We only charge <b>£10</b> if you miss the call without cancelling at least 24 hours before. You can cancel free from your confirmation email.</div>
+    <div class="note" style="margin-top:14px">💳 <b>Free, with a card to hold your time.</b> Nothing is charged now. We only charge <b>£10</b> if you miss the call, or cancel less than 24 hours before. You can cancel free from your confirmation email.</div>
     <p class="err" id="err3" role="alert" aria-live="polite"></p>
   </section>
 
@@ -738,17 +738,20 @@ function manageScreen(id, k, msg){
     if(!b){ $('cxH').textContent = 'Booking not found'; $('cxLead').textContent = 'Please use the full link from your email, or contact music@cadenza-london.com.'; return; }
     $('cxCard').hidden = false; $('cxWhen').textContent = b.when; $('cxWhat').textContent = 'Free consultation with Eric · ' + b.topic;
     if(b.status === 'cancelled'){ $('cxH').textContent = 'Cancelled'; $('cxLead').textContent = 'This consultation is cancelled. Nothing has been charged.'; $('cxActs').innerHTML = '<a class="btn" href="' + location.pathname + '">Book another time</a>'; return; }
+    if(/^latecancel/.test(b.status)){ $('cxH').textContent = 'Cancelled'; $('cxLead').textContent = 'This consultation was cancelled less than 24 hours before, so the £10 late-cancellation fee applies.'; $('cxActs').innerHTML = '<a class="btn" href="' + location.pathname + '">Book another time</a>'; return; }
     if(b.status !== 'booked'){ $('cxLead').textContent = 'Please reply to your confirmation email if you need anything.'; return; }
-    if(!b.canCancel){ $('cxH').textContent = 'Less than 24 hours to go'; $('cxLead').textContent = 'It’s too late to change or cancel online. Please reply to your confirmation email and we’ll help.'; return; }
-    $('cxLead').textContent = msg || 'You can change the time or cancel for free until 24 hours before. Nothing is charged.';
-    $('cxActs').innerHTML = '<div class="mg">' + (b.canMove ? '<button class="btn" id="mvGo" type="button">Change the time</button>' : '') + '<button class="btn ghost" id="cxGo" type="button">Cancel my consultation</button></div>';
+    if(!b.canCancel){ $('cxH').textContent = b.started ? 'Your consultation has started' : 'Less than 24 hours to go'; $('cxLead').textContent = 'It’s too late to change or cancel online. Please reply to your confirmation email and we’ll help.'; return; }
+    var late = !!b.lateFee;
+    if(late){ $('cxH').textContent = 'Less than 24 hours to go'; $('cxLead').innerHTML = msg ? msg : 'It’s too late to change the time. You can still cancel, but because it’s less than 24 hours before, <b>the ' + b.lateFee + ' late-cancellation fee will be charged</b> to the card you saved.'; }
+    else $('cxLead').textContent = msg || 'You can change the time or cancel for free until 24 hours before. Nothing is charged.';
+    $('cxActs').innerHTML = '<div class="mg">' + (b.canMove ? '<button class="btn" id="mvGo" type="button">Change the time</button>' : '') + '<button class="btn ghost" id="cxGo" type="button">' + (late ? 'Cancel and pay the ' + b.lateFee + ' fee' : 'Cancel my consultation') + '</button></div>';
     if($('mvGo')) $('mvGo').onclick = function(){ moving = { id:id, k:k, when:b.when }; pickDate = null; pickStart = null; calM = null; step = 2; show(false); };
     $('cxGo').onclick = function(){
-      if(!confirm('Cancel your consultation on ' + b.when + '? Nothing will be charged.')) return;
+      if(!confirm(late ? 'Cancel your consultation on ' + b.when + '? It’s less than 24 hours away, so ' + b.lateFee + ' will be charged to your card.' : 'Cancel your consultation on ' + b.when + '? Nothing will be charged.')) return;
       this.disabled = true; this.innerHTML = '<span class="spin"></span> Cancelling';
-      var c = window.SANDBOX ? Promise.resolve({ ok:true }) : fetch(API + '/api/cancel', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ id:id, k:k }) }).then(function(r){ return r.json(); });
+      var c = window.SANDBOX ? Promise.resolve({ ok:true }) : fetch(API + '/api/cancel', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(late ? { id:id, k:k, acceptFee:true } : { id:id, k:k }) }).then(function(r){ return r.json(); });
       c.then(function(j){
-        if(j && j.ok){ if(window.__demoBooking) window.__demoBooking.status = 'cancelled'; $('cxH').textContent = 'Cancelled'; $('cxLead').textContent = 'Your consultation is cancelled and nothing has been charged. We’ve emailed you a confirmation.'; $('cxActs').innerHTML = '<a class="btn" href="' + location.pathname + '">Book another time</a>'; $('cxRing').innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'; }
+        if(j && j.ok){ if(window.__demoBooking) window.__demoBooking.status = late ? 'latecancel' : 'cancelled'; $('cxH').textContent = 'Cancelled'; $('cxLead').textContent = late ? (j.charged === false ? 'Your consultation is cancelled. The ' + b.lateFee + ' late-cancellation fee applies; we couldn’t charge your card, so we’ll be in touch.' : 'Your consultation is cancelled. The ' + b.lateFee + ' late-cancellation fee has been charged and your card details deleted. We’ve emailed you a confirmation.') : 'Your consultation is cancelled and nothing has been charged. We’ve emailed you a confirmation.'; $('cxActs').innerHTML = '<a class="btn" href="' + location.pathname + '">Book another time</a>'; $('cxRing').innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'; }
         else { $('cxLead').textContent = (j && j.message) || 'Sorry, that didn’t work. Please reply to your confirmation email.'; $('cxActs').innerHTML = ''; }
       }).catch(function(){ $('cxLead').textContent = 'Couldn’t reach our server. Please try again.'; });
     };
