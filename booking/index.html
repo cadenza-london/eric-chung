@@ -438,7 +438,7 @@ body{font-size:17px}
   <!-- STEP 2 · date & time -->
   <section class="step" id="s2">
     <h2>Date &amp; time</h2>
-    <p class="lead">Free times over the next four weeks. Dates with a dot have availability.<span id="noSatNote" hidden> Online lessons run Sunday to Friday, not on Saturdays.</span></p>
+    <p class="lead">Free times over the next four weeks. Dates with a dot have availability. We’re closed on Sundays.<span id="noSatNote" hidden> Online lessons run Monday to Friday.</span></p>
     <div class="stale" id="stale" style="display:none"></div>
     <div class="calwrap">
       <div class="calhead">
@@ -460,7 +460,7 @@ body{font-size:17px}
   <section class="step" id="s3">
     <h2>About the student</h2>
     <p class="lead">Just enough for us to prepare a lesson that fits.</p>
-    <div class="fld" id="wPref" style="display:none"><label>Preferred days &amp; times</label><textarea id="fPref" rows="2" placeholder="e.g. Weekday afternoons after 4pm, or Saturday mornings"></textarea><small id="prefSat" hidden style="display:block;margin-top:6px;color:var(--ink-2)">Online lessons run Sunday to Friday, not on Saturdays.</small></div>
+    <div class="fld" id="wPref" style="display:none"><label>Preferred days &amp; times</label><textarea id="fPref" rows="2" placeholder="e.g. Weekday afternoons after 4pm, or Saturday mornings"></textarea><small id="prefSat" style="display:block;margin-top:6px;color:var(--ink-2)">We’re closed on Sundays.</small></div>
     <div class="fld" id="wName"><label>Student's name</label><input id="fName" placeholder="e.g. Emily" autocomplete="off"></div>
     <div class="fld"><label>Age <i>· optional</i></label><input id="fAge" placeholder="e.g. 7, or Adult" autocomplete="off"></div>
     <div class="fld" id="wParent"><label>Parent / guardian's name</label><input id="fParent" placeholder="Your name — or the student's again if booking for yourself" autocomplete="name"></div>
@@ -599,7 +599,7 @@ function whenLong(){ if(flex) return 'Time to be arranged<br><span style="font-s
   return DAYS_L[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + '<br>' + ampm(pickStart) + ' – ' + ampm(pickStart + dur); }
 
 /* availability */
-/* Trial lesson rules: never before 10:30am; Saturdays must finish by 3pm; no online trials on Saturdays; starts on the half-hour */
+/* Trial lesson rules: never before 10:30am; closed on Sundays; Saturdays must finish by 3pm; no online trials on Saturdays; starts on the half-hour */
 var TRIAL = { earliest: 10*60+30, satLatestEnd: 15*60, step: 30 };
 /* Jessica's availability is a simple weekly pattern (set on jessica.html) rather than a lesson timetable */
 function jessDays(){
@@ -618,6 +618,7 @@ function daysFor(){ return teacherOf() === 'Jessica' ? jessDays() : ((avail && a
 function startsFor(k){
   var ivs = daysFor()[k] || [], out = [];
   var dow = parse(k).getDay(), own = teacherOf() === 'Jessica';
+  if(dow === 0) return out;                                   /* closed on Sundays */
   if(mode === 'online' && dow === 6) return out;              /* online trial lessons are never on a Saturday */
   var latestEnd = (!own && dow === 6) ? TRIAL.satLatestEnd : 24*60;
   ivs.forEach(function(iv){
@@ -651,8 +652,9 @@ function pickMode(m){
   if(g && !svcAllowed(g, m)){ svc = null; inst = null; lvl = null; dur = null; pickDate = null; pickStart = null; if(openGroup === g.id) openGroup = null; calM = null; }
   if(pickDate && m === 'inperson' && pickDate < (function(){ var d = new Date(); d.setDate(d.getDate() + 2); return isoLocal(d); })()){ pickDate = null; pickStart = null; }
   if(pickDate && m === 'online' && parse(pickDate).getDay() === 6){ pickDate = null; pickStart = null; }  /* no online trials on Saturdays */
-  $('noSatNote').hidden = $('prefSat').hidden = m !== 'online';
-  $('fPref').placeholder = m === 'online' ? 'e.g. Weekday afternoons after 4pm, or Sunday mornings' : 'e.g. Weekday afternoons after 4pm, or Saturday mornings';
+  $('noSatNote').hidden = m !== 'online';
+  $('prefSat').textContent = m === 'online' ? 'Online lessons run Monday to Friday (we’re closed at weekends for online).' : 'We’re closed on Sundays. Saturday lessons finish by 3pm.';
+  $('fPref').placeholder = m === 'online' ? 'e.g. Weekday afternoons after 4pm' : 'e.g. Weekday afternoons after 4pm, or Saturday mornings';
   if(m !== mode && promo){ promo = null; $('promoIn').value = ''; $('promoIn').disabled = false; setPromoMsg(''); } mode = m; drawMode(); drawServices(); drawDock();
   var first = $('svcList').hidden; $('lessonQ').hidden = false; $('svcList').hidden = false;
   if(pendingGroup){ var pg = pendingGroup; pendingGroup = null; if(openGroup !== pg) toggleGroup(pg); }
@@ -750,7 +752,11 @@ function validDetails(show){
   var name = $('fName').value.trim(), email = $('fEmail').value.trim();
   var eOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   var pOk = !flex || $('fPref').value.trim().length > 0;
-  var satAsk = flex && mode === 'online' && /\bsat(urday)?s?\b/i.test($('fPref').value);
+  /* asks for a day, unless it's ruled out ("not Sundays", "any day except Saturday") */
+  var asks = function(day){ var t = $('fPref').value, re = new RegExp('\\b' + day + '\\b', 'i'); return re.test(t) && !new RegExp('\\b(not|no|except|excluding|avoid|apart from|but)\\b[^.;\\n]{0,25}' + day, 'i').test(t); };
+  var sunAsk = flex && asks('sun(day)?s?');
+  var satAsk = flex && !sunAsk && mode === 'online' && asks('sat(urday)?s?');
+  if(sunAsk) pOk = false;
   if(satAsk) pOk = false;
   var parent = $('fParent').value.trim(), phone = $('fPhone').value.trim();
   var phOk = phone.replace(/\D/g,'').replace(/^0+/,'').length >= 7;
@@ -765,7 +771,7 @@ function validDetails(show){
     $('wWa').classList.toggle('bad', !waOk);
     $('wNotes').classList.toggle('bad', !nOk);
     if(nOk && name && parent && eOk && phOk && pOk && waOk) $('terms').classList.toggle('bad', !termsOk);
-    $('err3').textContent = satAsk ? 'Online lessons aren’t available on Saturdays. Please suggest another day (Sunday to Friday).' : !pOk ? 'Please tell us which days or times would suit you.' : !name ? 'Please tell us the student’s name.' : !parent ? 'Please tell us the parent or guardian’s name.' : !eOk ? 'Please enter a valid email so we can confirm.' : !phOk ? 'Please enter a phone number we can reach you on.' : !waOk ? 'Please enter your WhatsApp number, or tick “Same as my phone number”.' : !nOk ? 'Please tell us a little about what you’re looking for.' : !termsOk ? 'Please read and agree to the booking terms.' : '';
+    $('err3').textContent = sunAsk ? 'We’re closed on Sundays. Please suggest another day' + (mode === 'online' ? ' (Monday to Friday).' : '.') : satAsk ? 'Online lessons aren’t available on Saturdays. Please suggest another day (Monday to Friday).' : !pOk ? 'Please tell us which days or times would suit you.' : !name ? 'Please tell us the student’s name.' : !parent ? 'Please tell us the parent or guardian’s name.' : !eOk ? 'Please enter a valid email so we can confirm.' : !phOk ? 'Please enter a phone number we can reach you on.' : !waOk ? 'Please enter your WhatsApp number, or tick “Same as my phone number”.' : !nOk ? 'Please tell us a little about what you’re looking for.' : !termsOk ? 'Please read and agree to the booking terms.' : '';
   }
   return !!name && !!parent && eOk && phOk && pOk && waOk && nOk && termsOk;
 }
