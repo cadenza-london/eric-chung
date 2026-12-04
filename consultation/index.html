@@ -409,6 +409,45 @@ body{font-size:17px}
 .addcal{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
 .addcal a{font-size:13.5px;font-weight:600;color:var(--gold-deep);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--paper)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+/* ── consultation look: calm blue + navy "video call", gold kept as the accent ── */
+:root{--bg:#F2F6FB;--paper:#FFFFFF;--ink:#14213D;--ink-2:#45506A;--ink-3:#7C869B;--line:#D7E1EE;--line-2:#E6EDF6;
+  --gold:#2E62C9;--gold-soft:#E7EFFC;--gold-deep:#1D4FB0;--navy:#14213D;--sun:#F2C14E;--sun-soft:#FFF4D6}
+.top{background:rgba(242,246,251,.92)}
+.bar i{background:linear-gradient(90deg,#2E62C9,#6FA0F2)}
+.hero{text-align:left;padding-top:22px}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;padding:7px 12px;border-radius:999px;letter-spacing:.16em}
+.hero .eyebrow i{width:8px;height:8px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
+.hero h1{font-size:clamp(30px,7vw,42px)}
+.hero p{margin:0}
+.hl-pink{background:none;color:var(--gold-deep);padding:0}
+.hl-mari{background:linear-gradient(transparent 62%,var(--sun) 62%);padding:0 .06em}
+.hero .chips{justify-content:flex-start}
+.hero .chips span{background:var(--paper)!important;border:1px solid var(--line);color:var(--ink-2)}
+.hero .prep{font-family:var(--sans);font-style:normal;color:var(--ink-2);font-size:13.5px;background:var(--sun-soft);border:1px solid #F3DE9F;border-radius:14px;padding:10px 12px;margin-top:14px}
+.callcard{display:grid;grid-template-columns:88px 1fr;gap:14px;align-items:center;background:var(--navy);color:#fff;border-radius:22px;padding:16px;margin:18px 0 6px;position:relative;overflow:hidden}
+.callcard::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:rgba(111,160,242,.18)}
+.callcard img{width:88px;height:88px;border-radius:18px;object-fit:cover;border:2px solid rgba(255,255,255,.7)}
+.callcard b{display:block;font-size:17px}.callcard span{font-size:13.5px;opacity:.85;line-height:1.45}
+.callcard .live{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:700;letter-spacing:.08em;background:rgba(255,255,255,.14);padding:4px 9px;border-radius:999px}
+.how3{list-style:none;margin:14px 0 4px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;counter-reset:h}
+.how3 li{counter-increment:h;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px;font-size:12.5px;color:var(--ink-2);line-height:1.35}
+.how3 li::before{content:counter(h);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--gold-soft);color:var(--gold-deep);font-weight:800;margin-bottom:6px}
+.how3 li b{display:block;color:var(--ink);font-size:13.5px}
+.btn{background:var(--navy);color:#fff}
+.btn:hover{box-shadow:0 10px 24px -14px rgba(20,33,61,.7)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.cell button.on,.t.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+.t:hover{border-color:var(--gold)}
+.note{background:var(--sun-soft);color:#5B4710;border:1px solid #F3DE9F}.note b{color:#7A5A06}
+.done .ring{background:var(--gold-soft)}.done .ring svg{stroke:var(--gold-deep)}
+.zoom{background:var(--navy);color:#fff;border:0}.zoom span,.zoom .pc{color:rgba(255,255,255,.8)!important}.zoom .btn{background:#fff;color:var(--navy)}
+.mg{display:grid;gap:10px;margin-top:18px}
+.mg .btn{width:100%;justify-content:center}
+.moving{background:var(--sun-soft);border:1px solid #F3DE9F;border-radius:14px;padding:10px 12px;font-size:14px;margin:0 0 16px}
+@media (max-width:420px){.how3{gap:6px}.how3 li{padding:9px 8px;font-size:12px}.how3 li b{font-size:13px}}
+/* the trial page's pink → blue */
+:root{--pink-soft:#E7EFFC;--pink-deep:#1D4FB0}
+.top .steps{border-color:#CFDDF3}
 </style>
 </head>
 <body>
@@ -425,12 +464,13 @@ body{font-size:17px}
 </div>
 
 <section class="hero" id="hero">
-  <div class="eyebrow">FREE · 20 MINUTES · ON ZOOM</div>
+  <div class="eyebrow"><i></i>FREE 20-MIN VIDEO CALL</div>
   <h1><span class="hl-pink">Not sure where to start?</span> Talk it through <span class="hl-mari">with Eric</span></h1>
-  <p>A relaxed chat about lessons, exams and goals, for children and adults. Eric will suggest the lessons or course that suit you best.</p>
-  <div class="chips"><span>Free, no commitment</span><span>Weekdays 11am to 3pm</span><span>English · Cantonese · Mandarin</span></div>
-  <p class="prep">To hold your time we save your card with Stripe. Nothing is charged: we only charge £10 if you miss the call without cancelling at least 24 hours before.</p>
-  <div class="meet"><img src="/sight-reading-club/eric-chung.jpg" alt="Eric Chung"><div><b>Eric Chung</b><span>Headteacher of Cadenza London Music Academy. He’ll listen, answer your questions and suggest the best next step.</span></div></div>
+  <p>A relaxed Zoom chat about lessons, exams and goals, for children and adults. Eric will suggest the lessons or course that suit you best.</p>
+  <div class="callcard"><img src="/sight-reading-club/eric-chung.jpg" alt="Eric Chung"><div><b>Eric Chung</b><span>Headteacher, Cadenza London Music Academy. He’ll listen, answer your questions and suggest the best next step.</span><br><span class="live">ZOOM · WEEKDAYS 11AM–3PM</span></div></div>
+  <ol class="how3"><li><b>Pick a time</b>20 minutes, on a weekday</li><li><b>Save a card</b>Nothing is charged</li><li><b>Join on Zoom</b>Link sent straight away</li></ol>
+  <div class="chips"><span>Free, no commitment</span><span>English · Cantonese · Mandarin</span><span>Change or cancel free up to 24h before</span></div>
+  <p class="prep">💳 We save your card with Stripe to hold your time. Nothing is charged: we only charge £10 if you miss the call without changing or cancelling at least 24 hours before.</p>
 </section>
 
 <main class="stage" id="stage">
@@ -443,6 +483,7 @@ body{font-size:17px}
   </section>
 
   <section class="step" id="s2">
+    <div class="moving" id="movingNote" hidden>🗓️ <b>Choosing a new time</b> for your consultation. Your Zoom link stays the same.</div>
     <h2>Date &amp; time</h2>
     <p class="lead">Weekdays between 11am and 3pm (UK time), up to four weeks ahead. Dates with a dot have free times.</p>
     <div class="calwrap">
@@ -475,7 +516,7 @@ body{font-size:17px}
   <section class="step" id="s5">
     <div class="done">
       <div class="ring" id="cxRing"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></div>
-      <h2 id="cxH">Cancel your consultation?</h2>
+      <h2 id="cxH">Your consultation</h2>
       <p class="lead" id="cxLead">Loading your booking…</p>
       <div class="card" id="cxCard" hidden><div class="when" id="cxWhen"></div><div class="what" id="cxWhat"></div></div>
       <div id="cxActs" style="margin-top:18px"></div>
@@ -604,18 +645,20 @@ function validDetails(show){
 function canNext(){ return step === 1 ? !!(topic && level) : step === 2 ? !!(pickDate && pickStart != null) : step === 3 ? validDetails(false) : false; }
 function go(n){
   if(n > 0 && step === 1 && !(topic && level)){ $('wTopic').classList.toggle('bad', !topic); $('wLevel').classList.toggle('bad', !level); $('err1').textContent = !topic ? 'Please choose what you’d like to talk about.' : 'Please choose the current level.'; return; }
+  if(moving){ if(n < 0){ var m = moving; moving = null; return manageScreen(m.id, m.k); } return moveNow(); }
   if(n > 0 && step === 3){ if(!validDetails(true)) return; return book(); }
   var to = step + n; if(to < 1 || to > 3) return; step = to; show(n < 0);
 }
 function show(back){
   for(var i = 1; i <= 5; i++) $('s' + i).classList.remove('on','back');
   var cur = $('s' + step); if(back) cur.classList.add('back'); void cur.offsetWidth; cur.classList.add('on');
-  $('stepLbl').innerHTML = step <= 3 ? 'STEP <b>' + step + '</b> OF 3' : step === 5 ? '<b>CANCEL</b>' : '<b>DONE</b>';
+  $('stepLbl').innerHTML = moving ? '<b>NEW TIME</b>' : step <= 3 ? 'STEP <b>' + step + '</b> OF 3' : step === 5 ? '<b>MY BOOKING</b>' : '<b>DONE</b>';
+  $('movingNote').hidden = !moving;
   $('barFill').style.width = (step <= 3 ? step * 33.4 : 100) + '%';
   $('hero').style.display = step === 1 ? '' : 'none';
   $('dock').classList.toggle('hide', step >= 4);
-  $('backBtn').style.display = step > 1 && step < 4 ? '' : 'none';
-  if(step >= 4) $('hero').style.display = 'none';
+  $('backBtn').style.display = (step > 1 && step < 4) || moving ? '' : 'none';
+  if(step >= 4 || moving) $('hero').style.display = 'none';
   if(step === 2) drawCal();
   if(step === 3) drawReview();
   drawDock();
@@ -624,8 +667,8 @@ function show(back){
 function drawDock(){
   var nb = $('nextBtn'), arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   nb.disabled = sending || (step !== 1 && !canNext()); nb.classList.toggle('dim', step === 1 && !canNext());
-  nb.innerHTML = step === 3 ? (sending ? '<span class="spin"></span> Opening Stripe' : 'Save card &amp; book ' + arrow) : 'Continue ' + arrow;
-  $('dockSum').innerHTML = '<b>Free consultation · 20 min</b>' + esc(whenText() || (step === 2 ? 'Choose a date and time' : topic ? topicName() : 'Choose a topic to begin'));
+  nb.innerHTML = moving ? (sending ? '<span class="spin"></span> Moving' : 'Move to this time ' + arrow) : step === 3 ? (sending ? '<span class="spin"></span> Opening Stripe' : 'Save card &amp; book ' + arrow) : 'Continue ' + arrow;
+  $('dockSum').innerHTML = moving ? '<b>New time</b>' + esc(whenText() || 'Now: ' + moving.when) : '<b>Free consultation · 20 min</b>' + esc(whenText() || (step === 2 ? 'Choose a date and time' : topic ? topicName() : 'Choose a topic to begin'));
 }
 
 /* book */
@@ -684,27 +727,44 @@ function confirmBooking(cs){
     $('addCal').innerHTML = calLinks({ startUtc: slotUtcIso(j.date, j.start), zoom: j.zoom });
   }).catch(function(){ $('doneLead').textContent = 'We couldn’t reach our server to confirm. Your card is saved, so please check your email in a few minutes, or contact music@cadenza-london.com.'; });
 }
-/* cancel link from the confirmation email */
-function cancelScreen(id, k){
-  step = 5; show(false);
-  var get = window.SANDBOX ? Promise.resolve({ id:id, when:'Wednesday 9 December, 11:20am to 11:40am', topic:'Piano lessons', status:'booked', canCancel:true })
+/* "change or cancel" link from the confirmation email */
+var moving = null;   /* { id, k, when } while choosing a new time */
+function manageScreen(id, k, msg){
+  step = 5; show(false); $('cxRing').innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 3v3M16 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>';
+  $('cxH').textContent = 'Your consultation'; $('cxLead').textContent = 'Loading your booking…'; $('cxActs').innerHTML = '';
+  var get = window.SANDBOX ? Promise.resolve(window.__demoBooking || (window.__demoBooking = { id:id, when:'Wednesday 9 December, 11:20am to 11:40am', topic:'Piano lessons', status:'booked', canCancel:true, canMove:true }))
     : fetch(API + '/api/booking?id=' + encodeURIComponent(id) + '&k=' + encodeURIComponent(k)).then(function(r){ return r.ok ? r.json() : null; });
   get.then(function(b){
     if(!b){ $('cxH').textContent = 'Booking not found'; $('cxLead').textContent = 'Please use the full link from your email, or contact music@cadenza-london.com.'; return; }
     $('cxCard').hidden = false; $('cxWhen').textContent = b.when; $('cxWhat').textContent = 'Free consultation with Eric · ' + b.topic;
-    if(b.status === 'cancelled'){ $('cxH').textContent = 'Already cancelled'; $('cxLead').textContent = 'This consultation is cancelled. Nothing has been charged.'; $('cxActs').innerHTML = '<a class="btn" href="' + location.pathname + '">Book another time</a>'; return; }
-    if(!b.canCancel){ $('cxH').textContent = b.status === 'booked' ? 'Less than 24 hours to go' : 'Can’t cancel online'; $('cxLead').textContent = b.status === 'booked' ? 'It’s too late to cancel online. Please reply to your confirmation email and we’ll help.' : 'Please reply to your confirmation email and we’ll help.'; return; }
-    $('cxLead').textContent = 'It’s free to cancel now. Nothing will be charged, and the time will be offered to someone else.';
-    $('cxActs').innerHTML = '<button class="btn" id="cxGo" type="button">Yes, cancel my consultation</button><p class="fine" style="margin-top:12px"><a href="' + location.pathname + '">Keep my booking</a></p>';
+    if(b.status === 'cancelled'){ $('cxH').textContent = 'Cancelled'; $('cxLead').textContent = 'This consultation is cancelled. Nothing has been charged.'; $('cxActs').innerHTML = '<a class="btn" href="' + location.pathname + '">Book another time</a>'; return; }
+    if(b.status !== 'booked'){ $('cxLead').textContent = 'Please reply to your confirmation email if you need anything.'; return; }
+    if(!b.canCancel){ $('cxH').textContent = 'Less than 24 hours to go'; $('cxLead').textContent = 'It’s too late to change or cancel online. Please reply to your confirmation email and we’ll help.'; return; }
+    $('cxLead').textContent = msg || 'You can change the time or cancel for free until 24 hours before. Nothing is charged.';
+    $('cxActs').innerHTML = '<div class="mg">' + (b.canMove ? '<button class="btn" id="mvGo" type="button">Change the time</button>' : '') + '<button class="btn ghost" id="cxGo" type="button">Cancel my consultation</button></div>';
+    if($('mvGo')) $('mvGo').onclick = function(){ moving = { id:id, k:k, when:b.when }; pickDate = null; pickStart = null; calM = null; step = 2; show(false); };
     $('cxGo').onclick = function(){
+      if(!confirm('Cancel your consultation on ' + b.when + '? Nothing will be charged.')) return;
       this.disabled = true; this.innerHTML = '<span class="spin"></span> Cancelling';
       var c = window.SANDBOX ? Promise.resolve({ ok:true }) : fetch(API + '/api/cancel', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ id:id, k:k }) }).then(function(r){ return r.json(); });
       c.then(function(j){
-        if(j && j.ok){ $('cxH').textContent = 'Cancelled'; $('cxLead').textContent = 'Your consultation is cancelled and nothing has been charged. We’ve emailed you a confirmation.'; $('cxActs').innerHTML = '<a class="btn" href="' + location.pathname + '">Book another time</a>'; $('cxRing').innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'; }
+        if(j && j.ok){ if(window.__demoBooking) window.__demoBooking.status = 'cancelled'; $('cxH').textContent = 'Cancelled'; $('cxLead').textContent = 'Your consultation is cancelled and nothing has been charged. We’ve emailed you a confirmation.'; $('cxActs').innerHTML = '<a class="btn" href="' + location.pathname + '">Book another time</a>'; $('cxRing').innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'; }
         else { $('cxLead').textContent = (j && j.message) || 'Sorry, that didn’t work. Please reply to your confirmation email.'; $('cxActs').innerHTML = ''; }
       }).catch(function(){ $('cxLead').textContent = 'Couldn’t reach our server. Please try again.'; });
     };
   });
+}
+function moveNow(){
+  if(sending || !moving) return; sending = true; drawDock();
+  var body = { id:moving.id, k:moving.k, date:pickDate, start:pickStart };
+  var p = window.SANDBOX ? new Promise(function(r){ setTimeout(function(){ var d = new Date(pickDate + 'T12:00:00Z'); var w = DAYS_L[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ', ' + ampm(pickStart) + ' to ' + ampm(pickStart + RULES.len); if(window.__demoBooking) window.__demoBooking.when = w; r({ ok:true, when:w }); }, 500); })
+    : fetch(API + '/api/reschedule', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(body) }).then(function(r){ return r.json(); });
+  p.then(function(j){
+    sending = false;
+    if(j && j.ok){ var m = moving; moving = null; manageScreen(m.id, m.k, 'Done! Your consultation is now ' + j.when + '. Same Zoom link. We’ve emailed you an updated calendar invite.'); return; }
+    if(j && j.error === 'taken'){ taken.push(pickDate + ' ' + m2t(pickStart)); pickStart = null; drawCal(); }
+    $('times').insertAdjacentHTML('afterbegin', '<p class="err" style="margin-bottom:10px">' + esc((j && j.message) || 'Sorry, that didn’t work. Please try again.') + '</p>'); drawDock();
+  }).catch(function(){ sending = false; drawDock(); });
 }
 
 /* boot */
@@ -712,8 +772,9 @@ function ready(){ if(step === 2) drawCal(); drawDock(); }
 function boot(){
   drawTopics();
   var qs = new URLSearchParams(location.search);
-  if(qs.get('cancel') && qs.get('k')){ cancelScreen(qs.get('cancel'), qs.get('k')); return; }
-  if(qs.get('cs')){ confirmBooking(qs.get('cs')); }
+  var mid = qs.get('manage') || qs.get('cancel');
+  if(mid && qs.get('k')){ manageScreen(mid, qs.get('k')); }
+  else if(qs.get('cs')){ confirmBooking(qs.get('cs')); }
   else if(qs.get('card') === 'cancelled'){ var d = null; try{ d = JSON.parse(sessionStorage.getItem(PEND) || 'null'); }catch(e){} history.replaceState(null, '', location.pathname); if(d){ restore(d); step = 3; } show(false); if(d) $('err3').textContent = 'No card was saved, so nothing is booked yet. Tap the yellow button to try again.'; }
   else show(false);
   if(window.SANDBOX){ avail = window.SANDBOX_AVAIL || { days:{} }; taken = window.SANDBOX_TAKEN || []; return ready(); }
