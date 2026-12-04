@@ -447,6 +447,11 @@ body{font-size:17px}
 @media (max-width:420px){.how3{gap:6px}.how3 li{padding:9px 8px;font-size:12px}.how3 li b{font-size:13px}}
 /* the trial page's pink → blue */
 :root{--pink-soft:#E7EFFC;--pink-deep:#1D4FB0}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg button{min-height:52px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:600 15px/1.25 inherit;font-family:inherit;cursor:pointer;text-align:center}
+.seg button.on{border-color:var(--gold);background:var(--gold-soft);color:var(--gold-deep);box-shadow:0 0 0 1px var(--gold) inset}
+.fld.bad .seg button,.fld.bad select{border-color:var(--bad)}
+.fld .hint{display:block;margin-top:7px;font-size:13px;color:var(--ink-3);line-height:1.45}
 /* Warm Studio theme, wine card (chosen Dec 2026) */
 :root{--bg:#FBF4EA;--paper:#FFFDF9;--ink:#2B1D14;--ink-2:#6A5646;--ink-3:#9A8471;--line:#EBDCC8;--line-2:#F3E7D6;--gold:#C2562E;--gold-soft:#FBE6DB;--gold-deep:#A2431F;--navy:#7A2E3A;--sun:#F0C98A;--sun-soft:#FFF1DC;--pink-soft:#FBE6DB;--pink-deep:#A2431F}
 h1,h2,.hero h1,.done h2,.callcard b{font-family:'Instrument Serif',Georgia,serif!important;font-weight:400!important;letter-spacing:0!important}
@@ -489,6 +494,7 @@ h1,h2,.hero h1,.done h2,.callcard b{font-family:'Instrument Serif',Georgia,serif
     <p class="lead">Pick the closest. You’ll tell Eric your questions in step 3.</p>
     <div class="fld" id="wTopic"><label for="fTopic">Topic</label><select class="sel" id="fTopic" onchange="pickTopic(this.value)"><option value="">Choose a lesson or course…</option></select></div>
     <div class="fld" id="wLevel"><label for="fLevel">Current level</label><select class="sel" id="fLevel" onchange="pickLevel(this.value)"><option value="">Choose a level…</option></select></div>
+    <div class="fld" id="wMode"><label>Lessons you’re thinking of</label><div class="seg" id="fMode" role="radiogroup" aria-label="Lessons you’re thinking of"></div><small class="hint">In-person lessons are at our studio in Colindale, NW9.</small></div>
     <p class="err" id="err1" role="alert" aria-live="polite"></p>
   </section>
 
@@ -516,6 +522,7 @@ h1,h2,.hero h1,.done h2,.callcard b{font-family:'Instrument Serif',Georgia,serif
     <div class="fld" id="wEmail"><label for="fEmail">Email</label><input id="fEmail" type="email" placeholder="you@example.com" autocomplete="email" inputmode="email"></div>
     <div class="fld"><label for="fPhone">Phone or WhatsApp <i>· optional</i></label><input id="fPhone" type="tel" placeholder="e.g. 07123 456789" autocomplete="tel" inputmode="tel"></div>
     <div class="fld"><label for="fStudent">Student’s name <i>· optional, if it’s not you</i></label><input id="fStudent" placeholder="e.g. Emily, age 8" autocomplete="off"></div>
+    <div class="fld" id="wBudget"><label for="fBudget">Budget per lesson</label><select class="sel" id="fBudget" onchange="pickBudget(this.value)"><option value="">Choose a budget…</option></select><small class="hint">Lessons are usually £35 to £90 depending on length and level. This helps Eric suggest the right option.</small></div>
     <div class="fld" id="wNotes"><label for="fNotes">What would you like to ask Eric?</label><textarea id="fNotes" rows="3" placeholder="e.g. Is Ava ready for Grade 6? How often should she have lessons? Online or in person?"></textarea></div>
     <input class="hp" id="fWebsite" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="review" id="review" style="margin-top:6px"></div>
@@ -569,8 +576,10 @@ var TOPICS = [
   { id:'aptitude', name:'Music aptitude test prep' }, { id:'interview', name:'Conservatoire interview coaching' },
   { id:'examready', name:'Digital Exam Ready Course' }, { id:'feedback', name:'Video Feedback (Online Coaching)' }, { id:'other', name:'Something else' }
 ];
+var MODES = ['Online', 'In person', 'Either'];
+var BUDGETS = ['Under £40', '£40 to £55', '£55 to £70', '£70 or more', 'Not sure yet'];
 var LEVELS = ['Complete beginner', 'Initial · Grade 1 to 3', 'Grade 4', 'Grade 5', 'Grade 6 to 7', 'Grade 8', 'Diploma', 'Conservatoire or above', 'Adult returning to music', 'Not sure'];
-var level = '';
+var level = '', lmode = '', budget = '';
 var step = 1, topic = null, avail = null, taken = [], pickDate = null, pickStart = null, calM = null, calY = null, sending = false, db = null;
 function $(id){ return document.getElementById(id); }
 function esc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -602,7 +611,11 @@ function hasFree(k){ return startsFor(k).length > 0; }
 function drawTopics(){
   $('fTopic').innerHTML = '<option value="">Choose a lesson or course…</option>' + TOPICS.map(function(t){ return '<option value="' + t.id + '"' + (topic === t.id ? ' selected' : '') + '>' + esc(t.name) + '</option>'; }).join('');
   $('fLevel').innerHTML = '<option value="">Choose a level…</option>' + LEVELS.map(function(l){ return '<option' + (level === l ? ' selected' : '') + '>' + esc(l) + '</option>'; }).join('');
+  $('fMode').innerHTML = MODES.map(function(m, i){ return '<button type="button" role="radio" aria-checked="' + (lmode === m) + '" class="' + (lmode === m ? 'on' : '') + '" onclick="pickMode(' + i + ')">' + esc(m) + '</button>'; }).join('');
+  $('fBudget').innerHTML = '<option value="">Choose a budget…</option>' + BUDGETS.map(function(b){ return '<option' + (budget === b ? ' selected' : '') + '>' + esc(b) + '</option>'; }).join('');
 }
+function pickMode(i){ lmode = MODES[i]; $('wMode').classList.remove('bad'); $('err1').textContent = ''; drawTopics(); drawDock(); }
+function pickBudget(v){ budget = v || ''; $('wBudget').classList.remove('bad'); $('err3').textContent = ''; drawDock(); }
 function pickTopic(id){ topic = id || null; $('wTopic').classList.remove('bad'); $('err1').textContent = ''; drawDock(); }
 function pickLevel(v){ level = v || ''; $('wLevel').classList.remove('bad'); $('err1').textContent = ''; drawDock(); }
 
@@ -642,19 +655,19 @@ function whenLong(){ var d = new Date(pickDate + 'T12:00:00Z'); return DAYS_L[d.
 /* step 3 */
 function topicName(){ var t = TOPICS.find(function(x){ return x.id === topic; }); return t ? t.name : ''; }
 function drawReview(){
-  $('review').innerHTML = '<div class="row"><span class="l">WHEN</span><span class="v">' + esc(whenText()) + ' (20 min)</span></div><div class="row"><span class="l">ABOUT</span><span class="v">' + esc(topicName()) + ' · ' + esc(level) + '</span></div><div class="row"><span class="l">WHERE</span><span class="v">Zoom · link sent by email</span></div>';
+  $('review').innerHTML = '<div class="row"><span class="l">WHEN</span><span class="v">' + esc(whenText()) + ' (20 min)</span></div><div class="row"><span class="l">ABOUT</span><span class="v">' + esc(topicName()) + ' · ' + esc(level) + '</span></div><div class="row"><span class="l">LESSONS</span><span class="v">' + esc(lmode) + '</span></div><div class="row"><span class="l">WHERE</span><span class="v">Zoom · link sent by email</span></div>';
 }
 function validDetails(show){
-  var name = $('fName').value.trim(), email = $('fEmail').value.trim(), eOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email), qOk = $('fNotes').value.trim().length >= 3;
-  if(show){ $('wName').classList.toggle('bad', !name); $('wEmail').classList.toggle('bad', !eOk); $('wNotes').classList.toggle('bad', !qOk); $('err3').textContent = !name ? 'Please tell us your name.' : !eOk ? 'Please enter a valid email so we can send your Zoom link.' : !qOk ? 'Please tell Eric what you’d like to ask.' : ''; }
-  return !!name && eOk && qOk;
+  var name = $('fName').value.trim(), email = $('fEmail').value.trim(), eOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email), qOk = $('fNotes').value.trim().length >= 3, bOk = !!budget;
+  if(show){ $('wName').classList.toggle('bad', !name); $('wEmail').classList.toggle('bad', !eOk); $('wNotes').classList.toggle('bad', !qOk); $('wBudget').classList.toggle('bad', !bOk); $('err3').textContent = !name ? 'Please tell us your name.' : !eOk ? 'Please enter a valid email so we can send your Zoom link.' : !bOk ? 'Please choose a budget per lesson.' : !qOk ? 'Please tell Eric what you’d like to ask.' : ''; }
+  return !!name && eOk && qOk && bOk;
 }
 ['fName','fEmail','fNotes'].forEach(function(id){ $(id).addEventListener('input', function(){ $('w' + id.slice(1)).classList.remove('bad'); $('err3').textContent = ''; drawDock(); }); });
 
 /* navigation */
-function canNext(){ return step === 1 ? !!(topic && level) : step === 2 ? !!(pickDate && pickStart != null) : step === 3 ? validDetails(false) : false; }
+function canNext(){ return step === 1 ? !!(topic && level && lmode) : step === 2 ? !!(pickDate && pickStart != null) : step === 3 ? validDetails(false) : false; }
 function go(n){
-  if(n > 0 && step === 1 && !(topic && level)){ $('wTopic').classList.toggle('bad', !topic); $('wLevel').classList.toggle('bad', !level); $('err1').textContent = !topic ? 'Please choose what you’d like to talk about.' : 'Please choose the current level.'; return; }
+  if(n > 0 && step === 1 && !(topic && level && lmode)){ $('wTopic').classList.toggle('bad', !topic); $('wLevel').classList.toggle('bad', !level); $('wMode').classList.toggle('bad', !lmode); $('err1').textContent = !topic ? 'Please choose what you’d like to talk about.' : !level ? 'Please choose the current level.' : 'Please choose online or in-person lessons.'; return; }
   if(moving){ if(n < 0){ var m = moving; moving = null; return manageScreen(m.id, m.k); } return moveNow(); }
   if(n > 0 && step === 3){ if(!validDetails(true)) return; return book(); }
   var to = step + n; if(to < 1 || to > 3) return; step = to; show(n < 0);
@@ -690,11 +703,11 @@ function calLinks(r){
 }
 function slotUtcIso(k, m){ /* UK time → UTC */ var noon = new Date(k + 'T12:00:00Z'), off = 0; try{ var p = new Intl.DateTimeFormat('en-GB', { timeZone:'Europe/London', timeZoneName:'shortOffset' }).formatToParts(noon).find(function(x){ return x.type === 'timeZoneName'; }).value; off = Number((p.match(/[+-]\d+/) || ['0'])[0]); }catch(e){} return new Date(Date.parse(k + 'T' + m2t(m) + ':00Z') - off * 3600e3).toISOString(); }
 var PEND = 'cadenzaConsultDraft';
-function draft(){ return { topic:topic, level:level, pickDate:pickDate, pickStart:pickStart, name:$('fName').value, email:$('fEmail').value, phone:$('fPhone').value, student:$('fStudent').value, notes:$('fNotes').value }; }
-function restore(d){ if(!d) return; topic = d.topic || null; level = d.level || ''; pickDate = d.pickDate || null; pickStart = d.pickStart == null ? null : d.pickStart; ['name','email','phone','student','notes'].forEach(function(k){ var el = $('f' + k.charAt(0).toUpperCase() + k.slice(1)); if(el && d[k] != null) el.value = d[k]; }); drawTopics(); }
+function draft(){ return { topic:topic, level:level, lmode:lmode, budget:budget, pickDate:pickDate, pickStart:pickStart, name:$('fName').value, email:$('fEmail').value, phone:$('fPhone').value, student:$('fStudent').value, notes:$('fNotes').value }; }
+function restore(d){ if(!d) return; topic = d.topic || null; level = d.level || ''; lmode = d.lmode || ''; budget = d.budget || ''; pickDate = d.pickDate || null; pickStart = d.pickStart == null ? null : d.pickStart; ['name','email','phone','student','notes'].forEach(function(k){ var el = $('f' + k.charAt(0).toUpperCase() + k.slice(1)); if(el && d[k] != null) el.value = d[k]; }); drawTopics(); }
 function book(){
   if(sending) return; sending = true; drawDock(); $('err3').textContent = '';
-  var body = { date:pickDate, start:pickStart, topic:topic, level:level, name:$('fName').value.trim(), email:$('fEmail').value.trim(), phone:$('fPhone').value.trim(),
+  var body = { date:pickDate, start:pickStart, topic:topic, level:level, mode:lmode, budget:budget, name:$('fName').value.trim(), email:$('fEmail').value.trim(), phone:$('fPhone').value.trim(),
     student:$('fStudent').value.trim(), notes:$('fNotes').value.trim(), website:$('fWebsite').value };
   try{ sessionStorage.setItem(PEND, JSON.stringify(draft())); }catch(e){}
   var p = window.SANDBOX ? new Promise(function(r){ setTimeout(function(){ r({ ok:true, url:'?cs=cs_demo' }); }, 600); })
@@ -711,7 +724,7 @@ function confirmBooking(cs){
   step = 4; show(false);
   $('doneLead').textContent = 'Confirming your booking…'; $('doneWhen').textContent = '…';
   var p = window.SANDBOX ? new Promise(function(r){ setTimeout(function(){ var d = {}; try{ d = JSON.parse(sessionStorage.getItem(PEND) || '{}'); }catch(e){}
-        r({ ok:true, date:d.pickDate, start:d.pickStart, zoom:{ url:'https://zoom.us/j/1234567890?pwd=demo', passcode:'cadenza' }, booking:{ name:d.name, email:d.email, phone:d.phone, student:d.student, level:d.level, topic:d.topic, notes:d.notes } }); }, 700); })
+        r({ ok:true, date:d.pickDate, start:d.pickStart, zoom:{ url:'https://zoom.us/j/1234567890?pwd=demo', passcode:'cadenza' }, booking:{ name:d.name, email:d.email, phone:d.phone, student:d.student, level:d.level, mode:d.lmode, budget:d.budget, topic:d.topic, notes:d.notes } }); }, 700); })
     : fetch(API + '/api/confirm', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ cs:cs }) }).then(function(r){ return r.json(); });
   p.then(function(j){
     history.replaceState(null, '', location.pathname);
@@ -723,9 +736,9 @@ function confirmBooking(cs){
       return;
     }
     try{ sessionStorage.removeItem(PEND); }catch(e){}
-    var bk = j.booking || {}; pickDate = j.date; pickStart = j.start; topic = bk.topic; level = bk.level;
+    var bk = j.booking || {}; pickDate = j.date; pickStart = j.start; topic = bk.topic; level = bk.level; lmode = bk.mode || lmode; budget = bk.budget || budget;
     var rec = { kind:'consultation', status:'pending', createdAt:Date.now(), name:bk.student || bk.name, parent:bk.student ? bk.name : '', email:bk.email, phone:bk.phone || '',
-      instrument:bk.topic, level:bk.level, teacher:'Eric', notes:('Free 20-min consultation (Zoom) · ' + topicName() + ' · ' + (bk.notes || '')).slice(0,500),
+      instrument:bk.topic, level:bk.level, teacher:'Eric', notes:('Free 20-min consultation (Zoom) · ' + topicName() + (bk.mode ? ' · lessons: ' + bk.mode : '') + (bk.budget ? ' · budget: ' + bk.budget : '') + ' · ' + (bk.notes || '')).slice(0,500), lessonMode:bk.mode || '', budget:bk.budget || '',
       date:j.date, start:m2t(j.start), dur:RULES.len, fee:0, mode:'online', payNow:0, payStatus:'card saved (£10 if missed)', zoom:j.zoom ? j.zoom.url : '', consultId:j.id };
     if(db && !window.SANDBOX){ try{ sessionStorage.getItem('sentRec_' + j.id) || db.collection('requests').add(rec).then(function(){ try{ sessionStorage.setItem('sentRec_' + j.id, '1'); }catch(e){} }).catch(function(e){ console.warn('scheduling app save failed', e); }); }catch(e){} }
     $('doneLead').textContent = 'Eric is looking forward to meeting you.';
