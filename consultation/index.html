@@ -523,7 +523,7 @@ h1,h2,.hero h1,.done h2,.callcard b{font-family:'Instrument Serif',Georgia,serif
     <div class="fld"><label for="fPhone">Phone or WhatsApp <i>· optional</i></label><input id="fPhone" type="tel" placeholder="e.g. 07123 456789" autocomplete="tel" inputmode="tel"></div>
     <div class="fld"><label for="fStudent">Student’s name <i>· optional, if it’s not you</i></label><input id="fStudent" placeholder="e.g. Emily, age 8" autocomplete="off"></div>
     <div class="fld" id="wBudget"><label for="fBudget">Budget per lesson</label><select class="sel" id="fBudget" onchange="pickBudget(this.value)"><option value="">Choose a budget…</option></select><small class="hint">Lessons are usually £35 to £90 depending on length and level. This helps Eric suggest the right option.</small></div>
-    <div class="fld" id="wNotes"><label for="fNotes">What would you like to ask Eric?</label><textarea id="fNotes" rows="3" placeholder="e.g. Is Ava ready for Grade 6? How often should she have lessons? Online or in person?"></textarea></div>
+    <div class="fld" id="wNotes"><label for="fNotes">What would you like to ask Eric?</label><textarea id="fNotes" rows="3" placeholder="e.g. Ava has just passed Grade 5. Is she ready for Grade 6 next term, and how often should she have lessons?"></textarea><small class="hint"><b>Please be clear about what you’d like help with.</b> Bookings without a clear, reasonable question may be cancelled.</small></div>
     <input class="hp" id="fWebsite" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="review" id="review" style="margin-top:6px"></div>
     <div class="note" style="margin-top:14px">💳 <b>Free, with a card to hold your time.</b> Nothing is charged now. We only charge <b>£10</b> if you miss the call, or cancel less than 24 hours before. You can cancel free from your confirmation email.</div>
@@ -658,8 +658,8 @@ function drawReview(){
   $('review').innerHTML = '<div class="row"><span class="l">WHEN</span><span class="v">' + esc(whenText()) + ' (20 min)</span></div><div class="row"><span class="l">ABOUT</span><span class="v">' + esc(topicName()) + ' · ' + esc(level) + '</span></div><div class="row"><span class="l">LESSONS</span><span class="v">' + esc(lmode) + '</span></div><div class="row"><span class="l">WHERE</span><span class="v">Zoom · link sent by email</span></div>';
 }
 function validDetails(show){
-  var name = $('fName').value.trim(), email = $('fEmail').value.trim(), eOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email), qOk = $('fNotes').value.trim().length >= 3, bOk = !!budget;
-  if(show){ $('wName').classList.toggle('bad', !name); $('wEmail').classList.toggle('bad', !eOk); $('wNotes').classList.toggle('bad', !qOk); $('wBudget').classList.toggle('bad', !bOk); $('err3').textContent = !name ? 'Please tell us your name.' : !eOk ? 'Please enter a valid email so we can send your Zoom link.' : !bOk ? 'Please choose a budget per lesson.' : !qOk ? 'Please tell Eric what you’d like to ask.' : ''; }
+  var name = $('fName').value.trim(), email = $('fEmail').value.trim(), eOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email), qOk = $('fNotes').value.trim().length >= 15, bOk = !!budget;
+  if(show){ $('wName').classList.toggle('bad', !name); $('wEmail').classList.toggle('bad', !eOk); $('wNotes').classList.toggle('bad', !qOk); $('wBudget').classList.toggle('bad', !bOk); $('err3').textContent = !name ? 'Please tell us your name.' : !eOk ? 'Please enter a valid email so we can send your Zoom link.' : !bOk ? 'Please choose a budget per lesson.' : !qOk ? 'Please tell Eric clearly what you’d like help with (a sentence or two).' : ''; }
   return !!name && eOk && qOk && bOk;
 }
 ['fName','fEmail','fNotes'].forEach(function(id){ $(id).addEventListener('input', function(){ $('w' + id.slice(1)).classList.remove('bad'); $('err3').textContent = ''; drawDock(); }); });
