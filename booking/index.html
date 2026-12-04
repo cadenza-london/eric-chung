@@ -599,7 +599,7 @@ function whenLong(){ if(flex) return 'Time to be arranged<br><span style="font-s
   return DAYS_L[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + '<br>' + ampm(pickStart) + ' – ' + ampm(pickStart + dur); }
 
 /* availability */
-/* Trial lesson rules: never before 10:30am; Saturdays must finish by 3pm; starts on the half-hour */
+/* Trial lesson rules: never before 10:30am; Saturdays must finish by 3pm; no online trials on Saturdays; starts on the half-hour */
 var TRIAL = { earliest: 10*60+30, satLatestEnd: 15*60, step: 30 };
 /* Jessica's availability is a simple weekly pattern (set on jessica.html) rather than a lesson timetable */
 function jessDays(){
@@ -618,6 +618,7 @@ function daysFor(){ return teacherOf() === 'Jessica' ? jessDays() : ((avail && a
 function startsFor(k){
   var ivs = daysFor()[k] || [], out = [];
   var dow = parse(k).getDay(), own = teacherOf() === 'Jessica';
+  if(mode === 'online' && dow === 6) return out;              /* online trial lessons are never on a Saturday */
   var latestEnd = (!own && dow === 6) ? TRIAL.satLatestEnd : 24*60;
   ivs.forEach(function(iv){
     if(typeof iv === 'string'){ var q = iv.split('-'); iv = [Number(q[0]), Number(q[1])]; }
@@ -649,6 +650,8 @@ function pickMode(m){
   var g = SERVICES.find(function(x){ return x.id === svc; });
   if(g && !svcAllowed(g, m)){ svc = null; inst = null; lvl = null; dur = null; pickDate = null; pickStart = null; if(openGroup === g.id) openGroup = null; calM = null; }
   if(pickDate && m === 'inperson' && pickDate < (function(){ var d = new Date(); d.setDate(d.getDate() + 2); return isoLocal(d); })()){ pickDate = null; pickStart = null; }
+  if(pickDate && m === 'online' && parse(pickDate).getDay() === 6){ pickDate = null; pickStart = null; }  /* no online trials on Saturdays */
+  $('fPref').placeholder = m === 'online' ? 'e.g. Weekday afternoons after 4pm, or Sunday mornings' : 'e.g. Weekday afternoons after 4pm, or Saturday mornings';
   if(m !== mode && promo){ promo = null; $('promoIn').value = ''; $('promoIn').disabled = false; setPromoMsg(''); } mode = m; drawMode(); drawServices(); drawDock();
   var first = $('svcList').hidden; $('lessonQ').hidden = false; $('svcList').hidden = false;
   if(pendingGroup){ var pg = pendingGroup; pendingGroup = null; if(openGroup !== pg) toggleGroup(pg); }
@@ -1119,12 +1122,12 @@ function boot(){
 }
 boot();
 </script>
-<!-- ═══════════ BLACK FRIDAY CODE PROMPT (until 30 Nov 2026, then "extended to 5 Dec") ═══════════
+<!-- ═══════════ BLACK FRIDAY CODE PROMPT (until 30 Nov 2026, then "extended to 6 Dec") ═══════════
      Paste this same block just before </body> on BOTH pages:
        cadenza-london.com/booking/  (shows ONLINE20 and BF2026)
        digital-exam-ready/upload.html  (a slim BLACKFRIDAY reminder bar, only for Video Feedback)
      It only adds a prompt; it doesn't touch the booking form, payments or schedule links.
-     Shows once per visit, and says "extended to 5 Dec" from 1 Dec and switches itself off after 23:59 on Fri 5 Dec 2026 (London time). -->
+     Shows once per visit, and says "extended to 6 Dec" from 1 Dec and switches itself off after 23:59 on Sun 6 Dec 2026 (London time). -->
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <style>
 #bfb-ov{position:fixed;inset:0;background:rgba(28,22,17,.55);z-index:1000;opacity:0;pointer-events:none;transition:opacity .3s ease}
@@ -1168,21 +1171,21 @@ boot();
 <script>
 (function(){
   var FIRST_END = Date.UTC(2026, 10, 30, 23, 59, 59); /* Sun 30 Nov 2026, 23:59:59 London (GMT) */
-  var END = Date.UTC(2026, 11, 5, 23, 59, 59);        /* extended: Fri 5 Dec 2026, 23:59:59 London (GMT) */
+  var END = Date.UTC(2026, 11, 6, 23, 59, 59);        /* extended: Sun 6 Dec 2026, 23:59:59 London (GMT) */
   var box = document.getElementById('bfb'), ov = document.getElementById('bfb-ov');
   if (!box) return;
   var force = /[?&]bfpreview/.test(location.search);
   if (Date.now() > END && !force) { box.remove(); ov.remove(); return; }
   var fromPopup = /[?&]bf=1/.test(location.search);
   var ext = Date.now() > FIRST_END || /[?&]bfext/.test(location.search);
-  if (ext) document.getElementById('bfb-band').textContent = 'BLACK FRIDAY · EXTENDED TO 5 DEC!';
+  if (ext) document.getElementById('bfb-band').textContent = 'BLACK FRIDAY · EXTENDED TO 6 DEC!';
   var coaching = /upload\.html/i.test(location.pathname) || /[?&]bfpage=coaching/.test(location.search);
   if (coaching && !/[?&]mode=coaching/.test(location.search) && !/[?&]bfpage=coaching/.test(location.search)) { box.remove(); ov.remove(); return; } /* exam-course uploads: no prompt */
   var KEY = (coaching ? 'bfCoachingSeen' : 'bfBookingSeen') + (ext ? 'Ext' : '');
   if (coaching) { /* Video Feedback: a slim bar at the top, so it never blocks the upload */
     box.remove(); ov.remove();
     var bar = document.createElement('div'); bar.id = 'bfb-bar'; bar.setAttribute('role','status');
-    bar.innerHTML = '<span><b>' + (ext ? 'BLACK FRIDAY · EXTENDED TO 5 DEC!' : 'BLACK FRIDAY') + '</b> 30% off · enter this code at payment</span><button class="bfb-c" type="button" data-code="BLACKFRIDAY">BLACKFRIDAY</button><button class="bfb-x" type="button" aria-label="Close">&times;</button>';
+    bar.innerHTML = '<span><b>' + (ext ? 'BLACK FRIDAY · EXTENDED TO 6 DEC!' : 'BLACK FRIDAY') + '</b> 30% off · enter this code at payment</span><button class="bfb-c" type="button" data-code="BLACKFRIDAY">BLACKFRIDAY</button><button class="bfb-x" type="button" aria-label="Close">&times;</button>';
     document.body.appendChild(bar);
     box = bar;
     bar.querySelector('.bfb-x').addEventListener('click', function(){ bar.classList.remove('on'); try { sessionStorage.setItem(KEY,'1'); } catch(e){} });

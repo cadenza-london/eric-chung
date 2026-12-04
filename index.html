@@ -3363,11 +3363,11 @@
   });
 
 </script>
-<!-- ═══════════ BLACK FRIDAY POPUP (until 30 Nov 2026, then "extended to 5 Dec") ═══════════
-     + swipe-right slide 2: New Year Debut Concert (online tickets). After 5 Dec only the concert slide shows,
+<!-- ═══════════ BLACK FRIDAY POPUP (until 30 Nov 2026, then "extended to 6 Dec") ═══════════
+     + swipe-right slide 2: New Year Debut Concert (online tickets). After 6 Dec only the concert slide shows,
        until the concert starts on Sat 30 Jan 2027.
      Paste this block just before </body> on cadenza-london.com.
-     From 1 Dec it says "Extended to 5 Dec!", then switches itself off after 23:59 on Fri 5 Dec 2026 (London time),
+     From 1 Dec it says "Extended to 6 Dec!", then switches itself off after 23:59 on Sun 6 Dec 2026 (London time),
      and stops the usual welcome popup opening by itself while the offer is live. -->
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -3494,7 +3494,7 @@
 <script>
 (function(){
   var FIRST_END = Date.UTC(2026, 10, 30, 23, 59, 59); /* Sun 30 Nov 2026, 23:59:59 London (GMT) */
-  var END = Date.UTC(2026, 11, 5, 23, 59, 59);        /* extended: Fri 5 Dec 2026, 23:59:59 London (GMT) */
+  var END = Date.UTC(2026, 11, 6, 23, 59, 59);        /* extended: Sun 6 Dec 2026, 23:59:59 London (GMT) */
   var CONCERT_END = Date.UTC(2027, 0, 30, 13, 30, 0);  /* concert starts Sat 30 Jan 2027, 1:30pm London (GMT) */
   var pop = document.getElementById('bf-pop'), ov = document.getElementById('bf-overlay');
   if (!pop) return;
@@ -3512,9 +3512,9 @@
   var ext = Date.now() > FIRST_END || /[?&]bfext/.test(location.search);
   var SEEN = !bfOn ? 'cadConcert2027Seen' : ext ? 'bf2026ExtSeen' : 'bf2026Seen'; /* each new phase shows the popup once more */
   if (ext && bfOn) {
-    document.getElementById('bf-band').textContent = 'EXTENDED TO 5 DEC!';
-    document.getElementById('bf-ends').textContent = 'Now ends midnight 5 Dec';
-    document.querySelectorAll('.bf-tick span:not(.ticker-sep)').forEach(function(x){ x.textContent = 'Black Friday extended to 5 Dec! · Up to 30% off'; });
+    document.getElementById('bf-band').textContent = 'EXTENDED TO 6 DEC!';
+    document.getElementById('bf-ends').textContent = 'Now ends midnight 6 Dec';
+    document.querySelectorAll('.bf-tick span:not(.ticker-sep)').forEach(function(x){ x.textContent = 'Black Friday extended to 6 Dec! · Up to 30% off'; });
   }
   /* while the offer is live, the usual welcome popup doesn't open by itself (the #join sign-up link still works) */
   var oldPop = document.getElementById('promo-popup');
