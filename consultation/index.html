@@ -727,7 +727,7 @@ function book(){
     if(j && j.ok && j.url){ $('nextBtn').innerHTML = '<span class="spin"></span> Opening Stripe'; location.href = j.url; return; }
     sending = false;
     if(j && j.error === 'taken'){ taken.push(pickDate + ' ' + m2t(pickStart)); pickStart = null; step = 2; show(true); $('times').insertAdjacentHTML('afterbegin', '<p class="err" style="margin-bottom:10px">' + esc(j.message) + '</p>'); return; }
-    $('err3').textContent = (j && j.message) || 'Sorry, that didn’t go through. Please try again, or email music@cadenza-london.com.'; drawDock();
+    $('err3').textContent = ((j && j.message) || 'Sorry, that didn’t go through. Please try again, or email music@cadenza-london.com.') + (j && j.detail ? ' (Stripe: ' + j.detail + ')' : ''); drawDock();
   }).catch(function(){ sending = false; drawDock(); $('err3').textContent = 'Sorry, online booking isn’t working right now. Please try again in a few minutes, or email music@cadenza-london.com with your preferred time and we’ll book you in.'; });
 }
 /* back from Stripe with the card saved: confirm, show the Zoom link */
