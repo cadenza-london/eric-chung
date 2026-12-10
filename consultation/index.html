@@ -566,7 +566,7 @@ h1,h2,.hero h1,.done h2,.callcard b{font-family:'Instrument Serif',Georgia,serif
 
 <script>
 var API = 'https://cadenza-consult.jessiemovement.workers.dev';
-var RULES = { from: 11*60, to: 14*60, len: 20, step: 20, minDays: 1, maxDays: 28 };   /* keep in step with the worker */
+var RULES = { from: 11*60, to: 14*60, len: 20, step: 20, gap: 15, minDays: 1, maxDays: 28 };   /* keep in step with the worker */
 var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 var DAYS_L = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 /* the lessons and courses Eric teaches (keep in step with TOPICS in the worker) */
@@ -597,11 +597,16 @@ function startsFor(k){
   var out = [], w = dowOf(k);
   if(w === 0 || w === 6 || k < first() || k > last()) return out;
   var ivs = (avail && avail.days && avail.days[k]) || [];
+  var busy = taken.filter(function(t){ return t.slice(0, 10) === k; }).map(function(t){ var q = t.slice(11).split(':'); return Number(q[0]) * 60 + Number(q[1]); });
   ivs.forEach(function(iv){
     if(typeof iv === 'string'){ var q = iv.split('-'); iv = [Number(q[0]), Number(q[1])]; }
-    var a = Math.max(iv[0], RULES.from), z = Math.min(iv[1], RULES.to);
-    var m = RULES.from + Math.ceil((a - RULES.from) / RULES.step) * RULES.step;
-    for(; m + RULES.len <= z; m += RULES.step) if(out.indexOf(m) === -1 && taken.indexOf(k + ' ' + m2t(m)) === -1) out.push(m);
+    /* Eric gets RULES.gap minutes after a lesson ends before a consultation can start */
+    var a = Math.max(iv[0] > 0 ? iv[0] + RULES.gap : iv[0], RULES.from), z = Math.min(iv[1], RULES.to);
+    var m = Math.ceil(a / 5) * 5;
+    for(; m + RULES.len <= z; m += RULES.step){
+      var clash = busy.some(function(b){ return b < m + RULES.len && m < b + RULES.len; });
+      if(!clash && out.indexOf(m) === -1) out.push(m);
+    }
   });
   return out.sort(function(x, y){ return x - y; });
 }
