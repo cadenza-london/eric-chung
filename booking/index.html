@@ -392,6 +392,7 @@ body{font-size:17px}
 .t.on,.cell button.on{background:linear-gradient(135deg,rgba(246,205,120,.8) 0%,rgba(236,169,69,.8) 55%,rgba(214,140,40,.8) 100%);border-color:rgba(196,128,30,.8);color:var(--ink)}
 #modeBox .choice.on{background:linear-gradient(135deg,rgba(246,205,120,.8) 0%,rgba(236,169,69,.8) 55%,rgba(214,140,40,.8) 100%);border-color:rgba(196,128,30,.8);box-shadow:0 0 0 1px rgba(196,128,30,.8) inset}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#promoBox[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -480,7 +481,7 @@ body{font-size:17px}
     <h2>Review your request</h2>
     <p class="lead">Check the details, then pay securely with Stripe. We'll email you to confirm.</p>
     <div class="review" id="review"></div>
-    <div class="promo">
+    <div class="promo" id="promoBox">
       <label for="promoIn">Have a discount code?</label>
       <div class="promorow"><input id="promoIn" placeholder="Enter your code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30"
         onkeydown="if(event.key==='Enter'){event.preventDefault();applyPromo();}"><button type="button" id="promoBtn" onclick="applyPromo()">Apply</button></div>
@@ -655,7 +656,7 @@ function pickMode(m){
   $('noSatNote').hidden = m !== 'online';
   $('prefSat').textContent = m === 'online' ? 'Online lessons run Monday to Friday (we’re closed at weekends for online).' : 'We’re closed on Sundays. Saturday lessons finish by 3pm.';
   $('fPref').placeholder = m === 'online' ? 'e.g. Weekday afternoons after 4pm' : 'e.g. Weekday afternoons after 4pm, or Saturday mornings';
-  if(m !== mode && promo){ promo = null; $('promoIn').value = ''; $('promoIn').disabled = false; setPromoMsg(''); } mode = m; drawMode(); drawServices(); drawDock();
+  if(m !== mode && promo){ promo = null; $('promoIn').value = ''; $('promoIn').disabled = false; setPromoMsg(''); } mode = m; $('promoBox').hidden = m === 'inperson'; /* no discount codes for in-person lessons */ drawMode(); drawServices(); drawDock();
   var first = $('svcList').hidden; $('lessonQ').hidden = false; $('svcList').hidden = false;
   if(pendingGroup){ var pg = pendingGroup; pendingGroup = null; if(openGroup !== pg) toggleGroup(pg); }
   else if(first) setTimeout(function(){ $('lessonQ').scrollIntoView({ behavior:'smooth', block:'start' }); }, 80); var k = document.querySelector('#s1 .k'); if(k) k.classList.remove('nudge'); }
@@ -1170,7 +1171,7 @@ boot();
   <div class="bfb-band"><span id="bfb-band">BLACK FRIDAY · UNTIL 30 NOV</span><button class="bfb-x" type="button" aria-label="Close">&times;</button></div>
   <div class="bfb-in">
     <h2 class="bfb-hl">Don't forget <em>your code.</em></h2>
-    <p class="bfb-tip">Enter it under “Have a discount code?” before you pay, or the Black Friday price won't apply.</p>
+    <p class="bfb-tip">Booking an online lesson? Enter it under “Have a discount code?” before you pay, or the Black Friday price won't apply. In-person lessons aren't discounted.</p>
     <div class="bfb-r" data-for="booking"><div><div class="bfb-t">Trial online lesson</div><div class="bfb-p">20% off · new customers only</div></div><button class="bfb-c" type="button" data-code="ONLINE20">ONLINE20</button></div>
     <button class="bfb-btn" type="button" id="bfb-ok">GOT IT, BOOK MY LESSON</button>
   </div>
