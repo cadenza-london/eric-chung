@@ -1085,11 +1085,11 @@ function helpDraw(){
     }
     else if(g === 'exam') h = '<p class="hq">Two ways Eric can help with your digital exam:</p>' +
       '<div class="hrec"><b>Video Feedback (online)</b><p>Send Eric a video of your exam piece from home. He marks it like the real exam and tells you exactly what to fix. From £15.</p>' + link(HELP_SITE + 'digital-exam-ready/upload.html?mode=coaching', 'Send a video') + '</div>' +
-      '<div class="hrec"><b>Digital Exam Ready Course (in person)</b><p>4 weeks in London for students with their pieces learnt: coaching, a mock exam with marks, and your exam video recorded on a grand piano.</p>' + link(HELP_SITE + 'digital-exam-ready/', 'See the exam course') + '</div>' +
+      '<div class="hrec"><b>Digital Exam Ready Course (in person)</b><p>4 weeks in London for students with their pieces learnt: coaching, a mock exam with marks, and your exam video recorded on a grand piano. Next intake: March 2027.</p>' + link(HELP_SITE + 'digital-exam-ready/', 'See the exam course') + '</div>' +
       '<button type="button" class="hlink" onclick="helpBook(\'piano\')">Still learning the pieces? Book a trial lesson</button>' +
       '<button type="button" class="hlink" onclick="helpOpen()">Start again</button>';
     else if(g === 'diploma') h = helpRec('Diploma &amp; conservatoire preparation', 'Eric prepares students for ABRSM ARSM, DipABRSM and LRSM, and Trinity ATCL, LTCL and FTCL. For auditions and interviews, book Conservatoire interview coaching (Diploma level and above).', book, "helpBook('interview')");
-    else if(g === 'sight') h = helpRec('Sight-Reading Club (online)', 'Weekly online piano sight-reading sessions on Tuesdays, in small groups by level. Play something new every week and read any score faster.', link(HELP_SITE + 'sight-reading-club/', 'See the Sight-Reading Club'), '');
+    else if(g === 'sight') h = helpRec('Sight-Reading Club (online)', 'Weekly online piano sight-reading sessions on Tuesdays, in small groups by level, launching February 2027. Join the waitlist to hear the dates first.', link(HELP_SITE + 'sight-reading-club/', 'See the Sight-Reading Club'), '');
   }
   $('helpBody').innerHTML = h;
 }
