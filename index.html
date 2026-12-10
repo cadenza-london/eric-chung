@@ -3417,6 +3417,42 @@
 .bf-bright .bf-intl{color:#8a6a1f;border-color:rgba(168,134,47,.45);background:#fffaf0}
 .bf-bright .bf-btn{background:#C9A84C;color:#2b2210}
 @media (hover:hover){.bf-bright .bf-btn:hover{background:#d8b85c}}
+/* "New ways to learn with Eric" (after Black Friday) */
+#bf-s-svc{background:linear-gradient(180deg,#fdeee6 0%,#fbf3df 38%,#fbf3df 100%)}
+.nw-hero{position:relative;padding:20px 22px 6px;overflow:hidden}
+.nw-ey{font-size:11px;letter-spacing:.26em;color:#a8862f;margin-bottom:6px!important}
+.nw-hl{font-size:36px!important;margin-bottom:10px!important}
+.nw-intl{margin-bottom:2px!important}
+.nw-note{position:absolute;color:#d4ae55;font-size:22px;opacity:.55;animation:nwFloat 4.5s ease-in-out infinite;pointer-events:none}
+.nw-note.n1{left:16px;top:20px}.nw-note.n2{right:20px;top:14px;font-size:26px;animation-delay:-1.4s;color:#e3a0b4}.nw-note.n3{left:30px;bottom:10px;font-size:18px;animation-delay:-2.6s;color:#b9a2dc}.nw-note.n4{right:34px;bottom:22px;font-size:14px;animation-delay:-.7s}
+@keyframes nwFloat{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-7px) rotate(6deg)}}
+.nw-cards{display:grid;gap:10px;padding:10px 16px 2px}
+.nw-card{display:flex;align-items:center;gap:12px;text-align:left;text-decoration:none;color:#3d2f12;background:#fffdf8;border:1px solid rgba(168,134,47,.25);border-radius:18px;padding:12px 12px 12px 12px;box-shadow:0 1px 0 rgba(168,134,47,.12),0 8px 18px -12px rgba(120,90,30,.45);transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s ease}
+.nw-card:active{transform:scale(.98)}
+@media (hover:hover){.nw-card:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(168,134,47,.12),0 14px 24px -14px rgba(120,90,30,.55)}}
+.nw-star{border:1.5px solid #d4ae55;background:linear-gradient(135deg,#fffdf8 0%,#fff6dc 100%)}
+.nw-ic{flex:none;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:24px;line-height:1}
+.nw-ic.lilac{background:#ece4f6}.nw-ic.blush{background:#f9e1d6}.nw-ic.butter{background:#fbeccb}
+.nw-tx{flex:1;min-width:0;display:grid;gap:2px}
+.nw-tx b{font:400 18px/1.15 'DM Serif Display',serif;color:#3d2f12}
+.nw-tx small{font-size:12.5px;line-height:1.35;color:#7a6440}
+.nw-chip{justify-self:start;margin-top:4px!important;font-style:normal;font-size:10.5px;font-weight:500;letter-spacing:.12em;color:#8a6a1f;background:#f6ead0;border-radius:99px;padding:3px 9px}
+.nw-chip.mint{background:#dcefe2;color:#2f6b45}.nw-chip.gold{background:#C9A84C;color:#2b2210}
+.nw-go{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#f6ead0;color:#8a6a1f;font-size:15px}
+.nw-foot{padding-top:12px!important}
+.nw-btn{border-radius:99px;margin-top:4px!important;box-shadow:0 3px 0 #a8862f}
+.nw-btn:active{box-shadow:none;transform:translateY(2px)}
+@media (prefers-reduced-motion:reduce){.nw-note{animation:none}}
+/* after Black Friday: "New ways to learn with Eric" slide (bright theme) */
+.bf-bright .bf-ey{color:#8a6a1f}
+.bf-bright .bf-r{border-bottom-color:rgba(168,134,47,.25)}
+.bf-bright .bf-t{color:#3d2f12}
+.bf-bright .bf-p{color:#8a6a1f}
+.bf-bright .bf-c{color:#5a4410;border-color:#a8862f;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:40px}
+.bf-bright .bf-more{color:#6b5214;border-color:rgba(168,134,47,.55);background:rgba(201,168,76,.14)}
+.bf-bright .bf-ft{color:#8a7458}
+.bf-bright .bf-ft a{color:#8a6a1f}
+@media (hover:hover){.bf-bright .bf-c:hover{background:rgba(201,168,76,.18)}}
 #bf-pop.lit{background:#fbf3df;border-color:rgba(168,134,47,.5)}
 #bf-pop.lit .bf-arr{color:#8a6a1f;border-color:rgba(168,134,47,.5)}
 #bf-pop.lit .bf-dot{background:rgba(168,134,47,.3)}
@@ -3480,6 +3516,37 @@
   </div>
   </section>
 
+  <section class="bf-slide bf-bright" id="bf-s-svc" aria-label="New ways to learn with Eric">
+  <div class="bf-band">&#10022; NEW AT CADENZA LONDON &#10022;</div>
+  <div class="nw-hero">
+    <span class="nw-note n1" aria-hidden="true">&#9834;</span><span class="nw-note n2" aria-hidden="true">&#9835;</span><span class="nw-note n3" aria-hidden="true">&#9833;</span><span class="nw-note n4" aria-hidden="true">&#10022;</span>
+    <p class="nw-ey">ONLINE &amp; IN LONDON</p>
+    <h2 class="bf-hl nw-hl"><b>New ways to</b><em>learn with Eric</em></h2>
+    <span class="bf-intl nw-intl">&#127757; Open to international students</span>
+  </div>
+  <div class="nw-cards">
+    <a class="nw-card bf-go" href="https://cadenza-london.com/sight-reading-club/#book">
+      <span class="nw-ic lilac" aria-hidden="true">&#127932;</span>
+      <span class="nw-tx"><b>Sight-Reading Club</b><small>Read new music together every Tuesday on Zoom</small><i class="nw-chip mint">FREE ALL FEBRUARY</i></span>
+      <span class="nw-go" aria-hidden="true">&rarr;</span>
+    </a>
+    <a class="nw-card bf-go" href="https://cadenza-london.com/digital-exam-ready/upload.html?mode=coaching&amp;pkg=single">
+      <span class="nw-ic blush" aria-hidden="true">&#127909;</span>
+      <span class="nw-tx"><b>Video Feedback</b><small>Send a video from home, Eric marks it like an examiner</small><i class="nw-chip">FROM &pound;15</i></span>
+      <span class="nw-go" aria-hidden="true">&rarr;</span>
+    </a>
+    <a class="nw-card nw-star bf-go" href="https://cadenza-london.com/digital-exam-ready/">
+      <span class="nw-ic butter" aria-hidden="true">&#127941;</span>
+      <span class="nw-tx"><b>Digital Exam Ready Course</b><small>Coached, marked &amp; recorded on a grand piano</small><i class="nw-chip gold">MARCH 2027 INTAKE</i></span>
+      <span class="nw-go" aria-hidden="true">&rarr;</span>
+    </a>
+  </div>
+  <div class="bf-in nw-foot">
+    <a class="bf-btn nw-btn bf-go" href="https://cadenza-london.com/booking/">BOOK A TRIAL LESSON &rarr;</a>
+    <button class="bf-more" type="button" id="bf-more2">&#127881; Scroll right for this year's concert <span aria-hidden="true">&rarr;</span></button>
+  </div>
+  </section>
+
   <section class="bf-slide bf-bright" id="bf-s-concert" aria-label="New Year Debut Concert">
   <div class="bf-band">NEW YEAR DEBUT CONCERT</div>
   <img class="bf-cimg" src="images/new-year-concert-2027.jpg" alt="Cadenza London students performing and receiving certificates at last year's concert" loading="lazy" width="760" height="760">
@@ -3510,16 +3577,16 @@
   var force = /[?&]bfpreview/.test(location.search);
   var bfOn = Date.now() <= END || force;
   if (!bfOn && Date.now() > CONCERT_END) { pop.remove(); ov.remove(); var t = document.getElementById('bf-tab'); if (t) t.remove(); document.querySelectorAll('.bf-tick,.concert-tick').forEach(function(x){ x.remove(); }); return; }
-  if (!bfOn) { /* after Black Friday: concert slide only */
+  if (!bfOn) { /* after Black Friday: page 1 "New ways to learn with Eric" (Sight-Reading Club, Video Feedback, Exam Ready Course), page 2 the concert */
     var sb = document.getElementById('bf-s-bf'); if (sb) sb.remove();
     document.querySelectorAll('.bf-tick').forEach(function(x){ x.remove(); });
-    pop.classList.add('one'); pop.setAttribute('aria-label','New Year Debut Concert');
+    pop.setAttribute('aria-label','New ways to learn with Eric, and the New Year Debut Concert');
     var tb = document.getElementById('bf-tab');
-    if (tb) { tb.innerHTML = '<b>&#9733;</b> NEW YEAR CONCERT &middot; ONLINE TICKETS'; tb.setAttribute('aria-label','Show the New Year Debut Concert'); }
-  }
+    if (tb) { tb.innerHTML = '<b>&#9733;</b> NEW AT CADENZA &middot; CONCERT TICKETS'; tb.setAttribute('aria-label','Show what is new at Cadenza London'); }
+  } else { var sv = document.getElementById('bf-s-svc'); if (sv) sv.remove(); }
   document.body.classList.add('bf-live');
   var ext = Date.now() > FIRST_END || /[?&]bfext/.test(location.search);
-  var SEEN = !bfOn ? 'cadConcert2027Seen' : ext ? 'bf2026Ext15Seen' : 'bf2026Seen'; /* each new phase shows the popup once more */
+  var SEEN = !bfOn ? 'cadNewWays2027Seen' : ext ? 'bf2026Ext15Seen' : 'bf2026Seen'; /* each new phase shows the popup once more */
   if (ext && bfOn) {
     document.getElementById('bf-band').textContent = 'EXTENDED TO 15 DEC!';
     document.getElementById('bf-ends').textContent = 'Now ends midnight 15 Dec';
@@ -3545,7 +3612,7 @@
   var autoT = null, touched = false;
   function open(){
     if (track) track.scrollLeft = 0; touched = false; clearTimeout(autoT);
-    /* 3.5 seconds after the Black Friday slide appears, slide over to the concert (unless they're already using the popup) */
+    /* 3.5 seconds after page 1 appears, slide over to the concert (unless they're already using the popup) */
     if (track && track.children.length > 1) autoT = setTimeout(function(){ if (pop.classList.contains('on') && !touched && idx() === 0) go(1); }, 3500);
     pop.classList.add('on'); ov.classList.add('on'); document.body.style.overflow = 'hidden'; if (tab) tab.classList.remove('on'); }
   function close(){
@@ -3589,6 +3656,8 @@
   if (prev) prev.addEventListener('click', function(){ go(idx() - 1); });
   var more = document.getElementById('bf-more');
   if (more) more.addEventListener('click', function(){ touched = true; clearTimeout(autoT); go(1); });
+  var more2 = document.getElementById('bf-more2');
+  if (more2) more2.addEventListener('click', function(){ touched = true; clearTimeout(autoT); go(1); });
   if (next) next.addEventListener('click', function(){ go(idx() + 1); });
   pop.addEventListener('keydown', function(e){ if (e.key === 'ArrowRight') go(idx() + 1); if (e.key === 'ArrowLeft') go(idx() - 1); });
   /* only a real swipe, a code tap or an arrow stops the automatic slide (a plain tap to read doesn't) */
