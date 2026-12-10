@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cadenza-london.com/consultation/">
 <meta property="og:title" content="Free 20-minute consultation with Eric | Cadenza London">
-<meta property="og:description" content="A relaxed Zoom chat about lessons, exams and which course suits you. Weekdays 11am to 3pm.">
+<meta property="og:description" content="A relaxed Zoom chat about lessons, exams and which course suits you. Weekdays 11am to 2pm.">
 <meta property="og:image" content="https://cadenza-london.com/IMG_2276.jpeg">
 <meta name="theme-color" content="#FBF4EA">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -482,7 +482,7 @@ h1,h2,.hero h1,.done h2,.callcard b{font-family:'Instrument Serif',Georgia,serif
   <div class="eyebrow"><i></i>FREE 20-MIN VIDEO CALL</div>
   <h1><span class="hl-pink">Not sure where to start?</span> Talk it through <span class="hl-mari">with Eric</span></h1>
   <p>A relaxed Zoom chat about lessons, exams and goals, for children and adults. Eric will suggest the lessons or course that suit you best.</p>
-  <div class="callcard"><img src="/sight-reading-club/eric-chung.jpg" alt="Eric Chung"><div><b>Eric Chung</b><span>Headteacher, Cadenza London Music Academy. He’ll listen, answer your questions and suggest the best next step.</span><br><span class="live">ZOOM · WEEKDAYS 11AM–3PM</span></div></div>
+  <div class="callcard"><img src="/sight-reading-club/eric-chung.jpg" alt="Eric Chung"><div><b>Eric Chung</b><span>Headteacher, Cadenza London Music Academy. He’ll listen, answer your questions and suggest the best next step.</span><br><span class="live">ZOOM · WEEKDAYS 11AM–2PM</span></div></div>
   <ol class="how3"><li><b>Pick a time</b>20 minutes, on a weekday</li><li><b>Save a card</b>Nothing is charged</li><li><b>Join on Zoom</b>Link sent straight away</li></ol>
   <div class="chips"><span>Free, no commitment</span><span>English · Cantonese · Mandarin</span><span>Change or cancel free up to 24h before</span></div>
   <p class="prep">💳 We save your card with Stripe to hold your time. Nothing is charged: we only charge £10 if you miss the call, or cancel less than 24 hours before.</p>
@@ -501,7 +501,7 @@ h1,h2,.hero h1,.done h2,.callcard b{font-family:'Instrument Serif',Georgia,serif
   <section class="step" id="s2">
     <div class="moving" id="movingNote" hidden>🗓️ <b>Choosing a new time</b> for your consultation. Your Zoom link stays the same.</div>
     <h2>Date &amp; time</h2>
-    <p class="lead">Weekdays between 11am and 3pm (UK time), up to four weeks ahead. Dates with a dot have free times.</p>
+    <p class="lead">Weekdays between 11am and 2pm (UK time), up to four weeks ahead. Dates with a dot have free times.</p>
     <div class="calwrap">
       <div class="calhead">
         <button onclick="moveMonth(-1)" id="prevM" aria-label="Previous month"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -566,7 +566,7 @@ h1,h2,.hero h1,.done h2,.callcard b{font-family:'Instrument Serif',Georgia,serif
 
 <script>
 var API = 'https://cadenza-consult.jessiemovement.workers.dev';
-var RULES = { from: 11*60, to: 15*60, len: 20, step: 20, minDays: 1, maxDays: 28 };   /* keep in step with the worker */
+var RULES = { from: 11*60, to: 14*60, len: 20, step: 20, minDays: 1, maxDays: 28 };   /* keep in step with the worker */
 var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 var DAYS_L = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 /* the lessons and courses Eric teaches (keep in step with TOPICS in the worker) */
@@ -592,7 +592,7 @@ function dowOf(k){ return new Date(k + 'T12:00:00Z').getUTCDay(); }
 function first(){ return addDays(ukDay(), RULES.minDays); }
 function last(){ return addDays(ukDay(), RULES.maxDays); }
 
-/* free 20-minute starts on a day: weekdays 11am–3pm, inside Eric's free time from the scheduling app, not already booked */
+/* free 20-minute starts on a day: weekdays 11am–2pm, inside Eric's free time from the scheduling app, not already booked */
 function startsFor(k){
   var out = [], w = dowOf(k);
   if(w === 0 || w === 6 || k < first() || k > last()) return out;
