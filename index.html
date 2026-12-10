@@ -1874,10 +1874,10 @@
       <span>Black Friday · Up to 30% off · Until 30 Nov only</span>
       <a href="#black-friday">See the codes →</a>
     </div>
-    <div class="ticker-item">
+    <div class="ticker-item concert-tick">
       <span class="ticker-sep">✦</span>
-      <span>Out Now · November Newsletter</span>
-      <a href="https://cadenza-london.com/newsletter-nov2026/">Read It →</a>
+      <span>New Year Debut Concert · Sat 30 Jan 2027 · Watch from anywhere</span>
+      <a href="https://luma.com/ieb75s8k" target="_blank" rel="noopener">Get Online Tickets →</a>
     </div>
     <div class="ticker-item">
       <span class="ticker-sep">✦</span>
@@ -1891,8 +1891,13 @@
     </div>
     <div class="ticker-item">
       <span class="ticker-sep">✦</span>
-      <span>New · In-Person 4-Week Digital Exam Ready Course · Starts November</span>
-      <a href="https://cadenza-london.com/digital-exam-ready/">Find Out More →</a>
+      <span>4-Week Digital Exam Ready Course · Next intake March 2027</span>
+      <a href="https://cadenza-london.com/digital-exam-ready/">Register Interest →</a>
+    </div>
+    <div class="ticker-item">
+      <span class="ticker-sep">✦</span>
+      <span>Online Off-Peak · Weekdays 11am–3pm · Code OFFPEAK: Grade 8 10% off, Diploma 20% off</span>
+      <a href="https://cadenza-london.com/booking/">Book a Trial →</a>
     </div>
     <div class="ticker-item">
       <span class="ticker-sep">✦</span>
@@ -1904,10 +1909,10 @@
       <span>Black Friday · Up to 30% off · Until 30 Nov only</span>
       <a href="#black-friday">See the codes →</a>
     </div>
-    <div class="ticker-item">
+    <div class="ticker-item concert-tick">
       <span class="ticker-sep">✦</span>
-      <span>Out Now · November Newsletter</span>
-      <a href="https://cadenza-london.com/newsletter-nov2026/">Read It →</a>
+      <span>New Year Debut Concert · Sat 30 Jan 2027 · Watch from anywhere</span>
+      <a href="https://luma.com/ieb75s8k" target="_blank" rel="noopener">Get Online Tickets →</a>
     </div>
     <div class="ticker-item">
       <span class="ticker-sep">✦</span>
@@ -1921,8 +1926,13 @@
     </div>
     <div class="ticker-item">
       <span class="ticker-sep">✦</span>
-      <span>New · In-Person 4-Week Digital Exam Ready Course · Starts November</span>
-      <a href="https://cadenza-london.com/digital-exam-ready/">Find Out More →</a>
+      <span>4-Week Digital Exam Ready Course · Next intake March 2027</span>
+      <a href="https://cadenza-london.com/digital-exam-ready/">Register Interest →</a>
+    </div>
+    <div class="ticker-item">
+      <span class="ticker-sep">✦</span>
+      <span>Online Off-Peak · Weekdays 11am–3pm · Code OFFPEAK: Grade 8 10% off, Diploma 20% off</span>
+      <a href="https://cadenza-london.com/booking/">Book a Trial →</a>
     </div>
     <div class="ticker-item">
       <span class="ticker-sep">✦</span>
@@ -3499,7 +3509,7 @@
   if (!pop) return;
   var force = /[?&]bfpreview/.test(location.search);
   var bfOn = Date.now() <= END || force;
-  if (!bfOn && Date.now() > CONCERT_END) { pop.remove(); ov.remove(); var t = document.getElementById('bf-tab'); if (t) t.remove(); document.querySelectorAll('.bf-tick').forEach(function(x){ x.remove(); }); return; }
+  if (!bfOn && Date.now() > CONCERT_END) { pop.remove(); ov.remove(); var t = document.getElementById('bf-tab'); if (t) t.remove(); document.querySelectorAll('.bf-tick,.concert-tick').forEach(function(x){ x.remove(); }); return; }
   if (!bfOn) { /* after Black Friday: concert slide only */
     var sb = document.getElementById('bf-s-bf'); if (sb) sb.remove();
     document.querySelectorAll('.bf-tick').forEach(function(x){ x.remove(); });
