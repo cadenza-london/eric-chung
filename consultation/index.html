@@ -176,6 +176,8 @@ select.sel:focus,.fld input:focus,.fld textarea:focus{outline:none;border-color:
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .err{color:var(--bad);font-size:13px;font-weight:600;margin:4px 0 0;min-height:18px}
 .fld.bad input{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad) inset}
+.fld.bad textarea,.fld.bad select{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad) inset}
+.fe{color:var(--bad);font-size:14px;font-weight:600;margin:8px 2px 0}
 
 /* review */
 .review{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden}
@@ -620,7 +622,7 @@ function drawTopics(){
   $('fBudget').innerHTML = '<option value="">Choose a budget…</option>' + BUDGETS.map(function(b){ return '<option' + (budget === b ? ' selected' : '') + '>' + esc(b) + '</option>'; }).join('');
 }
 function pickMode(i){ lmode = MODES[i]; $('wMode').classList.remove('bad'); $('err1').textContent = ''; drawTopics(); drawDock(); }
-function pickBudget(v){ budget = v || ''; $('wBudget').classList.remove('bad'); $('err3').textContent = ''; drawDock(); }
+function pickBudget(v){ budget = v || ''; $('wBudget').classList.remove('bad'); var f = $('wBudget').querySelector('.fe'); if(f) f.remove(); $('err3').textContent = ''; drawDock(); }
 function pickTopic(id){ topic = id || null; $('wTopic').classList.remove('bad'); $('err1').textContent = ''; drawDock(); }
 function pickLevel(v){ level = v || ''; $('wLevel').classList.remove('bad'); $('err1').textContent = ''; drawDock(); }
 
@@ -664,17 +666,21 @@ function drawReview(){
 }
 function validDetails(show){
   var name = $('fName').value.trim(), email = $('fEmail').value.trim(), eOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email), qOk = $('fNotes').value.trim().length >= 15, bOk = !!budget;
-  if(show){ $('wName').classList.toggle('bad', !name); $('wEmail').classList.toggle('bad', !eOk); $('wNotes').classList.toggle('bad', !qOk); $('wBudget').classList.toggle('bad', !bOk); $('err3').textContent = !name ? 'Please tell us your name.' : !eOk ? 'Please enter a valid email so we can send your Zoom link.' : !bOk ? 'Please choose a budget per lesson.' : !qOk ? 'Please tell Eric clearly what you’d like help with (a sentence or two).' : ''; }
+  document.querySelectorAll('#s3 .fe').forEach(function(x){ x.remove(); });
+  if(show){ var fb = !name ? ['wName','Please tell us your name.'] : !eOk ? ['wEmail','Please enter a valid email so we can send your Zoom link.'] : !bOk ? ['wBudget','Please choose a budget per lesson.'] : !qOk ? ['wNotes','Please write a sentence or two (at least 15 characters).'] : null;
+    if(fb) $(fb[0]).insertAdjacentHTML('beforeend', '<p class="fe" role="alert">' + fb[1] + '</p>'); }
+  if(show){ $('wName').classList.toggle('bad', !name); $('wEmail').classList.toggle('bad', !eOk); $('wNotes').classList.toggle('bad', !qOk); $('wBudget').classList.toggle('bad', !bOk); $('err3').textContent = !name ? 'Please tell us your name.' : !eOk ? 'Please enter a valid email so we can send your Zoom link.' : !bOk ? 'Please choose a budget per lesson.' : !qOk ? 'Please tell Eric what you’d like help with: a sentence or two (at least 15 characters).' : ''; }
   return !!name && eOk && qOk && bOk;
 }
-['fName','fEmail','fNotes'].forEach(function(id){ $(id).addEventListener('input', function(){ $('w' + id.slice(1)).classList.remove('bad'); $('err3').textContent = ''; drawDock(); }); });
+['fName','fEmail','fNotes'].forEach(function(id){ $(id).addEventListener('input', function(){ $('w' + id.slice(1)).classList.remove('bad'); $('err3').textContent = ''; var f = $('w' + id.slice(1)).querySelector('.fe'); if(f) f.remove(); drawDock(); }); });
 
 /* navigation */
 function canNext(){ return step === 1 ? !!(topic && level && lmode) : step === 2 ? !!(pickDate && pickStart != null) : step === 3 ? validDetails(false) : false; }
 function go(n){
   if(n > 0 && step === 1 && !(topic && level && lmode)){ $('wTopic').classList.toggle('bad', !topic); $('wLevel').classList.toggle('bad', !level); $('wMode').classList.toggle('bad', !lmode); $('err1').textContent = !topic ? 'Please choose what you’d like to talk about.' : !level ? 'Please choose the current level.' : 'Please choose online or in-person lessons.'; return; }
   if(moving){ if(n < 0){ var m = moving; moving = null; return manageScreen(m.id, m.k); } return moveNow(); }
-  if(n > 0 && step === 3){ if(!validDetails(true)) return; return book(); }
+  if(n > 0 && step === 2 && !moving && !(pickDate && pickStart != null)){ var t = $('times'); if(t && !t.querySelector('.err.pick')) t.insertAdjacentHTML('afterbegin', '<p class="err pick" style="margin-bottom:10px">' + (pickDate ? 'Please choose a time.' : 'Please choose a date with a dot, then a time.') + '</p>'); return; }
+  if(n > 0 && step === 3){ if(!validDetails(true)){ var bad = document.querySelector('#s3 .bad'); if(bad) bad.scrollIntoView({ behavior:'smooth', block:'center' }); return; } return book(); }
   var to = step + n; if(to < 1 || to > 3) return; step = to; show(n < 0);
 }
 function show(back){
@@ -694,7 +700,7 @@ function show(back){
 }
 function drawDock(){
   var nb = $('nextBtn'), arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-  nb.disabled = sending || (step !== 1 && !canNext()); nb.classList.toggle('dim', step === 1 && !canNext());
+  nb.disabled = sending; nb.classList.toggle('dim', !canNext());   /* always tappable: a tap explains what is missing */
   nb.innerHTML = moving ? (sending ? '<span class="spin"></span> Moving' : 'Move to this time ' + arrow) : step === 3 ? (sending ? '<span class="spin"></span> Opening Stripe' : 'Save card &amp; book ' + arrow) : 'Continue ' + arrow;
   $('dockSum').innerHTML = moving ? '<b>New time</b>' + esc(whenText() || 'Now: ' + moving.when) : '<b>Free consultation · 20 min</b>' + esc(whenText() || (step === 2 ? 'Choose a date and time' : topic ? topicName() : 'Choose a topic to begin'));
 }
