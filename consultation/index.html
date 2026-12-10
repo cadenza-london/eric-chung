@@ -503,7 +503,7 @@ h1,h2,.hero h1,.done h2,.callcard b{font-family:'Instrument Serif',Georgia,serif
   <section class="step" id="s2">
     <div class="moving" id="movingNote" hidden>🗓️ <b>Choosing a new time</b> for your consultation. Your Zoom link stays the same.</div>
     <h2>Date &amp; time</h2>
-    <p class="lead">Weekdays between 11am and 2pm (UK time), up to four weeks ahead. Dates with a dot have free times.</p>
+    <p class="lead">Weekdays between 11am and 2pm (UK time). Book at least 2 days ahead, up to four weeks ahead. Dates with a dot have free times.</p>
     <div class="calwrap">
       <div class="calhead">
         <button onclick="moveMonth(-1)" id="prevM" aria-label="Previous month"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -568,7 +568,7 @@ h1,h2,.hero h1,.done h2,.callcard b{font-family:'Instrument Serif',Georgia,serif
 
 <script>
 var API = 'https://cadenza-consult.jessiemovement.workers.dev';
-var RULES = { from: 11*60, to: 14*60, len: 20, step: 20, gap: 15, minDays: 1, maxDays: 28 };   /* keep in step with the worker */
+var RULES = { from: 11*60, to: 14*60, len: 20, step: 20, gap: 15, minDays: 2, maxDays: 28 };   /* keep in step with the worker */
 var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 var DAYS_L = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 /* the lessons and courses Eric teaches (keep in step with TOPICS in the worker) */
