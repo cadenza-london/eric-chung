@@ -1089,7 +1089,7 @@ function helpDraw(){
       '<button type="button" class="hlink" onclick="helpBook(\'piano\')">Still learning the pieces? Book a trial lesson</button>' +
       '<button type="button" class="hlink" onclick="helpOpen()">Start again</button>';
     else if(g === 'diploma') h = helpRec('Diploma &amp; conservatoire preparation', 'Eric prepares students for ABRSM ARSM, DipABRSM and LRSM, and Trinity ATCL, LTCL and FTCL. For auditions and interviews, book Conservatoire interview coaching (Diploma level and above).', book, "helpBook('interview')");
-    else if(g === 'sight') h = helpRec('Sight-Reading Club (online)', 'Weekly online piano sight-reading sessions on Tuesdays, in small groups by level, launching February 2027. Join the waitlist to hear the dates first.', link(HELP_SITE + 'sight-reading-club/', 'See the Sight-Reading Club'), '');
+    else if(g === 'sight') h = helpRec('Sight-Reading Club (online)', 'Weekly online piano sight-reading sessions on Tuesdays, in small groups by level, launching February 2027 (free all February). Join the waitlist to hear the dates first.', link(HELP_SITE + 'sight-reading-club/', 'See the Sight-Reading Club'), '');
   }
   $('helpBody').innerHTML = h;
 }
