@@ -1147,6 +1147,22 @@
     font-size: 0.84rem; line-height: 1.75; color: var(--mid); font-weight: 300;
   }
 
+  /* compact results cards (Dec 2026): smaller boxes, room for 9+ students */
+  .portfolio-header { margin-bottom: 3rem; }
+  .portfolio-grid { gap: 1rem; max-width: 1100px; margin: 0 auto; }
+  .portfolio-card { padding: 1.3rem 1.3rem 1.2rem; display: grid; grid-template-columns: auto 1fr; column-gap: .8rem; align-content: start; }
+  .portfolio-card:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,0.07); }
+  .portfolio-award { font-size: 1.5rem; margin: 0; grid-row: span 2; line-height: 1; padding-top: .15rem; }
+  .portfolio-name { font-size: 1.15rem; margin-bottom: .15rem; line-height: 1.2; }
+  .portfolio-result { font-size: .62rem; letter-spacing: .14em; margin-bottom: 0; line-height: 1.5; }
+  .portfolio-desc { grid-column: 1 / -1; font-size: .8rem; line-height: 1.6; margin-top: .7rem; }
+  @media (max-width: 600px) {
+    .portfolio-header { margin-bottom: 2rem; }
+    .portfolio-grid { gap: .7rem; }
+    .portfolio-card { padding: 1rem 1rem .95rem; }
+    .portfolio-desc { margin-top: .5rem; }
+  }
+
   /* ── TESTIMONIALS ── */
   #testimonials {
     padding: 8rem 8rem;
@@ -2222,6 +2238,12 @@
   </div>
   <div class="portfolio-grid">
     <div class="portfolio-card fade-up">
+      <div class="portfolio-award">🥈</div>
+      <div class="portfolio-name">Hongyi</div>
+      <div class="portfolio-result">Piano · 1-on-1 with Eric</div>
+      <p class="portfolio-desc">Second Prize in the Advanced category of the Lumière International Youth Piano Competition 2026 at the Royal Academy of Music, Highly Commended at the London International Chopin Competition, and Grade 8 Distinction.</p>
+    </div>
+    <div class="portfolio-card fade-up">
       <div class="portfolio-award">🎼</div>
       <div class="portfolio-name">Audrey Yeung</div>
       <div class="portfolio-result">Piano · In-person 1-on-1 with Eric</div>
@@ -2248,7 +2270,7 @@
     <div class="portfolio-card fade-up">
       <div class="portfolio-award">🏆</div>
       <div class="portfolio-name">Nikhil</div>
-      <div class="portfolio-result">Violin · Video Feedback <small class="oc-sub" style="font-size:.72em;font-weight:400;opacity:.8;letter-spacing:inherit;text-transform:inherit;white-space:nowrap">(Online Coaching)</small>, online lessons &amp; exam accompaniment</div>
+      <div class="portfolio-result">Violin · Online coaching, lessons &amp; accompaniment</div>
       <p class="portfolio-desc">One month before his Grade 8 violin exam, he was only about halfway ready. With Video Feedback <small class="oc-sub" style="font-size:.72em;font-weight:400;opacity:.8;letter-spacing:inherit;text-transform:inherit;white-space:nowrap">(Online Coaching)</small>, online lessons and Eric as his accompanist on the day, he passed with Merit.</p>
     </div>
   </div>
