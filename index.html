@@ -2458,7 +2458,7 @@
         <li><b>Written notes</b> on each piece you send</li>
         <li><b>A short video reply</b> from Eric</li>
         <li><b>A predicted mark and practice plan</b> <em>(Full Exam Check)</em></li>
-        <li><b>By email within 5 days</b> <em>(48-hour express +£10)</em></li>
+        <li><b>By email within 3 working days</b> <em>(⚡ Express within 24 hours: +£5 one piece, +£8 full exam)</em></li>
       </ul>
       <p class="vf-kick" style="margin-top:1.4rem">What you send</p>
       <ul class="vf-need">
@@ -2497,7 +2497,7 @@
       </div>
       <p style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.6rem;">Receive</p>
       <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:#FDFAF5;font-weight:300;margin-bottom:0.6rem;">Get Eric's Response</p>
-      <p style="font-size:0.78rem;color:rgba(253,250,245,0.5);line-height:1.7;font-weight:300;">Get Eric's feedback by email within 5 days: what's working, what to fix and how to practise it.</p>
+      <p style="font-size:0.78rem;color:rgba(253,250,245,0.5);line-height:1.7;font-weight:300;">Get Eric's feedback by email within 3 working days, or within 24 hours with Express: what's working, what to fix and how to practise it.</p>
     </div>
   </div>
 
@@ -2532,7 +2532,7 @@
     </div>
   </div>
   <div class="coach-extras">
-    <p><b>Need it sooner?</b> 48-hour express is +£10.</p>
+    <p><b>Need it sooner?</b> ⚡ Express feedback within 24 hours: +£5 for one piece, +£8 for a full exam review. Standard feedback arrives within 3 working days.</p>
     <p><b>🎁 10% off your first session:</b> join our mailing list and we'll send you a one-time welcome code to use at payment.</p>
   </div>
 
@@ -3250,7 +3250,7 @@
       piece:     document.getElementById('ff-piece').value.trim(),
       videoLink: document.getElementById('ff-link').value.trim(),
       notes:     document.getElementById('ff-notes').value.trim(),
-      express:   document.getElementById('ff-video').value === 'yes' ? '48-hour express (+£10)' : 'Standard (within 5 days)',
+      express:   document.getElementById('ff-video').value === 'yes' ? 'Express within 24 hours' : 'Standard (within 3 working days)',
       grade:     (document.getElementById('ff-level').selectedOptions[0] || {}).text || '',
       total:     coachTotal() ? '£' + coachTotal() : '',
       _subject:  'Video Feedback (Online Coaching) request: ' + (COACH[document.getElementById('ff-package').value] || {}).name,
