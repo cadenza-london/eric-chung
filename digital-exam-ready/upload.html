@@ -1195,6 +1195,7 @@ body.touring .sticky{transform:translateY(110%)!important;opacity:0!important;po
     {t:'Choose its video', x:'Tap Choose and pick the video from your phone.', el:function(){ return $('vp1'); }, pt:function(){ return $('vp1').querySelector('.go')||$('vp1'); }},
     {t:'Add the score (optional)', x:'Have photos of the music? Tap Add so Eric can follow along. If not, tap Next.', el:function(){ return $('sp1'); }, pt:function(){ return $('sp1').querySelector('.go')||$('sp1'); }},
     {t:'Another piece? (optional)', x:'Want feedback on a second piece too? Add it here the same way. If not, tap Next.', el:function(){ return $('pieces').children[1]; }, pt:function(){ return $('title2'); }},
+    {t:'Questions for Eric (optional)', x:'Anything you want Eric to look at or answer? Type it here. If not, tap Next.', el:function(){ return $('msgField'); }, pt:function(){ return $('famMsg'); }},
     {t:'Pick Video Feedback (Online Coaching)', x:'We\'ve ticked it for you. This tells Eric you want his feedback online.', el:function(){ return $('want'); }, pt:function(){ return document.querySelector('input[name="want"][value="coaching"]'); }, go:pickCoaching},
     {t:'Your package', x:'We pick it from your pieces: 1 piece = Single Piece Check, 2 or more = Full Exam Check. The price shows once your grade is chosen.', el:function(){ return $('pkgs'); }, pt:function(){ return document.querySelector('input[name="pkg"]:checked')||document.querySelector('input[name="pkg"]'); }, go:pickCoaching},
     {t:'Tick to agree', x:'Tick the box to say you\'re happy for Eric to watch your videos.', el:function(){ return $('consentBox').closest('label'); }, pt:function(){ return $('consentBox'); }},
@@ -1204,13 +1205,15 @@ body.touring .sticky{transform:translateY(110%)!important;opacity:0!important;po
     {t:'Your details', x:'Who the feedback is for, and the email Eric replies to. Tap each box to fill it in.', el:function(){ return $('fields').hidden?$('summary'):$('fields'); }, pt:function(){ return $('fields').hidden?$('editBtn'):$('student'); }},
     {t:'Name your piece', x:'Type the piece name and composer. No video needed yet: you upload after booking.', el:function(){ return $('pieces').children[0]; }, pt:function(){ return $('title1'); }},
     {t:'More pieces? (optional)', x:'Want feedback on more pieces? Name them here. 1 piece = Single Piece Check, 2 or more = Full Exam Check.', el:function(){ return $('pieces').children[1]; }, pt:function(){ return $('title2'); }},
-    {t:'Your package', x:'Picked for you from your pieces. The price shows once your grade is chosen.', el:function(){ return $('pkgs'); }, pt:function(){ return document.querySelector('input[name="pkg"]:checked')||document.querySelector('input[name="pkg"]'); }},
+    {t:'Questions for Eric (optional)', x:'Anything you want Eric to look at or answer? Type it here. If not, tap Next.', el:function(){ return $('msgField'); }, pt:function(){ return $('famMsg'); }},
+    {t:'Your package', x:'Picked for you from your pieces. The price shows once your grade is chosen. Need feedback within 24 hours? Tick ⚡ Express.', el:function(){ return $('pkgs'); }, pt:function(){ return document.querySelector('input[name="pkg"]:checked')||document.querySelector('input[name="pkg"]'); }},
     {t:'Tick to agree', x:'Tick the box to say you\'re happy for Eric to watch your videos.', el:function(){ return $('consentBox').closest('label'); }, pt:function(){ return $('consentBox'); }},
     {t:'Book and pay', x:'Tap here to book and pay securely with Stripe (welcome code goes there). Then upload your video straight away, or any time within 5 days.', el:function(){ return $('send'); }, pt:function(){ return $('send'); }}
   ];
   if(UPMODE) TOUR=[
     {t:'Choose your video', x:'Tap Choose and pick the video from your phone. One take per piece, like the real exam.', el:function(){ var p=firstOpen(); return p?$('vp'+p.n):$('send'); }, pt:function(){ var p=firstOpen(); return p?($('vp'+p.n).querySelector('.go')||$('vp'+p.n)):$('send'); }},
     {t:'Score photos (optional)', x:'Have photos of the music? Tap Add so Eric can follow along. If not, tap Next.', el:function(){ var p=firstOpen(); return p?$('sp'+p.n):$('send'); }, pt:function(){ var p=firstOpen(); return p?($('sp'+p.n).querySelector('.go')||$('sp'+p.n)):$('send'); }},
+    {t:'Questions for Eric (optional)', x:'Anything you want Eric to look at or answer? Type it here. If not, tap Next.', el:function(){ return $('msgField'); }, pt:function(){ return $('famMsg'); }},
     {t:'Upload', x:'Tap the yellow button and keep this page open until it finishes. Not ready with every piece? Upload the rest later with the link in your email.', el:function(){ return $('send'); }, pt:function(){ return $('send'); }}
   ];
   function firstOpen(){ return pieces.filter(function(p){ return !p.el.hidden&&!p.done; })[0]; }
