@@ -308,6 +308,7 @@ footer{border-top:4px solid var(--orange)}
 .pkgs{display:grid;gap:8px;margin:2px 0 0 36px}
 .pkgs label{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;cursor:pointer;font-size:.92rem}
 .pkgs label:has(input:checked){border-color:var(--orange);background:#fff1dc}
+.pkgs label.xp{border-style:dashed;background:#fffaf0}.pkgs label.xp span{flex:1}.pkgs label.xp small{display:block;font-size:.8rem;color:var(--muted);font-weight:500}
 .pkgs input{width:20px;height:20px;margin:0;accent-color:var(--orange)}
 .pkgs em{font-style:normal;margin-left:auto;font-weight:800;color:var(--navy)}
 .pkgs small{display:block;color:var(--muted);font-size:.8rem}
@@ -541,7 +542,7 @@ body.touring .sticky{transform:translateY(110%)!important;opacity:0!important;po
       <ol>
         <li><b>1</b><span><b>Book and pay:</b> your details and piece names, then pay securely with Stripe. Welcome code? Enter it there.</span></li>
         <li><b>2</b><span><b>Upload your video:</b> straight after paying, or any time within 5 days with the link we email you.</span></li>
-        <li><b>3</b><span><b>Get Eric's feedback</b> by email within 5 days of your upload.</span></li>
+        <li><b>3</b><span><b>Get Eric's feedback</b> by email within 3 days of your upload (or 24 hours with Express).</span></li>
       </ol>
     </details>
 
@@ -606,6 +607,7 @@ body.touring .sticky{transform:translateY(110%)!important;opacity:0!important;po
         <div class="pkgs" id="pkgs" hidden>
           <label><input type="radio" name="pkg" value="Single Piece Check"><span>Single Piece Check<small>1 piece · written notes + short video reply from Eric</small><small class="why" id="whySingle"></small></span><em id="priceSingle">from £15</em></label>
           <label><input type="radio" name="pkg" value="Full Exam Check"><span>Full Exam Check<small>2–4 pieces marked like the real exam · predicted mark · practice plan</small><small class="why" id="whyFull"></small></span><em id="priceFull">from £49</em></label>
+          <label class="xp" id="xpBox"><input type="checkbox" id="express" name="express"><span>⚡ Express feedback<small>Within 24 hours of your upload, instead of 3 days</small></span><em id="priceXp">+£5</em></label>
           <p class="pkgnote" id="pkgNote">Prices depend on the exam grade above.</p>
           <p class="pkgnote">🎁 Have a 10% welcome code? Enter it on the payment page.</p>
           <a href="#what-coaching" class="js-what" style="font-size:.85rem;font-weight:700;color:var(--gold-deep)">What's included in each package? →</a>
@@ -741,7 +743,7 @@ body.touring .sticky{transform:translateY(110%)!important;opacity:0!important;po
     <li><b class="n">1</b><span><b>Film your piece</b> on your phone. One take, like the real exam.</span></li>
     <li><b class="n">2</b><span><b>Upload it here</b> and choose your package.</span></li>
     <li><b class="n">3</b><span><b>Pay securely</b> with Stripe (card, Apple Pay or Google Pay).</span></li>
-    <li><b class="n">4</b><span><b>Get Eric's feedback</b> by email within 5 days: what's working, what to fix, and how to practise it.</span></li>
+    <li><b class="n">4</b><span><b>Get Eric's feedback</b> by email within 3 days of your upload (24 hours with Express): what's working, what to fix, and how to practise it.</span></li>
   </ol>
 
   <h3>Choose your package</h3>
@@ -760,7 +762,7 @@ body.touring .sticky{transform:translateY(110%)!important;opacity:0!important;po
       <tr><td>Diploma</td><td class="r">£38</td><td class="r"><b>£129</b></td></tr>
     </tbody>
   </table>
-  <p class="fine">Need it sooner? 48-hour express is +£10.</p>
+  <p class="fine"><b>Standard:</b> feedback within 3 days of your upload. <b>⚡ Express:</b> within 24 hours for +£5 (Single Piece Check) or +£8 (Full Exam Check).</p>
 
   <div class="gift">🎁 <b>10% off your first session:</b> join the Cadenza London mailing list on our website and we'll send you a one-time welcome code to use at payment.</div>
 
@@ -788,6 +790,7 @@ body.touring .sticky{transform:translateY(110%)!important;opacity:0!important;po
   /* ===== LIVE CONFIG: set this to the upload address Cloudflare gives you ===== */
   var UPLOAD_API = 'https://cadenza-exam-upload.jessiemovement.workers.dev';
   // Online Coaching prices in pence, by grade band (the upload server uses the same table to charge)
+  var EXPRESS={single:500,full:800}; // Express (24h) surcharge in pence
   var PRICES={g1_4:{single:1500,full:4900},g5_6:{single:2000,full:6900},g7_8:{single:2500,full:8900},diploma:{single:3800,full:12900}};
   function bandOf(g){ g=String(g||''); if(/diploma|arsm|atcl|ltcl|lrsm|ftcl|frsm|drsm/i.test(g)) return 'diploma'; var n=parseInt((g.match(/\d/)||['1'])[0],10); return n<=4?'g1_4':n<=6?'g5_6':'g7_8'; }
   function gbp(p){ return '£'+(p/100).toFixed(p%100?2:0); }
@@ -821,12 +824,12 @@ body.touring .sticky{transform:translateY(110%)!important;opacity:0!important;po
     $('hdrName').innerHTML='Video Feedback <small class="oc-sub" style="font-size:.72em;font-weight:400;opacity:.8;letter-spacing:inherit;text-transform:inherit;white-space:nowrap">(Online Coaching)</small>';
     $('heroPill').innerHTML='Video Feedback <small class="oc-sub" style="font-size:.72em;font-weight:400;opacity:.8;letter-spacing:inherit;text-transform:inherit;white-space:nowrap">(Online Coaching)</small>';
     $('heroH1').innerHTML='Send Eric your <em>video.</em>';
-    $('heroLead').textContent='Book in two minutes and pay securely. Then send Eric your video straight away, or any time within 5 days. He tells you exactly what to work on.';
+    $('heroLead').textContent='Book in two minutes and pay securely. Then send Eric your video straight away, or any time within 5 days. He tells you exactly what to work on, within 3 days of your upload (or 24 hours with ⚡ Express).';
     $('needVid').innerHTML='<b>A video of each piece you book</b> (up to 4 pieces). Upload it after paying: straight away, or any time within 5 days.';
     var nt=$('needVid').previousElementSibling; if(nt){ nt.textContent='Later'; nt.className='tag opt'; }
     $('heroGo').innerHTML='Book your video feedback now <span aria-hidden="true">↓</span>'; $('heroLater').hidden=false;
     showGenie();
-    var how=document.querySelector('#whatSheet .how'); if(how) how.innerHTML='<li><b class="n">1</b><span><b>Book and pay</b> in two minutes: your details and piece names, then Stripe (card, Apple Pay or Google Pay).</span></li><li><b class="n">2</b><span><b>Film your piece</b> on your phone. One take, like the real exam.</span></li><li><b class="n">3</b><span><b>Upload it</b> straight after paying, or any time within 5 days with the link we email you. (Not uploaded in time? Only 50% of the fee can be refunded.)</span></li><li><b class="n">4</b><span><b>Get Eric\'s feedback</b> by email within 5 days of your upload: what\'s working, what to fix, and how to practise it.</span></li>';
+    var how=document.querySelector('#whatSheet .how'); if(how) how.innerHTML='<li><b class="n">1</b><span><b>Book and pay</b> in two minutes: your details and piece names, then Stripe (card, Apple Pay or Google Pay).</span></li><li><b class="n">2</b><span><b>Film your piece</b> on your phone. One take, like the real exam.</span></li><li><b class="n">3</b><span><b>Upload it</b> straight after paying, or any time within 5 days with the link we email you. (Not uploaded in time? Only 50% of the fee can be refunded.)</span></li><li><b class="n">4</b><span><b>Get Eric\'s feedback</b> by email within 3 days of your upload (24 hours with Express): what\'s working, what to fix, and how to practise it.</span></li>';
     if(BOOK){
       document.body.classList.add('book');
       $('laterNote').hidden=false;
@@ -838,7 +841,7 @@ body.touring .sticky{transform:translateY(110%)!important;opacity:0!important;po
     }
     if(UPMODE){
       $('heroPill').textContent='Video Feedback · Upload'; $('heroH1').innerHTML='Upload your <em>video.</em>';
-      $('heroLead').textContent='Your booking is saved. Choose the video for each piece below, and Eric will send his feedback within 5 days.';
+      $('heroLead').textContent='Your booking is saved. Choose the video for each piece below, and Eric will send his feedback '+slaText()+' of your upload.';
       $('heroGo').innerHTML='Upload your video <span aria-hidden="true">↓</span>'; $('heroLater').hidden=true; $('coachWhat').hidden=true;
       $('formH').textContent='Upload your video'; $('formSub').textContent='Your details and pieces are filled in from your booking.';
       $('step2h').textContent='Choose your videos'; $('step2p').textContent='Pick the video for each piece. Score photos are optional. Not ready? Come back with the link in your email.';
@@ -1110,10 +1113,13 @@ body.touring .sticky{transform:translateY(110%)!important;opacity:0!important;po
   function choiceText(){ if(wantVal()!=='coaching') return 'In-Person 4-Week Digital Exam Ready Course'; var k=document.querySelector('input[name="pkg"]:checked'); return 'Video Feedback (Online Coaching) · '+(k?k.value:'Single Piece Check'); }
   // Package rule: 1 piece = Single Piece Check, 2 or more pieces = Full Exam Check (decided by the pieces added)
   function readyCountSafe(){ try{ return readyCount(); }catch(e){ return 0; } }
+  function expressOn(){ var x=$('express'); return !!(x&&x.checked); }
+  function slaText(){ return ((booking&&booking.express)||expressOn())?'within 24 hours':'within 3 days'; }
   function priceQuote(){
     var g=$('grade').value, b=PRICES[bandOf(g)], full=((document.querySelector('input[name="pkg"]:checked')||{}).value==='Full Exam Check');
     var n=readyCountSafe();
-    return {known:!!g, single:b.single, full:b.full, isFull:full, n:n, total:full?b.full:b.single};
+    var xp=expressOn(), xf=full?EXPRESS.full:EXPRESS.single;
+    return {known:!!g, single:b.single, full:b.full, isFull:full, n:n, express:xp, xfee:xf, total:(full?b.full:b.single)+(xp?xf:0)};
   }
   function lockPkg(){
     var n=readyCountSafe(), rs=document.querySelector('input[name="pkg"][value="Single Piece Check"]'), rf=document.querySelector('input[name="pkg"][value="Full Exam Check"]');
@@ -1133,10 +1139,12 @@ body.touring .sticky{transform:translateY(110%)!important;opacity:0!important;po
     $('pkgNote').textContent=
       q.n===0?(picked?'Add your piece(s) above. 1 piece = Single Piece Check, 2 or more = Full Exam Check.':'Add your piece(s) above and we\'ll pick the right package: 1 piece = Single Piece Check, 2 or more = Full Exam Check.')
       :!q.known?(q.isFull?'Full Exam Check for your '+q.n+' pieces. Choose the exam grade above to see the price.':'Single Piece Check for your piece. Choose the exam grade above to see the price.')
-      :q.isFull?'Full Exam Check for '+gr+': '+gbp(q.full)+' for your '+q.n+' pieces.':'Single Piece Check for '+gr+': '+gbp(q.single)+'.';
+      :q.isFull?'Full Exam Check for '+gr+': '+gbp(q.full)+' for your '+q.n+' pieces'+(q.express?' + '+gbp(q.xfee)+' Express = '+gbp(q.total):'')+'.':'Single Piece Check for '+gr+': '+gbp(q.single)+(q.express?' + '+gbp(q.xfee)+' Express = '+gbp(q.total):'')+'.';
+    $('priceXp').textContent='+'+gbp(q.isFull?EXPRESS.full:EXPRESS.single);
   }
   function syncWant(){ $('pkgs').hidden=wantVal()!=='coaching'; syncPrice(); }
   $('grade').addEventListener('change',syncPrice);
+  $('express').addEventListener('change',function(){ if(typeof updateCount==='function') updateCount(); else syncPrice(); });
   document.querySelectorAll('input[name="pkg"]').forEach(function(r){ r.addEventListener('change',syncPrice); });
   document.querySelectorAll('input[name="want"]').forEach(function(r){ r.addEventListener('change',syncWant); });
   syncWant();
@@ -1305,7 +1313,7 @@ body.touring .sticky{transform:translateY(110%)!important;opacity:0!important;po
     if(window.hideChat) window.hideChat(); if(tourI>=0) endTour();
     busy=true; stickyShow(); send.disabled=true; send.textContent='Uploading…'; $('prog').hidden=false;
     form.querySelectorAll('input,select').forEach(function(x){ x.disabled=true; });
-    var meta={rid:reg.rid,token:reg.token,due:reg.due,name:contactName(),email:$('email').value,student:$('student').value,grade:$('grade').value,board:$('board').value,consent:true,choice:choiceText(),
+    var meta={rid:reg.rid,token:reg.token,due:reg.due,name:contactName(),email:$('email').value,student:$('student').value,grade:$('grade').value,board:$('board').value,consent:true,express:expressOn(),choice:choiceText(),
       pieces:chosen().map(function(p){ return {piece:p.n,title:$('title'+p.n).value.trim(),video:{filename:p.video.name,size:p.video.size},videos:p.videos.map(function(f){ return {filename:f.name,size:f.size}; }),scores:p.scores.map(function(f){ return {filename:f.name,size:f.size}; })}; })};
     (isLive?liveUpload(meta):fakeUpload()).then(finish).catch(function(x){
       if(x&&(x.code==='released'||x.code==='withdrawn')) return showGone(x.code);
@@ -1327,7 +1335,7 @@ body.touring .sticky{transform:translateY(110%)!important;opacity:0!important;po
     busy=true; stickyShow(); send.disabled=true; send.textContent='Booking…';
     var again=function(m){ busy=false; stickyShow(); send.disabled=false; updateCount(); showErr(m); };
     if(sandbox){ setTimeout(function(){ location.hash='paid&cs=cs_demo&sub=demo'; },600); return; }
-    var meta={name:contactName(),email:$('email').value,student:$('student').value,grade:$('grade').value,board:$('board').value,consent:true,later:true,choice:choiceText(),
+    var meta={name:contactName(),email:$('email').value,student:$('student').value,grade:$('grade').value,board:$('board').value,consent:true,later:true,express:expressOn(),choice:choiceText(),
       pieces:named.map(function(p){ return {piece:p.n,title:$('title'+p.n).value.trim()}; })};
     api('/api/uploads/start',meta).then(function(sub){ subId=sub.id;
       return api('/api/pay',{id:sub.id}).then(function(j){
@@ -1381,10 +1389,10 @@ body.touring .sticky{transform:translateY(110%)!important;opacity:0!important;po
       pieces.forEach(function(p){ if(sentNow.indexOf(p.n)>-1) p.done=true; });
       var still=pieces.filter(function(p){ return !p.el.hidden&&!p.done; });
       d2.querySelector('h2').textContent=still.length?'Video received':'All videos received';
-      d2.querySelector('p').innerHTML='Thank you! '+esc($('student').value)+(still.length?'\'s video is safely with Eric.':'\'s videos are safely with Eric. He\'ll send his feedback to '+esc($('email').value)+' within 5 days.');
+      d2.querySelector('p').innerHTML='Thank you! '+esc($('student').value)+(still.length?'\'s video is safely with Eric.':'\'s videos are safely with Eric. He\'ll send his feedback to '+esc($('email').value)+' '+slaText()+'.');
       if(ol2) ol2.innerHTML=still.length
         ? '<li><b>Still to upload:</b> '+still.map(function(p){ return 'piece '+p.n+' ('+esc($('title'+p.n).value)+')'; }).join(', ')+'.</li><li><b>Use the same link</b> from your email'+(booking&&booking.due?' before '+esc(fmtDay(booking.due)):'')+'. Your other videos are saved.</li><li><b>Eric sends his feedback</b> once every piece is in.</li>'
-        : '<li><b>Eric watches and marks</b> your video'+(sentNow.length+pieces.filter(function(p){return p.done;}).length>1?'s':'')+' like the real exam.</li><li><b>Your feedback arrives by email</b> within 5 days.</li><li><b>Check your inbox</b> for the confirmation email.</li>';
+        : '<li><b>Eric watches and marks</b> your video'+(sentNow.length+pieces.filter(function(p){return p.done;}).length>1?'s':'')+' like the real exam.</li><li><b>Your feedback arrives by email</b> '+slaText()+' of your upload.</li><li><b>Check your inbox</b> for the confirmation email.</li>';
       if(still.length){ var again2=document.createElement('a'); again2.className='btn btn-go'; again2.href=location.pathname+location.search; again2.innerHTML='Upload another video <span aria-hidden="true">→</span>'; d2.insertBefore(again2,$('payBox')); }
       if(booking&&!booking.paid){ $('payBox').hidden=false; $('payBtn').href='#pay='+SUB; $('payBtn').removeAttribute('target'); $('payBtn').firstChild.textContent='Pay securely with Stripe '; }
       form.hidden=true; stickyShow(); $('before').hidden=true; $('done').hidden=false; $('demo').hidden=true;
@@ -1395,7 +1403,7 @@ body.touring .sticky{transform:translateY(110%)!important;opacity:0!important;po
       var d=$('done'), ol=d.querySelector('ol');
       d.querySelector('h2').textContent='Videos received';
       var q=priceQuote(), pkg=q.isFull?'Full Exam Check':'Single Piece Check';
-      if(ol) ol.innerHTML='<li><b>You chose Video Feedback (Online Coaching): '+pkg+' ('+gbp(q.total)+').</b></li><li><b>Pay securely</b> with the button below. Got a welcome code? Enter it there for 10% off.</li><li><b>Eric sends your feedback</b> once payment is in.</li>';
+      if(ol) ol.innerHTML='<li><b>You chose Video Feedback (Online Coaching): '+pkg+(q.express?' + Express 24h':'')+' ('+gbp(q.total)+').</b></li><li><b>Pay securely</b> with the button below. Got a welcome code? Enter it there for 10% off.</li><li><b>Eric sends your feedback</b> once payment is in.</li>';
       $('payBox').hidden=false; $('payBtn').removeAttribute('href'); $('payBtn').setAttribute('aria-disabled','true');
       $('payBtn').firstChild.textContent='Preparing secure payment… ';
       var ready=function(url,total){ $('payBtn').href=url; $('payBtn').removeAttribute('aria-disabled'); $('payBtn').firstChild.textContent='Pay '+gbp(total)+' securely with Stripe '; };
@@ -1438,7 +1446,7 @@ body.touring .sticky{transform:translateY(110%)!important;opacity:0!important;po
       $('donePill').textContent='Video Feedback (Online Coaching)'; d.querySelector('h2').textContent='Payment received';
       $('hdrName').innerHTML='Video Feedback <small class="oc-sub" style="font-size:.72em;font-weight:400;opacity:.8;letter-spacing:inherit;text-transform:inherit;white-space:nowrap">(Online Coaching)</small>'; document.title='Payment received | Cadenza Video Feedback (Online Coaching)';
       d.querySelector('p').textContent='Thank you! Eric now has everything he needs and will send your feedback by email.';
-      var ol=d.querySelector('ol'); if(ol){ ol.hidden=false; ol.innerHTML='<li><b>Eric watches</b> your video(s) and marks them like the real exam.</li><li><b>You get his feedback by email</b> within 5 days.</li><li><b>Check your inbox</b> for your payment confirmation and Stripe receipt.</li>'; }
+      var ol=d.querySelector('ol'); if(ol){ ol.hidden=false; ol.innerHTML='<li><b>Eric watches</b> your video(s) and marks them like the real exam.</li><li><b>You get his feedback by email</b> '+slaText()+' of your upload.</li><li><b>Check your inbox</b> for your payment confirmation and Stripe receipt.</li>'; }
       $('payBox').hidden=true; showGenie();
       if(hsub){
         var showUpload=function(b){
@@ -1446,7 +1454,7 @@ body.touring .sticky{transform:translateY(110%)!important;opacity:0!important;po
           var day=b&&b.due?fmtDay(b.due):'';
           d.querySelector('h2').textContent='You\'re booked in!';
           d.querySelector('p').innerHTML='Thank you! Payment received. <b>Last step: send Eric your video.</b> Do it now, or any time'+(day?' before <b>'+esc(day)+', midnight</b>':' within 5 days')+'. We\'ve emailed you a private upload link too.<br><small style="opacity:.85">If we don\'t receive your video by then, only 50% of your payment can be refunded.</small>';
-          if(ol) ol.innerHTML='<li><b>Upload your video</b> now, or later with the link in your email.</li><li><b>Eric watches and marks</b> it like the real exam.</li><li><b>Your feedback arrives by email</b> within 5 days of your upload.</li>';
+          if(ol) ol.innerHTML='<li><b>Upload your video</b> now, or later with the link in your email.</li><li><b>Eric watches and marks</b> it like the real exam.</li><li><b>Your feedback arrives by email</b> '+slaText()+' of your upload.</li>';
           if(!$('upNow')){ var a=document.createElement('a'); a.id='upNow'; a.className='btn btn-go'; a.href=location.pathname+'?mode=coaching&sub='+encodeURIComponent(hsub); a.innerHTML='Upload my video now <span aria-hidden="true">→</span>';
             var later=document.createElement('p'); later.className='fine'; later.id='upLater'; later.style.cssText='text-align:center;margin-top:-4px'; later.textContent='Not ready? No worries. Use the link in your email'+(day?' before '+day:' within 5 days')+'.';
             d.insertBefore(a,$('payBox')); d.insertBefore(later,$('payBox')); }
