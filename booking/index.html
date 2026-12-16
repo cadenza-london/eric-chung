@@ -1171,6 +1171,16 @@ boot();
 #bfb-bar b{color:#C9A84C;font-weight:500;letter-spacing:.08em}
 #bfb-bar .bfb-c{min-width:0;padding:5px 8px}
 #bfb-bar .bfb-x{color:#b3a593;right:4px}
+#bfb.xm{background:#123524;border-color:rgba(232,194,92,.55)}
+#bfb.xm .bfb-band{background:#b3261e;color:#fbe9b7;letter-spacing:.12em;padding:9px 36px}
+#bfb.xm .bfb-x{color:#fbe9b7}
+#bfb.xm .bfb-hl em,#bfb.xm .bfb-p{color:#f2c14e}
+#bfb.xm .bfb-tip{color:#d6e6da}
+#bfb.xm .bfb-c{border-color:#e8c25c;color:#fbe9b7}
+#bfb.xm .bfb-btn{background:#e8c25c;color:#123524}
+#bfb-bar.xm{background:#123524;border-bottom-color:#e8c25c}
+#bfb-bar.xm b{color:#f2c14e}
+#bfb-bar.xm .bfb-c{border-color:#e8c25c;color:#fbe9b7}
 </style>
 
 <div id="bfb-ov"></div>
@@ -1191,17 +1201,26 @@ boot();
   var box = document.getElementById('bfb'), ov = document.getElementById('bfb-ov');
   if (!box) return;
   var force = /[?&]bfpreview/.test(location.search);
-  if (Date.now() > END && !force) { box.remove(); ov.remove(); return; }
-  var fromPopup = /[?&]bf=1/.test(location.search);
-  var ext = Date.now() > FIRST_END || /[?&]bfext/.test(location.search);
+  var XMAS_START = Date.UTC(2026, 11, 16, 0, 0, 0), XMAS_END = Date.UTC(2026, 11, 31, 23, 59, 59); /* Christmas sale: 16–31 Dec 2026 */
+  var xmas = !force && ((Date.now() > END && Date.now() >= XMAS_START && Date.now() <= XMAS_END) || /[?&]xmaspreview/.test(location.search));
+  if (Date.now() > END && !force && !xmas) { box.remove(); ov.remove(); return; }
+  if (xmas) {
+    box.classList.add('xm');
+    document.getElementById('bfb-band').textContent = '\u2744 CHRISTMAS SALE · UNTIL 31 DEC \u2744';
+    var tip = box.querySelector('.bfb-tip'); if (tip) tip.textContent = 'Enter XMAS2026 under “Have a discount code?” before you pay to get 10% off your first trial lesson, online or in person. For lessons taken by 31 January.';
+    var row = box.querySelector('.bfb-r[data-for="booking"]'); if (row) row.innerHTML = '<div><div class="bfb-t">Trial lesson</div><div class="bfb-p">10% off · new students</div></div><button class="bfb-c" type="button" data-code="XMAS2026">XMAS2026</button>';
+  }
+  var fromPopup = /[?&](bf|xmas)=1/.test(location.search);
+  var ext = !xmas && (Date.now() > FIRST_END || /[?&]bfext/.test(location.search));
   if (ext) document.getElementById('bfb-band').textContent = 'BLACK FRIDAY · EXTENDED TO 15 DEC!';
   var coaching = /upload\.html/i.test(location.pathname) || /[?&]bfpage=coaching/.test(location.search);
   if (coaching && !/[?&]mode=coaching/.test(location.search) && !/[?&]bfpage=coaching/.test(location.search)) { box.remove(); ov.remove(); return; } /* exam-course uploads: no prompt */
-  var KEY = (coaching ? 'bfCoachingSeen' : 'bfBookingSeen') + (ext ? 'Ext' : '');
+  var KEY = (coaching ? 'bfCoachingSeen' : 'bfBookingSeen') + (xmas ? 'Xmas' : ext ? 'Ext' : '');
   if (coaching) { /* Video Feedback: a slim bar at the top, so it never blocks the upload */
     box.remove(); ov.remove();
     var bar = document.createElement('div'); bar.id = 'bfb-bar'; bar.setAttribute('role','status');
-    bar.innerHTML = '<span><b>' + (ext ? 'BLACK FRIDAY · EXTENDED TO 15 DEC!' : 'BLACK FRIDAY') + '</b> 30% off · enter this code at payment</span><button class="bfb-c" type="button" data-code="BLACKFRIDAY">BLACKFRIDAY</button><button class="bfb-x" type="button" aria-label="Close">&times;</button>';
+    bar.innerHTML = xmas ? '<span><b>\u2744 CHRISTMAS SALE · UNTIL 31 DEC</b> 10% off Video Feedback · enter this code at payment</span><button class="bfb-c" type="button" data-code="XMAS2026">XMAS2026</button>' + '<button class="bfb-x" type="button" aria-label="Close">&times;</button>' : '<span><b>' + (ext ? 'BLACK FRIDAY · EXTENDED TO 15 DEC!' : 'BLACK FRIDAY') + '</b> 30% off · enter this code at payment</span><button class="bfb-c" type="button" data-code="BLACKFRIDAY">BLACKFRIDAY</button><button class="bfb-x" type="button" aria-label="Close">&times;</button>';
+    if (xmas) bar.classList.add('xm');
     document.body.appendChild(bar);
     box = bar;
     bar.querySelector('.bfb-x').addEventListener('click', function(){ bar.classList.remove('on'); try { sessionStorage.setItem(KEY,'1'); } catch(e){} });

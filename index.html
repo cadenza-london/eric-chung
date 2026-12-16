@@ -3487,6 +3487,28 @@
 .bf-bright .bf-intl{color:#8a6a1f;border-color:rgba(168,134,47,.45);background:#fffaf0}
 .bf-bright .bf-btn{background:#C9A84C;color:#2b2210}
 @media (hover:hover){.bf-bright .bf-btn:hover{background:#d8b85c}}
+/* Christmas sale slide (16–31 Dec 2026) */
+.bf-xmas{background:linear-gradient(180deg,#123524 0%,#0d2a1c 100%);position:relative;overflow:hidden}
+.bf-xmas .bf-band{background:#b3261e;color:#fbe9b7;letter-spacing:.14em;padding:10px 36px}
+.bf-xmas .bf-ey{color:#e8c25c}
+.bf-xmas .bf-hl b{color:#fdf6e6}
+.bf-xmas .bf-hl em{color:#f2c14e}
+.bf-xmas .bf-sub{color:#e8c25c}
+.bf-xmas .bf-intl{color:#fbe9b7;border-color:rgba(232,194,92,.45)}
+.bf-xmas .bf-r{border-bottom-color:rgba(232,194,92,.22)}
+.bf-xmas .bf-p{color:#cfe0d4}
+.bf-xmas .bf-c{border-color:#e8c25c;color:#fbe9b7}
+.bf-xmas .bf-btn{background:#e8c25c;color:#123524}
+.bf-xmas .bf-btn2{background:none;color:#fbe9b7;border:1px solid #e8c25c}
+.bf-xmas .bf-ft{color:#9fbfac}
+.bf-xmas .bf-more{color:#fbe9b7;border-color:rgba(232,194,92,.55)}
+.bf-xmas .bf-in{position:relative}
+.xm-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.xm-snow i{position:absolute;top:-20px;color:rgba(255,255,255,.55);font-style:normal;font-size:14px;animation:xmFall 9s linear infinite}
+.xm-snow i:nth-child(1){left:8%;animation-delay:0s}.xm-snow i:nth-child(2){left:28%;font-size:10px;animation-delay:2.5s}.xm-snow i:nth-child(3){left:52%;animation-delay:5s}.xm-snow i:nth-child(4){left:74%;font-size:11px;animation-delay:1.2s}.xm-snow i:nth-child(5){left:92%;animation-delay:6.5s}
+@keyframes xmFall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(720px) rotate(200deg)}}
+@media (prefers-reduced-motion:reduce){.xm-snow i{animation:none;top:8px}}
+#bf-tab.xm{background:#123524;border-color:#e8c25c;color:#fbe9b7}
 /* "New ways to learn with Eric" (after Black Friday) */
 #bf-s-svc{background:linear-gradient(180deg,#fdeee6 0%,#fbf3df 38%,#fbf3df 100%)}
 .nw-hero{position:relative;padding:20px 22px 6px;overflow:hidden}
@@ -3586,6 +3608,29 @@
   </div>
   </section>
 
+  <section class="bf-slide bf-xmas" id="bf-s-xmas" aria-label="Christmas offer">
+  <div class="bf-band"><span>&#10052; CHRISTMAS SALE &middot; UNTIL 31 DEC &#10052;</span></div>
+  <div class="bf-in">
+    <div class="xm-snow" aria-hidden="true"><i>&#10052;</i><i>&#10053;</i><i>&#10052;</i><i>&#10054;</i><i>&#10052;</i></div>
+    <p class="bf-ey">MERRY CHRISTMAS FROM CADENZA</p>
+    <h2 class="bf-hl"><b>A GIFT OF MUSIC,</b><em>10% off.</em></h2>
+    <p class="bf-sub">ONE CODE &middot; TRIAL LESSONS &amp; VIDEO FEEDBACK</p>
+    <span class="bf-intl">Open to international students</span>
+    <div class="bf-cd" aria-label="Time left">
+      <div class="bf-u"><div class="bf-n" data-bf="d">0</div><div class="bf-l">DAYS</div></div>
+      <div class="bf-u"><div class="bf-n" data-bf="h">00</div><div class="bf-l">HRS</div></div>
+      <div class="bf-u"><div class="bf-n" data-bf="m">00</div><div class="bf-l">MIN</div></div>
+      <div class="bf-u"><div class="bf-n" data-bf="s">00</div><div class="bf-l">SEC</div></div>
+    </div>
+    <div class="bf-r"><div><div class="bf-t">Trial lesson</div><div class="bf-p">10% off · new students · online or in person</div></div><button class="bf-c" type="button" data-code="XMAS2026">XMAS2026</button></div>
+    <div class="bf-r"><div><div class="bf-t">Video Feedback</div><div class="bf-p">10% off · any grade</div></div><button class="bf-c" type="button" data-code="XMAS2026">XMAS2026</button></div>
+    <a class="bf-btn bf-go" href="https://cadenza-london.com/booking/?xmas=1">BOOK A TRIAL LESSON &rarr;</a>
+    <a class="bf-btn bf-btn2 bf-go" href="https://cadenza-london.com/digital-exam-ready/upload.html?mode=coaching&amp;xmas=1">GET VIDEO FEEDBACK &rarr;</a>
+    <p class="bf-ft">Tap the code to copy it &middot; Ends midnight 31 Dec &middot; Trial lessons taken by 31 Jan</p>
+    <button class="bf-more" type="button" id="bf-more3">&#127881; Scroll right for this year's concert <span aria-hidden="true">&rarr;</span></button>
+  </div>
+  </section>
+
   <section class="bf-slide bf-bright" id="bf-s-svc" aria-label="New ways to learn with Eric">
   <div class="bf-band">&#10022; NEW AT CADENZA LONDON &#10022;</div>
   <div class="nw-hero">
@@ -3642,21 +3687,32 @@
   var FIRST_END = Date.UTC(2026, 10, 30, 23, 59, 59); /* Sun 30 Nov 2026, 23:59:59 London (GMT) */
   var END = Date.UTC(2026, 11, 15, 23, 59, 59);       /* extended: Tue 15 Dec 2026, 23:59:59 London (GMT) */
   var CONCERT_END = Date.UTC(2027, 0, 30, 13, 30, 0);  /* concert starts Sat 30 Jan 2027, 1:30pm London (GMT) */
+  var XMAS_START = Date.UTC(2026, 11, 16, 0, 0, 0), XMAS_END = Date.UTC(2026, 11, 31, 23, 59, 59); /* Christmas sale: 16–31 Dec 2026, London (GMT) */
   var pop = document.getElementById('bf-pop'), ov = document.getElementById('bf-overlay');
   if (!pop) return;
   var force = /[?&]bfpreview/.test(location.search);
   var bfOn = Date.now() <= END || force;
+  var xmasOn = !bfOn && ((Date.now() >= XMAS_START && Date.now() <= XMAS_END) || /[?&]xmaspreview/.test(location.search));
+  if (!xmasOn) { var sx = document.getElementById('bf-s-xmas'); if (sx) sx.remove(); }
   if (!bfOn && Date.now() > CONCERT_END) { pop.remove(); ov.remove(); var t = document.getElementById('bf-tab'); if (t) t.remove(); document.querySelectorAll('.bf-tick,.concert-tick').forEach(function(x){ x.remove(); }); return; }
   if (!bfOn) { /* after Black Friday: page 1 "New ways to learn with Eric" (Sight-Reading Club, Video Feedback, Exam Ready Course), page 2 the concert */
     var sb = document.getElementById('bf-s-bf'); if (sb) sb.remove();
-    document.querySelectorAll('.bf-tick').forEach(function(x){ x.remove(); });
+    if (xmasOn) {
+      document.querySelectorAll('.bf-tick span:not(.ticker-sep)').forEach(function(x){ x.textContent = 'Christmas sale · 10% off trial lessons & Video Feedback · Code XMAS2026 · Until 31 Dec'; });
+      document.querySelectorAll('.bf-tick a').forEach(function(x){ x.textContent = 'See the code →'; });
+    } else document.querySelectorAll('.bf-tick').forEach(function(x){ x.remove(); });
     pop.setAttribute('aria-label','New ways to learn with Eric, and the New Year Debut Concert');
     var tb = document.getElementById('bf-tab');
     if (tb) { tb.innerHTML = '<b>&#9733;</b> NEW AT CADENZA &middot; CONCERT TICKETS'; tb.setAttribute('aria-label','Show what is new at Cadenza London'); }
+    if (xmasOn) {
+      var sv0 = document.getElementById('bf-s-svc'); if (sv0) sv0.remove();   /* Christmas page first, then the concert */
+      pop.setAttribute('aria-label','Christmas sale and the New Year Debut Concert');
+      if (tb) { tb.classList.add('xm'); tb.innerHTML = '<b>&#10052;</b> CHRISTMAS &middot; 10% OFF'; tb.setAttribute('aria-label','Show the Christmas offer'); }
+    }
   } else { var sv = document.getElementById('bf-s-svc'); if (sv) sv.remove(); }
   document.body.classList.add('bf-live');
   var ext = Date.now() > FIRST_END || /[?&]bfext/.test(location.search);
-  var SEEN = !bfOn ? 'cadNewWays2027Seen' : ext ? 'bf2026Ext15Seen' : 'bf2026Seen'; /* each new phase shows the popup once more */
+  var SEEN = xmasOn ? 'xmas2026Seen' : !bfOn ? 'cadNewWays2027Seen' : ext ? 'bf2026Ext15Seen' : 'bf2026Seen'; /* each new phase shows the popup once more */
   if (ext && bfOn) {
     document.getElementById('bf-band').textContent = 'EXTENDED TO 15 DEC!';
     document.getElementById('bf-ends').textContent = 'Now ends midnight 15 Dec';
@@ -3672,7 +3728,7 @@
 
   function pad(x){ return String(x).padStart(2,'0'); }
   function tick(){
-    var t = Math.max(0, (ext ? END : FIRST_END) - Date.now()) / 1000;
+    var t = Math.max(0, (xmasOn ? XMAS_END : ext ? END : FIRST_END) - Date.now()) / 1000;
     var v = { d: Math.floor(t/86400), h: pad(Math.floor(t%86400/3600)), m: pad(Math.floor(t%3600/60)), s: pad(Math.floor(t%60)) };
     pop.querySelectorAll('[data-bf]').forEach(function(e){ e.textContent = v[e.getAttribute('data-bf')]; });
   }
@@ -3683,7 +3739,7 @@
   function open(){
     if (track) track.scrollLeft = 0; touched = false; clearTimeout(autoT);
     /* 3.5 seconds after page 1 appears, slide over to the concert (unless they're already using the popup) */
-    if (track && track.children.length > 1) autoT = setTimeout(function(){ if (pop.classList.contains('on') && !touched && idx() === 0) go(1); }, 3500);
+    if (track && track.children.length > 1) autoT = setTimeout(function(){ if (pop.classList.contains('on') && !touched && idx() === 0) go(1); }, xmasOn ? 6000 : 3500);
     pop.classList.add('on'); ov.classList.add('on'); document.body.style.overflow = 'hidden'; if (tab) tab.classList.remove('on'); }
   function close(){
     clearTimeout(autoT);
@@ -3726,6 +3782,8 @@
   if (prev) prev.addEventListener('click', function(){ go(idx() - 1); });
   var more = document.getElementById('bf-more');
   if (more) more.addEventListener('click', function(){ touched = true; clearTimeout(autoT); go(1); });
+  var more3 = document.getElementById('bf-more3');
+  if (more3) more3.addEventListener('click', function(){ touched = true; clearTimeout(autoT); go(1); });
   var more2 = document.getElementById('bf-more2');
   if (more2) more2.addEventListener('click', function(){ touched = true; clearTimeout(autoT); go(1); });
   if (next) next.addEventListener('click', function(){ go(idx() + 1); });
