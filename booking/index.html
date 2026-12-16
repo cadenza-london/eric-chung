@@ -1207,8 +1207,8 @@ boot();
   if (xmas) {
     box.classList.add('xm');
     document.getElementById('bfb-band').textContent = '\u2744 CHRISTMAS SALE · UNTIL 31 DEC \u2744';
-    var tip = box.querySelector('.bfb-tip'); if (tip) tip.textContent = 'Enter XMAS2026 under “Have a discount code?” before you pay to get 10% off your first trial lesson, online or in person. For lessons taken by 31 January.';
-    var row = box.querySelector('.bfb-r[data-for="booking"]'); if (row) row.innerHTML = '<div><div class="bfb-t">Trial lesson</div><div class="bfb-p">10% off · new students</div></div><button class="bfb-c" type="button" data-code="XMAS2026">XMAS2026</button>';
+    var tip = box.querySelector('.bfb-tip'); if (tip) tip.textContent = 'Booking an online lesson? Enter XMAS2026 under “Have a discount code?” before you pay to get 10% off. New students only, for lessons taken by 31 January. In-person lessons aren’t discounted.';
+    var row = box.querySelector('.bfb-r[data-for="booking"]'); if (row) row.innerHTML = '<div><div class="bfb-t">Trial online lesson</div><div class="bfb-p">10% off · new students only</div></div><button class="bfb-c" type="button" data-code="XMAS2026">XMAS2026</button>';
   }
   var fromPopup = /[?&](bf|xmas)=1/.test(location.search);
   var ext = !xmas && (Date.now() > FIRST_END || /[?&]bfext/.test(location.search));
