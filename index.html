@@ -3488,11 +3488,12 @@
 .bf-bright .bf-btn{background:#C9A84C;color:#2b2210}
 @media (hover:hover){.bf-bright .bf-btn:hover{background:#d8b85c}}
 /* Christmas sale slide (16–31 Dec 2026) */
-.bf-xmas{background:linear-gradient(180deg,#123524 0%,#0d2a1c 100%);position:relative;overflow:hidden}
-.bf-xmas .bf-band{background:#b3261e;color:#fbe9b7;letter-spacing:.14em;padding:10px 36px}
+.bf-xmas{background:radial-gradient(120% 60% at 50% 0%,#1d4a33 0%,#123524 45%,#0b2419 100%);position:relative;overflow:hidden}
+.bf-xmas .bf-band{background:linear-gradient(100deg,#5e1121 0%,#7d1a2e 45%,#a8324a 50%,#7d1a2e 55%,#5e1121 100%);background-size:250% 100%;animation:xmShine 5s ease-in-out infinite;color:#fbe9b7;letter-spacing:.14em;padding:10px 36px;border-bottom:1px solid rgba(232,194,92,.6)}
+@keyframes xmShine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.bf-xmas .bf-hl em{background:linear-gradient(90deg,#d9a93c,#fff1b8,#e8c25c,#fff1b8,#d9a93c);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:xmShine 4s ease-in-out infinite}
 .bf-xmas .bf-ey{color:#e8c25c}
 .bf-xmas .bf-hl b{color:#fdf6e6}
-.bf-xmas .bf-hl em{color:#f2c14e}
 .bf-xmas .bf-sub{color:#e8c25c}
 .bf-xmas .bf-intl{color:#fbe9b7;border-color:rgba(232,194,92,.45)}
 .bf-xmas .bf-r{border-bottom-color:rgba(232,194,92,.22)}
@@ -3507,8 +3508,19 @@
 .xm-snow i{position:absolute;top:-20px;color:rgba(255,255,255,.55);font-style:normal;font-size:14px;animation:xmFall 9s linear infinite}
 .xm-snow i:nth-child(1){left:8%;animation-delay:0s}.xm-snow i:nth-child(2){left:28%;font-size:10px;animation-delay:2.5s}.xm-snow i:nth-child(3){left:52%;animation-delay:5s}.xm-snow i:nth-child(4){left:74%;font-size:11px;animation-delay:1.2s}.xm-snow i:nth-child(5){left:92%;animation-delay:6.5s}
 @keyframes xmFall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(720px) rotate(200deg)}}
-@media (prefers-reduced-motion:reduce){.xm-snow i{animation:none;top:8px}}
-#bf-tab.xm{background:#123524;border-color:#e8c25c;color:#fbe9b7}
+.xm-snow i:nth-child(even){color:#f2d27a}
+.xm-spark{position:absolute;inset:0;pointer-events:none}
+.xm-spark b{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff3c4;box-shadow:0 0 6px 2px rgba(242,201,92,.75);opacity:0;animation:xmTwinkle 2.6s ease-in-out infinite}
+.xm-spark b:nth-child(1){left:12%;top:9%}.xm-spark b:nth-child(2){left:86%;top:7%;animation-delay:.6s}.xm-spark b:nth-child(3){left:6%;top:30%;animation-delay:1.2s}.xm-spark b:nth-child(4){left:93%;top:26%;animation-delay:1.8s}
+.xm-spark b:nth-child(5){left:18%;top:48%;animation-delay:.9s}.xm-spark b:nth-child(6){left:82%;top:52%;animation-delay:2.1s}.xm-spark b:nth-child(7){left:9%;top:74%;animation-delay:1.5s}.xm-spark b:nth-child(8){left:90%;top:80%;animation-delay:.3s}
+@keyframes xmTwinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.2)}}
+@media (prefers-reduced-motion:reduce){.xm-snow i{animation:none;top:8px}.xm-spark b{animation:none;opacity:.7}.bf-xmas .bf-band,.bf-xmas .bf-hl em{animation:none}}
+.bf-xmas .bf-u{background:linear-gradient(180deg,#7d1a2e,#5a0f1f);border-color:rgba(232,194,92,.55)}
+.bf-xmas .bf-n{color:#fff1c9}.bf-xmas .bf-l{color:#f2c9a0}
+.bf-xmas .bf-c{background:rgba(110,20,38,.6)}
+.bf-xmas .bf-btn2{background:linear-gradient(135deg,#7d1a2e,#5a0f1f);color:#fbe9b7;border:1px solid #e8c25c}
+#bf-pop.xmpop{background:#4a0d1b;border-color:rgba(232,194,92,.6);box-shadow:0 0 0 1px rgba(232,194,92,.2),0 0 40px rgba(232,194,92,.18)}
+#bf-tab.xm{background:linear-gradient(135deg,#6e1426,#123524);border-color:#e8c25c;color:#fbe9b7;box-shadow:0 0 0 1px rgba(232,194,92,.25),0 6px 18px rgba(110,20,38,.35)}
 /* "New ways to learn with Eric" (after Black Friday) */
 #bf-s-svc{background:linear-gradient(180deg,#fdeee6 0%,#fbf3df 38%,#fbf3df 100%)}
 .nw-hero{position:relative;padding:20px 22px 6px;overflow:hidden}
@@ -3611,7 +3623,8 @@
   <section class="bf-slide bf-xmas" id="bf-s-xmas" aria-label="Christmas offer">
   <div class="bf-band"><span>&#10052; CHRISTMAS SALE &middot; UNTIL 31 DEC &#10052;</span></div>
   <div class="bf-in">
-    <div class="xm-snow" aria-hidden="true"><i>&#10052;</i><i>&#10053;</i><i>&#10052;</i><i>&#10054;</i><i>&#10052;</i></div>
+    <div class="xm-snow" aria-hidden="true"><i>&#10052;</i><i>&#10022;</i><i>&#10052;</i><i>&#10022;</i><i>&#10052;</i></div>
+    <div class="xm-spark" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
     <p class="bf-ey">MERRY CHRISTMAS FROM CADENZA</p>
     <h2 class="bf-hl"><b>A GIFT OF MUSIC,</b><em>10% off.</em></h2>
     <p class="bf-sub">ONLINE TRIAL LESSONS &amp; VIDEO FEEDBACK</p>
@@ -3706,7 +3719,7 @@
     if (tb) { tb.innerHTML = '<b>&#9733;</b> NEW AT CADENZA &middot; CONCERT TICKETS'; tb.setAttribute('aria-label','Show what is new at Cadenza London'); }
     if (xmasOn) {
       var sv0 = document.getElementById('bf-s-svc'); if (sv0) sv0.remove();   /* Christmas page first, then the concert */
-      pop.setAttribute('aria-label','Christmas sale and the New Year Debut Concert');
+      pop.setAttribute('aria-label','Christmas sale and the New Year Debut Concert'); pop.classList.add('xmpop');
       if (tb) { tb.classList.add('xm'); tb.innerHTML = '<b>&#10052;</b> CHRISTMAS &middot; 10% OFF'; tb.setAttribute('aria-label','Show the Christmas offer'); }
     }
   } else { var sv = document.getElementById('bf-s-svc'); if (sv) sv.remove(); }
