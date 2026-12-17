@@ -1653,12 +1653,16 @@ body.touring .sticky{transform:translateY(110%)!important;opacity:0!important;po
 <script>
 /* Christmas: ⚡ Express paused 24 Dec – 2 Jan (UK). Standard feedback stays within 3 working days (bank holidays not counted). */
 (function(){
-  var now=Date.now(), on=(now>=Date.UTC(2026,11,24) && now<Date.UTC(2027,0,3)) || /xmaspreview|holpreview/.test(location.search);
-  window.__xpPaused=on; if(!on) return;
+  var now=Date.now(), pv=/xmaspreview|holpreview/.test(location.search);
+  var on=(now>=Date.UTC(2026,11,24) && now<Date.UTC(2027,0,3)) || pv;          // Express paused
+  var soon=(now>=Date.UTC(2026,11,20) && now<Date.UTC(2027,0,3)) || pv;        // show the break notice from 20 Dec
+  window.__xpPaused=on; if(!soon) return;
   function go(){
     var row=document.getElementById('xpressRow'), cb=document.getElementById('express');
+    if(row){ var n=document.createElement('p'); n.className='xp-paused-note'; n.textContent='🎄 Eric is away from 24 Dec to 2 Jan. Feedback still arrives within 3 working days, but those days and bank holidays aren\u2019t counted, so videos sent over Christmas get feedback from 4 January.'+(on?' \u26A1 Express is paused and back on 3 January.':''); row.parentNode.insertBefore(n,row); }
+    if(!on) return;
     if(cb){ cb.checked=false; cb.disabled=true; try{ cb.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){} }
-    if(row){ row.style.display='none'; var n=document.createElement('p'); n.className='xp-paused-note'; n.textContent='⚡ Express is paused over Christmas (24 Dec – 2 Jan) and is back on 3 January. Feedback arrives within 3 working days (bank holidays not counted).'; row.parentNode.insertBefore(n,row); }
+    if(row) row.style.display='none';
     document.querySelectorAll('.xp-paused').forEach(function(e){ e.hidden=false; });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
