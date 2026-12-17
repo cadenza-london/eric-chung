@@ -2465,7 +2465,7 @@
         <li><b>Written notes</b> on each piece you send</li>
         <li><b>A short video reply</b> from Eric</li>
         <li><b>A predicted mark and practice plan</b> <em>(Full Exam Check)</em></li>
-        <li><b>By email within 3 working days</b> <em>(⚡ Express within 24 hours: +£5 one piece, +£8 full exam)</em></li>
+        <li><b>By email within 3 working days</b> <em>(⚡ Express within 24 hours: +£5 one piece, +£8 full exam) <span class="xp-paused" hidden>(paused 24 Dec – 2 Jan)</span></em></li>
       </ul>
       <p class="vf-kick" style="margin-top:1.4rem">What you send</p>
       <ul class="vf-need">
@@ -2504,7 +2504,7 @@
       </div>
       <p style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.6rem;">Receive</p>
       <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:#FDFAF5;font-weight:300;margin-bottom:0.6rem;">Get Eric's Response</p>
-      <p style="font-size:0.78rem;color:rgba(253,250,245,0.5);line-height:1.7;font-weight:300;">Get Eric's feedback by email within 3 working days, or within 24 hours with Express: what's working, what to fix and how to practise it.</p>
+      <p style="font-size:0.78rem;color:rgba(253,250,245,0.5);line-height:1.7;font-weight:300;">Get Eric's feedback by email within 3 working days, or within 24 hours with Express <span class="xp-paused" hidden>(paused 24 Dec – 2 Jan)</span>: what's working, what to fix and how to practise it.</p>
     </div>
   </div>
 
@@ -2539,7 +2539,7 @@
     </div>
   </div>
   <div class="coach-extras">
-    <p><b>Need it sooner?</b> ⚡ Express feedback within 24 hours: +£5 for one piece, +£8 for a full exam review. Standard feedback arrives within 3 working days.</p>
+    <p><b>Need it sooner?</b> ⚡ Express feedback within 24 hours: +£5 for one piece, +£8 for a full exam review <span class="xp-paused" hidden>(paused 24 Dec – 2 Jan)</span>. Standard feedback arrives within 3 working days.</p>
     <p><b>🎁 10% off your first session:</b> join our mailing list and we'll send you a one-time welcome code to use at payment.</p>
   </div>
 
@@ -3835,20 +3835,19 @@
 <!-- ═══════════ END BLACK FRIDAY POPUP ═══════════ -->
 
 <script>
-/* Holiday season 21 Dec – 5 Jan (UK): standard Video Feedback within 5 days instead of 3 working days */
+/* Christmas: ⚡ Express paused 24 Dec – 2 Jan (UK). Standard feedback stays within 3 working days (bank holidays not counted). */
 (function(){
-  var now=Date.now(), on=(now>=Date.UTC(2026,11,21) && now<Date.UTC(2027,0,6)) || /xmaspreview|holpreview/.test(location.search);
-  window.__holiday=on; if(!on) return;
-  var RE=/3 working days/g, TO='5 days (holiday season)';
-  function fix(n){ if(n.nodeValue.indexOf('3 working days')>-1) n.nodeValue=n.nodeValue.replace(RE,TO); }
-  function swap(root){ var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null), n; while((n=w.nextNode())) fix(n); }
+  var now=Date.now(), on=(now>=Date.UTC(2026,11,24) && now<Date.UTC(2027,0,3)) || /xmaspreview|holpreview/.test(location.search);
+  window.__xpPaused=on; if(!on) return;
   function go(){
-    var h=document.getElementById('holNote'); if(h) h.hidden=false;
-    swap(document.body);
-    new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(x){ if(x.nodeType===1) swap(x); else if(x.nodeType===3) fix(x); }); }); }).observe(document.body,{childList:true,subtree:true});
+    var row=document.getElementById('xpressRow'), cb=document.getElementById('express');
+    if(cb){ cb.checked=false; cb.disabled=true; try{ cb.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){} }
+    if(row){ row.style.display='none'; var n=document.createElement('p'); n.className='xp-paused-note'; n.textContent='⚡ Express is paused over Christmas (24 Dec – 2 Jan) and is back on 3 January. Feedback arrives within 3 working days (bank holidays not counted).'; row.parentNode.insertBefore(n,row); }
+    document.querySelectorAll('.xp-paused').forEach(function(e){ e.hidden=false; });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
 })();
 </script>
+<style>.xp-paused-note{margin:6px 0 0;padding:10px 12px;border:1.5px dashed #e0a458;border-radius:12px;font-size:.78rem;line-height:1.45;color:#7a4a12;background:#fff8ec}.xp-paused{font-style:normal;color:inherit;opacity:.85}</style>
 </body>
 </html>
