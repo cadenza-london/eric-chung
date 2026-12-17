@@ -503,7 +503,7 @@ h1,h2,.hero h1,.done h2,.callcard b{font-family:'Instrument Serif',Georgia,serif
   <section class="step" id="s2">
     <div class="moving" id="movingNote" hidden>🗓️ <b>Choosing a new time</b> for your consultation. Your Zoom link stays the same.</div>
     <h2>Date &amp; time</h2>
-    <p class="lead">Weekdays between 11am and 2pm (UK time). Book at least 2 days ahead, up to four weeks ahead. Dates with a dot have free times.</p>
+    <p class="lead">Weekdays between 11am and 2pm (UK time). Book at least 2 days ahead, up to four weeks ahead. Closed for the holidays from 24 December to 1 January. Dates with a dot have free times.</p>
     <div class="calwrap">
       <div class="calhead">
         <button onclick="moveMonth(-1)" id="prevM" aria-label="Previous month"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -597,7 +597,7 @@ function last(){ return addDays(ukDay(), RULES.maxDays); }
 /* free 20-minute starts on a day: weekdays 11am–2pm, inside Eric's free time from the scheduling app, not already booked */
 function startsFor(k){
   var out = [], w = dowOf(k);
-  if(w === 0 || w === 6 || k < first() || k > last()) return out;
+  if(w === 0 || w === 6 || isClosed(k) || k < first() || k > last()) return out;
   var ivs = (avail && avail.days && avail.days[k]) || [];
   var busy = taken.filter(function(t){ return t.slice(0, 10) === k; }).map(function(t){ var q = t.slice(11).split(':'); return Number(q[0]) * 60 + Number(q[1]); });
   ivs.forEach(function(iv){
@@ -612,6 +612,9 @@ function startsFor(k){
   });
   return out.sort(function(x, y){ return x - y; });
 }
+/* Holiday closures: no consultations on these dates (inclusive, YYYY-MM-DD) */
+var CLOSED = [['2026-12-24', '2027-01-01']];
+function isClosed(k){ return CLOSED.some(function(r){ return k >= r[0] && k <= r[1]; }); }
 function hasFree(k){ return startsFor(k).length > 0; }
 
 /* step 1 */

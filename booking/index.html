@@ -440,7 +440,7 @@ body{font-size:17px}
   <!-- STEP 2 · date & time -->
   <section class="step" id="s2">
     <h2>Date &amp; time</h2>
-    <p class="lead">Free times over the next four weeks. Dates with a dot have availability. We’re closed on Sundays.<span id="noSatNote" hidden> Online lessons run Monday to Friday.</span></p>
+    <p class="lead">Free times over the next four weeks. Dates with a dot have availability. We’re closed on Sundays, and for the holidays from 24 December to 1 January.<span id="noSatNote" hidden> Online lessons run Monday to Friday.</span></p>
     <div class="stale" id="stale" style="display:none"></div>
     <div class="calwrap">
       <div class="calhead">
@@ -604,6 +604,9 @@ function whenLong(){ if(flex) return 'Time to be arranged<br><span style="font-s
 /* availability */
 /* Trial lesson rules: never before 10:30am; closed on Sundays; Saturdays must finish by 3pm; no online trials on Saturdays; starts on the half-hour */
 var TRIAL = { earliest: 10*60+30, satLatestEnd: 15*60, step: 30 };
+/* Holiday closures: no bookings on these dates (inclusive, YYYY-MM-DD) */
+var CLOSED = [['2026-12-24', '2027-01-01']];
+function isClosed(k){ return CLOSED.some(function(r){ return k >= r[0] && k <= r[1]; }); }
 /* Jessica's availability is a simple weekly pattern (set on jessica.html) rather than a lesson timetable */
 function jessDays(){
   var out = {}; if(!jess || !jess.week) return out;
@@ -621,6 +624,7 @@ function daysFor(){ return teacherOf() === 'Jessica' ? jessDays() : ((avail && a
 function startsFor(k){
   var ivs = daysFor()[k] || [], out = [];
   var dow = parse(k).getDay(), own = teacherOf() === 'Jessica';
+  if(isClosed(k)) return out;                                 /* holiday closure */
   if(dow === 0) return out;                                   /* closed on Sundays */
   if(mode === 'online' && dow === 6) return out;              /* online trial lessons are never on a Saturday */
   var latestEnd = (!own && dow === 6) ? TRIAL.satLatestEnd : 24*60;
