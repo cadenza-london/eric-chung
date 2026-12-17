@@ -3487,7 +3487,7 @@
 .bf-bright .bf-intl{color:#8a6a1f;border-color:rgba(168,134,47,.45);background:#fffaf0}
 .bf-bright .bf-btn{background:#C9A84C;color:#2b2210}
 @media (hover:hover){.bf-bright .bf-btn:hover{background:#d8b85c}}
-/* Christmas sale slide (21 Dec 2026 – 5 Jan 2027) */
+/* Christmas sale slide (20 Dec 2026 – 5 Jan 2027) */
 .bf-xmas{background:radial-gradient(120% 60% at 50% 0%,#8e2238 0%,#6a1428 45%,#4a0d1b 100%);position:relative;overflow:hidden}
 .bf-xmas .bf-band{background:linear-gradient(100deg,#0f3a26 0%,#16533a 45%,#2c7a57 50%,#16533a 55%,#0f3a26 100%);background-size:250% 100%;animation:xmShine 5s ease-in-out infinite;color:#fbe9b7;letter-spacing:.08em;font-size:11px;padding:10px 36px;border-bottom:1px solid rgba(232,194,92,.6)}
 @keyframes xmShine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
@@ -3621,7 +3621,7 @@
   </section>
 
   <section class="bf-slide bf-xmas" id="bf-s-xmas" aria-label="Christmas offer">
-  <div class="bf-band"><span>&#10052; CHRISTMAS SALE &middot; 21 DEC – 5 JAN &#10052;</span></div>
+  <div class="bf-band"><span>&#10052; CHRISTMAS SALE &middot; 20 DEC – 5 JAN &#10052;</span></div>
   <div class="bf-in">
     <div class="xm-snow" aria-hidden="true"><i>&#10052;</i><i>&#10022;</i><i>&#10052;</i><i>&#10022;</i><i>&#10052;</i></div>
     <div class="xm-spark" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
@@ -3700,7 +3700,7 @@
   var FIRST_END = Date.UTC(2026, 10, 30, 23, 59, 59); /* Sun 30 Nov 2026, 23:59:59 London (GMT) */
   var END = Date.UTC(2026, 11, 15, 23, 59, 59);       /* extended: Tue 15 Dec 2026, 23:59:59 London (GMT) */
   var CONCERT_END = Date.UTC(2027, 0, 30, 13, 30, 0);  /* concert starts Sat 30 Jan 2027, 1:30pm London (GMT) */
-  var XMAS_START = Date.UTC(2026, 11, 21, 0, 0, 0), XMAS_END = Date.UTC(2027, 0, 5, 23, 59, 59); /* Christmas sale: 21 Dec 2026 – 5 Jan 2027, London (GMT) */
+  var XMAS_START = Date.UTC(2026, 11, 20, 0, 0, 0), XMAS_END = Date.UTC(2027, 0, 5, 23, 59, 59); /* Christmas sale: 20 Dec 2026 – 5 Jan 2027, London (GMT) */
   var pop = document.getElementById('bf-pop'), ov = document.getElementById('bf-overlay');
   if (!pop) return;
   var force = /[?&]bfpreview/.test(location.search);
@@ -3711,7 +3711,7 @@
   if (!bfOn) { /* after Black Friday: page 1 "New ways to learn with Eric" (Sight-Reading Club, Video Feedback, Exam Ready Course), page 2 the concert */
     var sb = document.getElementById('bf-s-bf'); if (sb) sb.remove();
     if (xmasOn) {
-      document.querySelectorAll('.bf-tick span:not(.ticker-sep)').forEach(function(x){ x.textContent = 'Christmas sale · 10% off online trial lessons & Video Feedback · Code XMAS2026 · 21 Dec – 5 Jan'; });
+      document.querySelectorAll('.bf-tick span:not(.ticker-sep)').forEach(function(x){ x.textContent = 'Christmas sale · 10% off online trial lessons & Video Feedback · Code XMAS2026 · 20 Dec – 5 Jan'; });
       document.querySelectorAll('.bf-tick a').forEach(function(x){ x.textContent = 'See the code →'; });
     } else document.querySelectorAll('.bf-tick').forEach(function(x){ x.remove(); });
     pop.setAttribute('aria-label','New ways to learn with Eric, and the New Year Debut Concert');
