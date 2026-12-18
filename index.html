@@ -3491,9 +3491,9 @@
 #bf-pop.xmpop{background:#fbf4ec;border-color:#e6d3bd;color:#2b1d14;border-radius:24px}
 #bf-pop.xmpop .bf-x{top:22px;transform:none;right:10px;width:36px;height:36px;border-radius:50%;background:#fff;color:#7d1529;font-size:22px;box-shadow:0 2px 6px rgba(0,0,0,.08);z-index:3}
 .bf-xmas{background:#fbf4ec;color:#2b1d14;text-align:center}
-.gx-ribbon{position:relative;height:92px;background:#f4e6d6}
-.gx-ribbon:before{content:"";position:absolute;left:0;right:0;top:40px;height:16px;background:linear-gradient(180deg,#a8243d,#7d1529)}
-.gx-bow{position:absolute;left:50%;top:6px;transform:translateX(-50%);width:120px;height:auto}
+.gx-ribbon{position:relative;height:104px;background:radial-gradient(120% 100% at 50% 0%,#fbeee0,#f2e2cf)}
+.gx-ribbon:before{content:"";position:absolute;left:0;right:0;top:46px;height:18px;background:linear-gradient(180deg,#c43a53 0%,#a82640 40%,#7d1529 100%);box-shadow:0 2px 4px rgba(90,13,28,.25)}.gx-ribbon:after{content:"";position:absolute;left:0;right:0;top:50px;height:2px;background:rgba(255,255,255,.28)}
+.gx-bow{position:absolute;left:50%;top:2px;transform:translateX(-50%);width:150px;height:auto;z-index:1}
 .gx-in{padding:8px 18px 18px}
 .gx-ey{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#7d1529}
 .gx-hl{font:500 40px/1.02 'Cormorant Garamond',serif;color:#2b1d14}
@@ -3620,7 +3620,26 @@
   </section>
 
   <section class="bf-slide bf-xmas" id="bf-s-xmas" aria-label="Christmas offer">
-  <div class="gx-ribbon" aria-hidden="true"><svg class="gx-bow" viewBox="0 0 120 84"><path d="M60 46C44 22 18 12 8 22s6 30 52 24z" fill="#b12a44"/><path d="M60 46c16-24 42-34 52-24S106 52 60 46z" fill="#9c2139"/><path d="M60 46c-8 10-18 26-26 34l12-2 4 6c4-12 8-26 10-38z" fill="#8e1f35"/><path d="M60 46c8 10 18 26 26 34l-12-2-4 6c-4-12-8-26-10-38z" fill="#7d1529"/><ellipse cx="60" cy="46" rx="10" ry="9" fill="#c33650"/></svg></div>
+  <div class="gx-ribbon" aria-hidden="true"><svg class="gx-bow" viewBox="0 0 170 118" aria-hidden="true">
+<defs>
+<linearGradient id="gxS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8475e"/><stop offset=".45" stop-color="#a82640"/><stop offset="1" stop-color="#7a1428"/></linearGradient>
+<linearGradient id="gxT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b52c45"/><stop offset="1" stop-color="#6e1224"/></linearGradient>
+<radialGradient id="gxI" cx=".7" cy=".55" r=".7"><stop offset="0" stop-color="#5a0d1c"/><stop offset="1" stop-color="#8e1f35"/></radialGradient>
+<radialGradient id="gxK" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#e45a70"/><stop offset=".6" stop-color="#b02a43"/><stop offset="1" stop-color="#7d1529"/></radialGradient>
+<filter id="gxD" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#5a0d1c" flood-opacity=".35"/></filter>
+</defs>
+<g filter="url(#gxD)">
+<path d="M80 60C72 74 60 94 46 112l12-3 5 9c8-17 17-35 25-52z" fill="url(#gxT)"/>
+<path d="M90 60c8 14 20 34 34 52l-12-3-5 9c-8-17-17-35-25-52z" fill="url(#gxT)"/>
+<path d="M82 54C66 30 34 6 16 16 2 24 4 48 20 58c16 10 42 6 62-4z" fill="url(#gxS)"/>
+<path d="M82 54C68 44 44 34 28 38c8 10 30 18 54 16z" fill="url(#gxI)"/>
+<path d="M22 22c12-10 32-2 46 14" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M88 54c16-24 48-48 66-38 14 8 12 32-4 42-16 10-42 6-62-4z" fill="url(#gxS)"/>
+<path d="M88 54c14-10 38-20 54-16-8 10-30 18-54 16z" fill="url(#gxI)"/>
+<path d="M148 22c-12-10-32-2-46 14" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M72 44c8-6 18-6 26 0l3 16c-9 7-23 7-32 0z" fill="url(#gxK)"/>
+<path d="M76 46c5-3 11-3 16 0" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round"/>
+</g></svg></div>
   <div class="gx-in">
     <p class="gx-ey">Christmas sale &middot; 20 Dec &ndash; 5 Jan</p>
     <h2 class="gx-hl">Unwrap <em>your gift</em></h2>
