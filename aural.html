@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Free Aural Test Practice (ABRSM &amp; Trinity), Grades 1–5 | Cadenza London Music Academy</title>
+<title>Free Aural Test Practice (ABRSM &amp; Trinity), Grades 1–6 | Cadenza London Music Academy</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/images/brand/favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/images/brand/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="description" content="Free online aural test practice for ABRSM and Trinity Grades 1–5 with a real concert grand piano: pulse and time, singing back, spotting changes, listening questions, intervals and chords. From Eric Chung at Cadenza London Music Academy.">
+<meta name="description" content="Free online aural test practice for ABRSM and Trinity Grades 1–6 with a real concert grand piano: pulse and time, singing back, spotting changes, listening questions, intervals and chords. From Eric Chung at Cadenza London Music Academy.">
 <link rel="canonical" href="https://cadenza-london.com/aural.html">
 <meta property="og:title" content="Free Aural Test Practice | Cadenza London Music Academy">
-<meta property="og:description" content="Practise every part of the aural test, Grades 1–5, with a real grand piano sound. Free in your browser.">
+<meta property="og:description" content="Practise every part of the aural test, Grades 1–6, with a real grand piano sound. Free in your browser.">
 <meta property="og:image" content="https://cadenza-london.com/images/christmas-2025/eric-at-the-piano-1600.jpg">
 <meta name="theme-color" content="#F8F4EE">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -71,7 +71,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .lede{font-size:1.02rem;color:var(--ink2);margin-top:.9rem;max-width:34rem;font-weight:300}
 .gradebox{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:1rem 1rem 1.05rem;box-shadow:var(--lift)}
 .gradebox h2{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);font-weight:500;margin-bottom:.6rem}
-.grades{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem}
+.grades{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem}
 .gchip{border-radius:12px;padding:.55rem 0 .5rem;background:var(--paper2);border:1px solid var(--line2);text-align:center;transition:transform .15s,background .2s,box-shadow .2s}
 .gchip b{display:block;font-family:var(--serif);font-size:1.6rem;font-weight:600;line-height:1}
 .gchip small{display:block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
@@ -242,10 +242,10 @@ footer a{color:var(--gold-d)}
 {
  "@context": "https://schema.org",
  "@type": "LearningResource",
- "name": "Free Aural Test Practice, Grades 1–5",
+ "name": "Free Aural Test Practice, Grades 1–6",
  "url": "https://cadenza-london.com/aural.html",
  "learningResourceType": "Practice exercise",
- "educationalLevel": "Grades 1–5",
+ "educationalLevel": "Grades 1–6",
  "isAccessibleForFree": true,
  "teaches": "Aural test skills: pulse and time, singing back, spotting changes, listening questions, intervals and chords",
  "provider": {
@@ -271,7 +271,7 @@ footer a{color:var(--gold-d)}
 
 <section class="wrap hero">
   <div>
-    <p class="eyebrow">Free aural practice · ABRSM-style · Grades 1–5</p>
+    <p class="eyebrow">Free aural practice · ABRSM-style · Grades 1–6</p>
     <h1>Hear every note <em>as if you're in the room</em></h1>
     <p class="lede">A real concert grand, recorded note by note and placed around you, low notes to your left and high notes to your right. Pick your grade, choose a test and press play. Headphones give the best sound.</p>
   </div>
@@ -855,19 +855,21 @@ function genPulse(g) {
 /* ---------- B. Echo / sing back ---------- */
 function genEcho(g) {
   var meter = g <= 3 ? pick(['2/4', '3/4', '4/4']) : pick(['2/4', '3/4', '4/4', '6/8']);
-  var mode = g === 1 ? 'major' : pick(['major', 'major', 'minor']);
+  var mode = g <= 2 ? 'major' : pick(['major', 'major', 'minor']);
   var K = makeKey(pick(keysFor(Math.min(g, 3), mode)), 64);
   var bars = g <= 3 ? 2 : 4;
-  var range = [[0, 4], [0, 4], [0, 7], [-2, 7], [-2, 7]][g - 1];
+  // ABRSM: Gr1 key note to 3rd, Gr2 key note to 5th, Gr3 within an octave, Gr4–6 melody within an octave
+  var lo4 = pick([-3, -2, 0]);
+  var range = g === 1 ? [0, 2] : g === 2 ? [0, 4] : g === 3 ? [0, 7] : [lo4, lo4 + 7];
   var rh = genRhythm(meter, bars, g), on = onsets(rh);
   while (on.length < 4 || (g <= 2 && on.length > 7)) { rh = genRhythm(meter, bars, g); on = onsets(rh); }
-  var start = pick([0, 2, 4].filter(function (d) { return d >= range[0] && d <= range[1]; }));
+  var start = g <= 2 ? 0 : pick([0, 2, 4].filter(function (d) { return d >= range[0] && d <= range[1]; }));
   var end = g >= 3 ? pick([0, 0, 2, 4]) : 0;
   var degs = walk(K, on.length, { lo: range[0], hi: range[1], start: start, end: end, leap: g <= 2 ? 0.1 : 0.2 });
   var bl = BL[meter], intro = keyChordEvents(K, 0), phraseAt = 3.5;
   intro.push({ m: deg2midi(K, start), b: 2, d: 1, v: 0.6 });
   var mel = melodyEvents(K, rh, degs, phraseAt, 0.62), ev = intro.concat(mel), lower = [];
-  if (g === 5) {
+  if (g === 6) {
     var prog = progression(bars, K.m);
     prog.forEach(function (r, b) {
       var half = bl === 4 ? 2 : bl;
@@ -883,7 +885,7 @@ function genEcho(g) {
   }
   var bpm = meter === '6/8' ? 1.5 * (52 + rnd(8)) : 76 + rnd(16);
   return {
-    kind: 'echo', K: K, meter: meter, bpm: bpm, events: ev, rh: rh, degs: degs, twoPart: g === 5, twice: g >= 4,
+    kind: 'echo', K: K, meter: meter, bpm: bpm, events: ev, rh: rh, degs: degs, twoPart: g === 6, twice: g >= 4,
     target: mel.map(function (e) { return e.m; }), start: spellDeg(K, start), bars: bars,
     notes: mel.map(function (e, i) { return { ps: [spellDeg(K, degs[i])], dur: e.dur }; })
   };
@@ -891,12 +893,16 @@ function genEcho(g) {
 
 /* ---------- B (Grades 4–5). Sight-singing ---------- */
 function genSight(g) {
-  var n = g === 4 ? 5 : 6, mode = g === 4 ? 'major' : pick(['major', 'minor']);
-  var pool = KEY_LIST.filter(function (k) { return k.m === mode && k.g <= 3 && (k.a === 0 || k.n === 'B♭ major'); });
-  var K = makeKey(pick(pool), 64), lo = g === 4 ? 0 : -2, hi = g === 4 ? 4 : 4;
+  if (g === 6) return genSightAcc(g);
+  // ABRSM Gr4: 5 notes, C, F or G major, within a 3rd above or below the key note. Gr5: 6 notes, major key up to 2 sharps or flats, a 5th above to a 4th below.
+  var n = g === 4 ? 5 : 6;
+  var names = g === 4 ? ['C major', 'F major', 'G major'] : ['C major', 'G major', 'D major', 'F major', 'B♭ major'];
+  var pool = KEY_LIST.filter(function (k) { return names.indexOf(k.n) >= 0; });
+  var K = makeKey(pick(pool), 64), lo = g === 4 ? -2 : -3, hi = g === 4 ? 2 : 4;
   var degs = walk(K, n, { lo: lo, hi: hi, start: 0, end: 0, leap: g === 4 ? 0.12 : 0.22 });
   degs = degs.map(function (d, i) { return (i > 0 && Math.abs(d - degs[i - 1]) > 2) ? degs[i - 1] + Math.sign(d - degs[i - 1]) * 2 : d; });
-  degs[n - 1] = 0;
+  degs = degs.map(function (d) { return clamp(d, lo, hi); });
+  degs[0] = 0; degs[n - 1] = 0;
   var ev = keyChordEvents(K, 0); ev.push({ m: deg2midi(K, 0), b: 2, d: 1.2, v: 0.62 });
   return {
     kind: 'sight', K: K, bpm: 76, events: ev, degs: degs,
@@ -904,11 +910,34 @@ function genSight(g) {
     notes: degs.map(function (d) { return { ps: [spellDeg(K, d)], dur: 1 }; })
   };
 }
+/* Grade 6 B: sing a melody from the score, with the examiner's accompaniment (within an octave, major or minor, up to 3 sharps or flats) */
+function genSightAcc(g) {
+  var meter = pick(['2/4', '3/4', '4/4']), mode = pick(['major', 'major', 'minor']);
+  var K = makeKey(pick(keysFor(3, mode)), 64), bars = 4, bl = BL[meter];
+  var rh = genRhythm(meter, bars, 3), on = onsets(rh);
+  while (on.length < 7 || on.length > 13) { rh = genRhythm(meter, bars, 3); on = onsets(rh); }
+  var lo = pick([-3, 0]), start = pick([0, 2, 4].filter(function (d) { return d >= lo && d <= lo + 7; }));
+  var degs = walk(K, on.length, { lo: lo, hi: lo + 7, start: start, end: 0, leap: 0.15 });
+  var intro = keyChordEvents(K, 0); intro.push({ m: deg2midi(K, start), b: 2, d: 1, v: 0.6 });
+  var cnt = 3.5, at = cnt + 2 * bl, acc = [], clicks = [];
+  for (var c = 0; c < 2 * bl; c++) clicks.push({ click: true, b: cnt + c, accent: c % bl === 0 });
+  progression(bars, K.m).forEach(function (r, b) {
+    var s0 = at + b * bl;
+    acc.push({ m: deg2midi(K, r) - 24, b: s0, d: bl * 0.95, v: 0.4 });
+    for (var t = 0; t < bl; t++) triad(r).forEach(function (dg) { acc.push({ m: deg2midi(K, dg) - 12, b: s0 + t, d: 0.85, v: t === 0 ? 0.3 : 0.24 }); });
+  });
+  var mel = melodyEvents(K, rh, degs, at, 0.6);
+  return {
+    kind: 'sight', acc: true, K: K, meter: meter, bpm: 72 + rnd(10), events: intro, accEvents: intro.concat(clicks, acc), demoEvents: intro.concat(clicks, acc, mel), degs: degs,
+    target: mel.map(function (e) { return e.m; }),
+    notes: mel.map(function (e, i) { return { ps: [spellDeg(K, degs[i])], dur: e.dur }; })
+  };
+}
 
 /* ---------- C (Grades 1–3). Spot the change ---------- */
 var DUR_NAME = { 4: 'semibreve', 3: 'dotted minim', 2: 'minim', 1.5: 'dotted crotchet', 1: 'crotchet', 0.75: 'dotted quaver', 0.5: 'quaver', 0.25: 'semiquaver' };
 function genChange(g) {
-  var meter = pick(['2/4', '3/4', '4/4']), mode = g === 1 ? 'major' : pick(['major', 'major', 'minor']);
+  var meter = pick(['2/4', '3/4', '4/4']), mode = g <= 2 ? 'major' : pick(['major', 'major', 'minor']);
   var K = makeKey(pick(keysFor(Math.min(g, 3), mode)), 64), bars = g === 3 ? 4 : 2, bl = BL[meter];
   var rh = genRhythm(meter, bars, g + 1), on = onsets(rh);
   var degs = walk(K, on.length, { lo: 0, hi: g === 1 ? 4 : 7, start: pick([0, 2, 4]), end: 0, leap: 0.2 });
@@ -974,19 +1003,18 @@ function genRhythmQ(g) {
   var rh = genRhythm(meter, bars, g), on = onsets(rh);
   var degs = walk(K, on.length, { lo: 0, hi: 7, start: pick([0, 2, 4]), end: 0, leap: 0.2 });
   var mel = melodyEvents(K, rh, degs, 0, 0.6), len = bars * bl, gap = len + 2, ev = [];
-  mel.forEach(function (e) { e.v = mod(e.b, bl) === 0 ? 0.7 : 0.52; ev.push(e); ev.push({ m: e.m, b: e.b + gap, d: e.d, v: e.v }); });
-  progression(bars, K.m).forEach(function (r, b) { [0, gap].forEach(function (off) { ev.push({ m: deg2midi(K, r) - 24, b: off + b * bl, d: BEAT[meter] * 0.9, v: 0.42 }); }); });
+  mel.forEach(function (e) { e.v = mod(e.b, bl) === 0 ? 0.7 : 0.52; ev.push(e); ev.push({ m: e.m, b: e.b + gap, d: e.d, v: e.v }); });  // unharmonised, as in the exam
   return {
     kind: 'rhythm', K: K, meter: meter, bpm: meter === '6/8' ? 1.5 * (58 + rnd(10)) : 84 + rnd(20), events: ev,
     onsets: on.map(function (o) { return o.b; }), total: len, rh: rh,
-    answer: METER_LABEL[meter], options: meters.map(function (m) { return METER_LABEL[m]; }),
+    answer: meter === '6/8' ? '2 time' : METER_LABEL[meter], options: ['2 time', '3 time', '4 time'],
     notes: on.map(function (o, i) { return { ps: [spellDeg(K, degs[i])], dur: o.d }; }),
     why: genPulseWhy(meter)
   };
 }
 function genPulseWhy(meter) {
   var bl = BL[meter];
-  return meter === '6/8' ? 'Two beats in a bar, each split into three: a lilting 1-and-a, 2-and-a.'
+  return meter === '6/8' ? 'Two beats in a bar, each split into three (6/8): a lilting 1-and-a, 2-and-a. That is 2 time.'
     : 'The bass marked a strong beat every ' + ['', '', 'two', 'three', 'four'][bl] + ' beats.';
 }
 
@@ -1033,20 +1061,21 @@ function barFromCells(style, meter, last) {
   }
   return out;
 }
-function composeListening(g) {
-  var style = pick(g >= 4 ? ['baroque', 'classical', 'romantic', 'modern'] : ['baroque', 'classical', 'romantic']);
-  var meter = pick({ baroque: ['3/4', '4/4', '6/8'], classical: ['2/4', '3/4', '4/4'], romantic: ['3/4', '4/4', '6/8'], modern: ['2/4', '4/4'] }[style]);
-  var mode = style === 'modern' ? 'none' : pick(['major', 'minor']);
-  var speed = pick(['fast', 'slow']);
+function composeListening(g, fix) {
+  fix = fix || {};
+  var style = fix.style || pick(g >= 5 ? ['baroque', 'classical', 'romantic', 'modern'] : ['baroque', 'classical', 'romantic']);
+  var meter = fix.meter || pick({ baroque: ['3/4', '4/4', '6/8'], classical: ['2/4', '3/4', '4/4'], romantic: ['3/4', '4/4', '6/8'], modern: ['2/4', '4/4'] }[style]);
+  var mode = fix.mode || (style === 'modern' ? 'none' : pick(['major', 'minor']));
+  var speed = fix.speed || pick(['fast', 'slow']);
   var tch = 'none';
-  if (g >= 2) { var r = Math.random(); tch = r < 0.55 ? 'none' : r < 0.82 ? 'rit' : 'accel'; }
-  var artic = pick(['legato', 'staccato']);
+  if (g >= 2 && g < 6) { var r = Math.random(); tch = r < 0.55 ? 'none' : r < 0.82 ? 'rit' : 'accel'; }
+  var artic = fix.artic || pick(['legato', 'staccato']);
   if (style === 'romantic' && speed === 'slow') artic = 'legato';
-  var dyns = g === 1 ? ['f', 'p', 'cresc', 'dim'] : ['f', 'p', 'cresc', 'dim', 'fp', 'pf'], dyn = pick(dyns);
-  if (style === 'baroque' && (dyn === 'cresc' || dyn === 'dim')) dyn = pick(g === 1 ? ['f', 'p'] : ['f', 'p', 'fp', 'pf']);
-  var texture = style === 'baroque' ? 'contrapuntal' : (style !== 'modern' && speed === 'slow' && meter !== '6/8' && Math.random() < 0.35) ? 'chordal' : 'melody';
+  var dyns = g === 1 ? ['f', 'p', 'cresc', 'dim'] : ['f', 'p', 'cresc', 'dim', 'fp', 'pf'], dyn = fix.dyn || (g >= 6 ? pick(['f', 'p']) : pick(dyns));
+  if (!fix.dyn && style === 'baroque' && (dyn === 'cresc' || dyn === 'dim')) dyn = pick(g === 1 ? ['f', 'p'] : ['f', 'p', 'fp', 'pf']);
+  var texture = fix.texture || (style === 'baroque' ? 'contrapuntal' : (style !== 'modern' && speed === 'slow' && meter !== '6/8' && Math.random() < (g >= 6 ? 0.5 : 0.35)) ? 'chordal' : 'melody');
   if (texture === 'chordal') artic = 'legato';
-  var K = mode === 'none' ? { n: 'whole-tone', tonic: 62 + rnd(6), scale: [0, 2, 4, 6, 8, 10], m: 'none', L: 0 }
+  var K = fix.K ? fix.K : mode === 'none' ? { n: 'whole-tone', tonic: 62 + rnd(6), scale: [0, 2, 4, 6, 8, 10], m: 'none', L: 0 }
     : makeKey(pick(KEY_LIST.filter(function (k) { return k.m === mode && k.g <= 3; })), 67);
   var bars = 8, bl = BL[meter], total = bars * bl;
   var bpm = speed === 'fast' ? (meter === '6/8' ? 1.5 * (88 + rnd(12)) : 120 + rnd(24)) : (meter === '6/8' ? 1.5 * (46 + rnd(8)) : 60 + rnd(12));
@@ -1134,20 +1163,73 @@ function composeListening(g) {
     { fast: 'A brisk, steady pulse all the way through.', slow: 'A slow, steady pulse with no change.', rit: 'The last two bars broadened out and slowed to the end.', accel: 'The pulse pushed forward, getting quicker bar by bar.' }[tAns]);
   if (g >= 3 && mode !== 'none') addQ('tonal', 'Tonality', 'Is it in a major or a minor key?', mode === 'major' ? 'Major' : 'Minor', ['Major', 'Minor'],
     mode === 'major' ? 'Bright colour, and the final chord is major. The key is ' + K.n + '.' : 'Darker colour, with the minor third in the final chord. The key is ' + K.n + '.');
-  if (g >= 3 && ch) {
+  if (g >= 4 && ch) {
     var cands = CHAR.filter(function (c) { return (c.sp !== speed || c.md !== mode) && (g >= 4 || c.md !== 'none'); })
       .map(function (c) { return { c: c, s: (c.sp !== speed ? 2 : 0) + (c.md !== mode ? 1 : 0) + Math.random() }; })
       .sort(function (a, c) { return c.s - a.s; }).slice(0, 3).map(function (x) { return x.c.w; });
     Q.push({ id: 'char', title: 'Character', q: 'Which words best describe the mood?', answer: ch.w, options: shuffle([ch.w].concat(cands)),
       why: (speed === 'fast' ? 'Fast' : 'Slow') + (mode === 'none' ? '' : ', ' + mode) + ' and ' + (artic === 'staccato' ? 'detached' : 'smooth') + ' together give this mood.' });
   }
-  if (g >= 4) addQ('period', 'Style and period', 'When might this music have been written?', PERIOD[style], [PERIOD.baroque, PERIOD.classical, PERIOD.romantic, PERIOD.modern], STYLE_WHY[style]);
-  if (g >= 5) addQ('tex', 'Texture', 'How are the parts arranged?', TEX_OPT[texture], [TEX_OPT.melody, TEX_OPT.contrapuntal, TEX_OPT.chordal],
+  if (g >= 5) addQ('period', 'Style and period', 'When might this music have been written?', PERIOD[style], [PERIOD.baroque, PERIOD.classical, PERIOD.romantic, PERIOD.modern], STYLE_WHY[style]);
+  if (g >= 6) addQ('tex', 'Texture', 'How are the parts arranged?', TEX_OPT[texture], [TEX_OPT.melody, TEX_OPT.contrapuntal, TEX_OPT.chordal],
     { melody: 'One clear tune on top, with the left hand accompanying underneath.', contrapuntal: 'Two lines of equal interest moved independently, like a conversation.', chordal: 'All the parts moved together in blocks of chords, like a hymn.' }[texture]);
+  if (g >= 6 && !fix.inner) {
+    // Grade 6 structure: binary (A B) or ternary (A B A). B is new music in the same style, in a contrasting key for ternary.
+    var form = pick(['binary', 'ternary']), K2 = K;
+    if (form === 'ternary' && mode !== 'none') K2 = mode === 'major' ? Object.assign({}, K, { tonic: K.tonic + 7 > 72 ? K.tonic - 5 : K.tonic + 7, n: 'the dominant' })
+      : Object.assign({}, K, { tonic: K.tonic + 3, scale: SCALES.major, m: 'major', n: 'the relative major' });
+    var B = composeListening(g, { inner: true, style: style, meter: meter, mode: K2.m === 'none' ? 'none' : K2.m, speed: speed, artic: artic, dyn: dyn, texture: texture, K: K2 });
+    var secs = form === 'ternary' ? [ev, B.events, ev] : [ev, B.events], all = [];
+    secs.forEach(function (sec, i) { sec.forEach(function (e) { all.push(Object.assign({}, e, { b: e.b + i * total })); }); });
+    var tA = tempoAt; ev = all; tempoAt = function (b) { return tA(mod(b, total)); };
+    var STR_OPT = { binary: 'Binary (A B): two different sections', ternary: 'Ternary (A B A): the opening comes back at the end', rondo: 'Rondo (A B A C A): the opening keeps returning' };
+    addQ('form', 'Structure', 'How is the piece built?', STR_OPT[form], [STR_OPT.binary, STR_OPT.ternary, STR_OPT.rondo],
+      form === 'ternary' ? 'The opening 8 bars came back at the end after a contrasting middle section' + (mode !== 'none' ? ' in ' + K2.n : '') + '.' : 'Two 8-bar sections, the second with new music. The opening did not come back.');
+    bars = bars * secs.length; total = total * secs.length;
+  }
   return {
     kind: 'listen', style: style, meter: meter, mode: mode, K: K, speed: speed, tch: tch, artic: artic, dyn: dyn, texture: texture,
-    bpm: bpm, tempoAt: tempoAt, events: ev, questions: Q, total: total,
+    bpm: bpm, tempoAt: tempoAt, events: ev, questions: Q, total: total, bars: bars,
     about: 'An original piece in a ' + PERIOD[style].replace(/ \(.*\)/, '') + ' style, ' + (mode === 'none' ? 'in whole-tone harmony' : 'in ' + K.n) + ', ' + meter + ' time, ' + bars + ' bars.'
+  };
+}
+
+/* ---------- C (Grade 6). Perfect or imperfect cadence ---------- */
+function genCadence(g) {
+  var meter = pick(['2/4', '3/4', '4/4']), mode = pick(['major', 'major', 'minor']);
+  var K = makeKey(pick(keysFor(3, mode)), 64), bars = 4, bl = BL[meter];
+  var type = pick(['perfect', 'imperfect']);
+  var roots = type === 'perfect' ? [0, pick([3, 1, 5]), pick([1, 3]), 0] : [0, pick([3, 5]), pick([0, 3, 1]), 4];
+  if (type === 'perfect') { roots[2] = 4; roots[1] = pick([3, 1]); }
+  if (mode === 'minor') roots = roots.map(function (r, i) { return (r === 5 || (r === 1 && i < 3)) ? 3 : r; });
+  var rh = [], on, ev = [], prev = pick([2, 4]);
+  for (var b = 0; b < bars; b++) rh.push(b === bars - 1 ? pick(END[meter]) : barFromCells('classical', meter, false));
+  on = onsets(rh);
+  var degs = on.map(function (o, i) {
+    var bi = Math.floor(o.b / bl + 1e-6), first = Math.abs(o.b - bi * bl) < 1e-6, d;
+    if (first || i === on.length - 1) {
+      var tones = []; for (var x = -1; x <= 7; x++) if ([0, 2, 4].indexOf(mod(x - roots[bi], 7)) >= 0) tones.push(x);
+      tones.sort(function (a, c) { return Math.abs(a - prev) - Math.abs(c - prev) || Math.random() - 0.5; }); d = tones[0];
+      if (i === on.length - 1) d = type === 'perfect' ? (Math.abs(prev - 7) < Math.abs(prev) ? 7 : 0) : pick([4, 1, 6].filter(function (t) { return Math.abs(t - prev) <= 3; }).concat([4]));
+    } else { d = clamp(prev + pick([-1, 1, -1, 1, 2, -2]), -1, 7); if (isAug2(K, prev, d)) d = prev + (d > prev ? 2 : -2); }
+    prev = d; return d;
+  });
+  var intro = keyChordEvents(K, 0), at = 2.5, gap = bars * bl + 2;
+  [at, at + gap].forEach(function (off) {
+    melodyEvents(K, rh, degs, off, 0.62).forEach(function (e) { ev.push(e); });
+    roots.forEach(function (r, b) {
+      var s0 = off + b * bl, last = b >= bars - 2;
+      ev.push({ m: deg2midi(K, r) - 24, b: s0, d: bl * 0.95, v: last ? 0.5 : 0.4 });
+      triad(r).forEach(function (dg) { ev.push({ m: deg2midi(K, dg) - 12, b: s0, d: bl * 0.95, v: last ? 0.36 : 0.3 }); });
+    });
+  });
+  var rn = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+  return {
+    kind: 'cadence', K: K, meter: meter, bpm: 76 + rnd(14), events: intro.concat(ev), options: ['Perfect', 'Imperfect'],
+    answer: type === 'perfect' ? 'Perfect' : 'Imperfect', type: type,
+    why: type === 'perfect' ? 'The last two chords were ' + rn[roots[2]] + ' to ' + rn[roots[3]] + ' (dominant to tonic). It sounds finished, like a full stop.'
+      : 'The phrase ended on chord V (' + rn[roots[2]] + ' to V). It sounds unfinished, like a question or a comma.',
+    notes: onsets(rh).map(function (o, i) { return { ps: [spellDeg(K, degs[i])], dur: o.d }; })
   };
 }
 
@@ -1155,6 +1237,7 @@ function composeListening(g) {
 var INT_SETS = [
   ['M2', 'm3', 'M3', 'P5', 'P8'], ['M2', 'm3', 'M3', 'P4', 'P5', 'P8'],
   ['m2', 'M2', 'm3', 'M3', 'P4', 'P5', 'm6', 'M6', 'P8'], ['m2', 'M2', 'm3', 'M3', 'P4', 'P5', 'm6', 'M6', 'm7', 'P8'],
+  ['m2', 'M2', 'm3', 'M3', 'P4', 'A4', 'P5', 'm6', 'M6', 'm7', 'M7', 'P8'],
   ['m2', 'M2', 'm3', 'M3', 'P4', 'A4', 'P5', 'm6', 'M6', 'm7', 'M7', 'P8']
 ];
 var INT_SEMI = { m2: 1, M2: 2, m3: 3, M3: 4, P4: 5, A4: 6, P5: 7, m6: 8, M6: 9, m7: 10, M7: 11, P8: 12 };
@@ -1183,7 +1266,7 @@ function genInterval(g) {
     why: noteName(a, true) + (dir === 'together' ? ' with ' : ' to ') + noteName(b, true) + ' is a ' + INT_NAME[ans].toLowerCase() + ' (' + semi + ' semitone' + (semi > 1 ? 's' : '') + '). Song to remember it: ' + INT_HINT[ans] + '.'
   };
 }
-var CH_SETS = [['Major', 'Minor'], ['Major', 'Minor'], ['Major', 'Minor', 'Diminished'], ['Major', 'Minor', 'Diminished'], ['Major', 'Minor', 'Diminished', 'Augmented']];
+var CH_SETS = [['Major', 'Minor'], ['Major', 'Minor'], ['Major', 'Minor', 'Diminished'], ['Major', 'Minor', 'Diminished'], ['Major', 'Minor', 'Diminished', 'Augmented'], ['Major', 'Minor', 'Diminished', 'Augmented']];
 var CH_IV = { Major: [0, 4, 7], Minor: [0, 3, 7], Diminished: [0, 3, 6], Augmented: [0, 4, 8] };
 var CH_WHY = { Major: 'Major third at the bottom, perfect fifth on top: bright and settled.', Minor: 'Minor third at the bottom, perfect fifth on top: darker, but still settled.', Diminished: 'Two minor thirds stacked: tense and squeezed, it wants to move on.', Augmented: 'Two major thirds stacked: stretched and unresolved, like a question.' };
 function genChord(g) {
@@ -1201,7 +1284,7 @@ function genChord(g) {
   };
 }
 
-var GEN = { pulse: genPulse, echo: genEcho, sight: genSight, change: genChange, rhythm: genRhythmQ, listen: composeListening, intervals: genInterval, chords: genChord };
+var GEN = { pulse: genPulse, echo: genEcho, sight: genSight, change: genChange, rhythm: genRhythmQ, listen: composeListening, cadence: genCadence, intervals: genInterval, chords: genChord };
 
 /* =====================================================================
    6. NOTATION (SVG, treble clef)   7. MICROPHONE + pitch   8. APP
@@ -1262,7 +1345,7 @@ var Notation = (function () {
     parts.push('<line x1="' + x + '" x2="' + x + '" y1="' + top + '" y2="' + (top + 36) + '" class="bl"/><line x1="' + (x + 4) + '" x2="' + (x + 4) + '" y1="' + top + '" y2="' + (top + 36) + '" stroke="var(--ink)" stroke-width="3"/>');
     var W = x + 8, H = top + 36 + 34, lines = '';
     for (var s = 0; s < 5; s++) lines += '<line x1="0" x2="' + W + '" y1="' + (top + s * gap) + '" y2="' + (top + s * gap) + '" class="sl"/>';
-    return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + Math.round(W * 1.15) + '" style="max-width:none" role="img" aria-label="' + esc(o.label || 'Music notation') + '">' +
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + (o.fit ? '100%' : Math.round(W * 1.15)) + '" style="' + (o.fit ? 'max-width:' + Math.round(W * 1.15) + 'px' : 'max-width:none') + '" role="img" aria-label="' + esc(o.label || 'Music notation') + '">' +
       '<style>.sl{stroke:var(--ink2);stroke-width:1}.bl{stroke:var(--ink2);stroke-width:1.2}.clef{font-family:var(--music);fill:var(--ink)}.acc{font-family:var(--music);fill:var(--ink)}.ts{font-family:var(--serif);font-weight:700;font-size:19px;fill:var(--ink);text-anchor:middle}</style>' +
       lines + parts.join('') + '</svg>';
   }
@@ -1354,31 +1437,33 @@ function gradeSung(target, sung) {
 }
 
 /* ---------------- 8. APP ---------------- */
-var S = { g: clamp(+(store('grade') || 1), 1, 5), tab: null, q: {}, round: {}, score: { c: 0, t: 0, st: 0 }, peek: false, pieceN: 0, playing: false };
+var S = { g: clamp(+(store('grade') || 1), 1, 6), tab: null, q: {}, round: {}, score: { c: 0, t: 0, st: 0 }, peek: false, pieceN: 0, playing: false };
 var TAB_INFO = {
   pulse: { k: 'Test A', t: 'Pulse & time', s: 'Tap the beat, name the time' },
-  echo: { k: function (g) { return g <= 3 ? 'Test B' : 'Test A'; }, t: function (g) { return g === 5 ? 'Sing the top part' : 'Sing it back'; }, s: function (g) { return g === 5 ? 'Two-part phrase, played twice' : g === 4 ? 'A melody, played twice' : 'Echo a short phrase'; } },
-  sight: { k: 'Test B', t: 'Sight-sing', s: 'Sing notes from the score' },
+  echo: { k: function (g) { return g <= 3 ? 'Test B' : 'Test A'; }, t: function (g) { return g === 6 ? 'Sing the top part' : g >= 4 ? 'Sing or play it back' : 'Sing it back'; }, s: function (g) { return g === 6 ? 'Two-part phrase, played twice' : g >= 4 ? 'A melody, played twice' : 'Echo a short phrase'; } },
+  sight: { k: 'Test B', t: 'Sight-sing', s: function (g) { return g === 6 ? 'A melody, with accompaniment' : 'Sing notes from the score'; } },
+  cadence: { k: 'Test C', t: 'Cadences', s: 'Perfect or imperfect?' },
   change: { k: 'Test C', t: 'Spot the change', s: function (g) { return g === 1 ? 'Beginning or end?' : 'Rhythm or pitch?'; } },
-  rhythm: { k: 'Test C', t: 'Clap & name the time', s: 'Tap the rhythm, then the metre' },
-  listen: { k: 'Test D', t: 'Listening', s: 'Features of a piece' },
+  rhythm: { k: function (g) { return g === 6 ? 'Test D' : 'Test C'; }, t: 'Clap & name the time', s: 'Tap the rhythm, then the metre' },
+  listen: { k: function (g) { return g === 4 || g === 5 ? 'Test C' : 'Test D'; }, t: 'Listening', s: function (g) { return g === 6 ? 'Texture, structure and more' : 'Features of a piece'; } },
   intervals: { k: 'Ear gym', t: 'Intervals', s: 'Name the distance' },
   chords: { k: 'Ear gym', t: 'Chords', s: 'Major, minor and more' }
 };
 var GRADE_NOTE = [
-  'Pulse in 2 or 3 time, echo phrases in a major key, spot where a note changed, and dynamics and articulation.',
-  'Adds minor keys, rhythm-or-pitch changes and tempo in the listening questions.',
-  'Adds 4 time, wider phrases, tonality and character in the listening questions.',
-  'Sing back a longer melody, sight-sing five notes, clap a rhythm and add style and period.',
-  'Sing the top part of a two-part phrase, sight-sing six notes, 6/8 time and texture.'
+  'Pulse in 2 or 3 time, echo phrases in a major key (key note to the 3rd), spot whether a note changed near the beginning or the end, and dynamics and articulation.',
+  'Echoes up to the 5th, still in major keys. Spot whether the rhythm or a note changed, and listen for tempo.',
+  'Adds 4 time, minor keys, echoes across an octave, four-bar changes, and tonality (major or minor) in the listening.',
+  'Sing or play back a melody heard twice, sight-sing five notes, clap back a rhythm and name the time, and describe character.',
+  'Sight-sing six notes, and add style and period to the listening questions.',
+  'Sing the top part of a two-part phrase, sing a melody with accompaniment, name perfect or imperfect cadences, and listen for texture and structure.'
 ];
 function val(x) { return typeof x === 'function' ? x(S.g) : x; }
-function tabsFor(g) { return g <= 3 ? ['pulse', 'echo', 'change', 'listen', 'intervals', 'chords'] : ['echo', 'sight', 'rhythm', 'listen', 'intervals', 'chords']; }
+function tabsFor(g) { return g <= 3 ? ['pulse', 'echo', 'change', 'listen', 'intervals', 'chords'] : g <= 5 ? ['echo', 'sight', 'listen', 'rhythm', 'intervals', 'chords'] : ['echo', 'sight', 'cadence', 'listen', 'rhythm', 'intervals', 'chords']; }
 var PLAY_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" style="fill:currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
 
 function renderGrades() {
   var box = $('#grades'); box.innerHTML = '';
-  for (var g = 1; g <= 5; g++) {
+  for (var g = 1; g <= 6; g++) {
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'gchip'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(g === S.g));
     b.innerHTML = '<small>Grade</small><b>' + g + '</b>';
@@ -1445,10 +1530,11 @@ function renderStage() {
   var Q = $('#stageQ'), H = $('#stageH');
   if (id === 'pulse') { Q.textContent = 'Tap along with the beat'; H.textContent = 'Press play, then tap the pad (or the space bar) on every beat while the music plays. Then say which time it is in.'; pills([q.meter === '6/8' ? '6 bars' : (q.total / BL[q.meter]) + ' bars']); }
   if (id === 'echo') { Q.textContent = q.twoPart ? 'Listen, then sing the top part' : 'Listen, then sing it back'; H.textContent = 'You will hear the key chord and your starting note, then the phrase' + (q.twice ? ', played twice.' : '.'); pills([q.K.n, 'Starts on ' + noteName(q.start, true), q.bars + ' bars']); }
-  if (id === 'sight') { Q.textContent = 'Sing these notes'; H.textContent = 'Press play for the key chord and the first note, then sing the notes on the stave below at a steady speed.'; pills([q.K.n, q.notes.length + ' notes']); }
+  if (id === 'sight') { if (q.acc) { Q.textContent = 'Sing this melody with the accompaniment'; H.textContent = 'Press play for the key chord and your starting note. Then use "Sing with accompaniment": you get a two-bar count-in, then sing the melody below while the piano accompanies you. Headphones help the microphone hear only you.'; pills([q.K.n, q.meter + ' time', '4 bars']); } else { Q.textContent = 'Sing these notes'; H.textContent = 'Press play for the key chord and the first note, then sing the notes on the stave below at a steady speed.'; pills([q.K.n, q.notes.length + ' notes']); } }
+  if (id === 'cadence') { Q.textContent = 'How does the phrase end?'; H.textContent = 'You will hear the key chord, then a phrase played twice. Does it end with a perfect cadence (finished) or an imperfect cadence (unfinished)?'; pills([q.K.n.replace(/ (major|minor)/, ' $1'), 'Played twice']); }
   if (id === 'change') { Q.textContent = 'The phrase is played twice'; H.textContent = S.g === 1 ? 'One note changes in the second playing. Was the change near the beginning or near the end?' : S.g === 2 ? 'Something changes in the second playing. Was it the rhythm, or a note\'s pitch?' : 'Something changes in the second playing. Was it rhythm or pitch, and in which half?'; pills([q.K.n, q.bars + ' bars']); }
   if (id === 'rhythm') { Q.textContent = 'Listen, then tap the rhythm'; H.textContent = 'The phrase is played twice. Tap one tap for every note on the pad below, then say which time it is in.'; pills([q.K.n]); }
-  if (id === 'listen') { Q.textContent = 'Listen to the whole piece'; H.textContent = 'Then answer the questions below. Play it as many times as you like.'; pills(['Piece ' + q.n, '8 bars']); }
+  if (id === 'listen') { Q.textContent = 'Listen to the whole piece'; H.textContent = 'Then answer the questions below. Play it as many times as you like.'; pills(['Piece ' + q.n, (q.bars || 8) + ' bars']); }
   if (id === 'intervals') { Q.textContent = 'Name the interval'; H.textContent = q.dir === 'together' ? 'Two notes played together.' : 'Two notes, one after the other, going ' + q.dir + '.'; pills([]); }
   if (id === 'chords') { Q.textContent = 'Name the chord'; H.textContent = 'Played as a broken chord, then all together.'; pills([]); }
 }
@@ -1493,9 +1579,9 @@ function playQ(id, o) {
 /* ---------- card renderers ---------- */
 function renderCard() {
   var id = S.tab, q = S.q[id], card = $('#qcard');
-  var title = { pulse: 'Which time is it in?', echo: q.twoPart ? 'Sing the top part back' : 'Sing it back', sight: 'Sight-sing', change: 'What changed?', rhythm: 'Tap the rhythm, then name the time', listen: 'Listening questions', intervals: 'Which interval?', chords: 'Which chord?' }[id];
+  var title = { pulse: 'Which time is it in?', cadence: 'Perfect or imperfect cadence?', echo: q.twoPart ? 'Sing the top part back' : 'Sing it back', sight: q.acc ? 'Sing with accompaniment' : 'Sight-sing', change: 'What changed?', rhythm: 'Tap the rhythm, then name the time', listen: 'Listening questions', intervals: 'Which interval?', chords: 'Which chord?' }[id];
   card.innerHTML = '<div class="qhead"><h3>' + esc(title) + '</h3>' + progDots() + '</div><div id="qbody"></div>';
-  ({ pulse: cardPulse, echo: cardSing, sight: cardSing, change: cardChange, rhythm: cardRhythm, listen: cardListen, intervals: cardSimple, chords: cardSimple })[id](q, $('#qbody'));
+  ({ pulse: cardPulse, echo: cardSing, sight: cardSing, change: cardChange, rhythm: cardRhythm, listen: cardListen, cadence: cardCadence, intervals: cardSimple, chords: cardSimple })[id](q, $('#qbody'));
   if (SANDBOX && window.Dev) Dev.show(q);
 }
 
@@ -1619,7 +1705,8 @@ function updatePad() {
 /* Sing back / sight-sing */
 function cardSing(q, el) {
   var sight = q.kind === 'sight';
-  el.innerHTML = (sight ? Notation.block(q.notes, { K: q.K, cap: 'Sing these notes', label: 'Notes to sing' }) : '') +
+  el.innerHTML = (sight ? Notation.block(q.notes, { K: q.K, meter: q.acc ? q.meter : null, fit: !!q.acc, cap: q.acc ? 'Sing this melody' : 'Sing these notes', label: 'Notes to sing' }) : '') +
+    (q.acc ? '<div class="row"><button type="button" class="act primary" id="accBtn">' + PLAY_SVG + ' Sing with accompaniment</button><button type="button" class="act" id="demoBtn">Hear how it goes</button></div>' : '') +
     '<canvas class="lane" id="lane" aria-label="Your singing pitch"></canvas>' +
     '<div class="live"><b id="liveN">—</b><span id="liveC">Press "Start singing" and sing into your microphone.</span></div>' +
     '<div class="sungrow" id="sung"></div>' +
@@ -1629,6 +1716,10 @@ function cardSing(q, el) {
   q.ui.frames = []; q.ui.seg = Segmenter();
   drawLane(q);
   $('#againBtn').addEventListener('click', function () { stopMic(); playQ(S.tab); });
+  if (q.acc) {
+    $('#accBtn').addEventListener('click', function () { Piano.unlock(); Piano.stop(); if (!Mic.on) beginSing(q); Piano.playSeq(q.accEvents, { bpm: q.bpm }); });
+    $('#demoBtn').addEventListener('click', function () { Piano.unlock(); stopMic(); playQ(S.tab, { events: q.demoEvents }); });
+  }
   $('#recBtn').addEventListener('click', function () { Mic.on ? finishSing(q) : beginSing(q); });
   $('#selfBtn').addEventListener('click', function () { stopMic(); $('#selfBox').hidden = false; });
   $$('#selfBox .opt').forEach(function (b) {
@@ -1775,6 +1866,21 @@ function cardListen(q, el) {
       nextRow('<button type="button" class="act" id="againBtn">' + PLAY_SVG + ' Hear it again</button>').replace('Next question', 'Next piece');
     $('#againBtn').addEventListener('click', function () { playQ('listen'); });
     wireNext();
+  });
+}
+
+/* Cadences (Grade 6) */
+function cardCadence(q, el) {
+  el.innerHTML = optionsHTML(q.options, q.answer) + '<div id="fb"></div>';
+  $$('.opt', el).forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (q.done) return; q.done = true;
+      var ok = b.dataset.o === q.answer; record(ok); markOptions(el, b.dataset.o, q.answer);
+      $('#fb').innerHTML = '<div class="fb ' + (ok ? 'ok' : 'bad') + '"><b>' + (ok ? 'Correct: ' : 'It was ') + esc(q.answer) + '.</b><span class="why">' + esc(q.why) + '</span></div>' +
+        Notation.block(q.notes, { K: q.K, meter: q.meter, fit: true, cap: 'The melody' }) + nextRow('<button type="button" class="act" id="againBtn">' + PLAY_SVG + ' Hear it again</button>');
+      $('#againBtn').addEventListener('click', function () { playQ('cadence'); });
+      wireNext();
+    });
   });
 }
 
