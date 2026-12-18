@@ -1,0 +1,23 @@
+{
+ "name": "Maestro! Console \u00b7 Cadenza London",
+ "short_name": "Maestro! \ud83c\udfae",
+ "description": "Conduct an animal orchestra: a free music game from Cadenza London.",
+ "start_url": "/maestro-console.html",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#1F0F18",
+ "theme_color": "#2A1420",
+ "icons": [
+  {
+   "src": "/images/brand/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/images/brand/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
