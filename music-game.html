@@ -180,7 +180,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset
     <button type="button" class="mode" id="mSing" aria-pressed="false"><span class="ic">🎤</span><b data-i="m3">Sight-Sing</b><span data-i="m3s">Sing each note on the stave. Hold it right and it pops!</span></button>
   </div>
   <div class="opts" id="rhythmOpts">
-    <div class="seg" role="group" aria-label="What to tap"><button type="button" id="tBeat" aria-pressed="true" data-i="tBeat">Tap the beat</button><button type="button" id="tRhythm" aria-pressed="false" data-i="tRhythm">Tap the rhythm</button></div>
+    <div class="seg" role="group" aria-label="What to tap"><button type="button" id="tBeat" aria-pressed="true" data-i="tBeat">Tap the beat</button><button type="button" id="tRhythm" aria-pressed="false" data-i="tRhythm">Tap the rhythm</button><button type="button" id="tPat" aria-pressed="false" data-i="tPat">🔥 Pattern mix</button></div>
+    <div class="seg" role="group" aria-label="Pattern level" id="plvSeg" hidden><button type="button" id="plE" aria-pressed="true" data-i="plEasy">Easy</button><button type="button" id="plM" aria-pressed="false" data-i="plMed">Medium</button><button type="button" id="plH" aria-pressed="false" data-i="plHard">Hard</button><button type="button" id="plX" aria-pressed="false" data-i="plExp">Expert</button></div>
     <div class="seg" role="group" aria-label="Speed"><button type="button" id="sSlow" aria-pressed="false" data-i="sSlow">🐢 Slow</button><button type="button" id="sNorm" aria-pressed="true" data-i="sNorm">Normal</button><button type="button" id="sFast" aria-pressed="false" data-i="sFast">🚀 Fast</button></div>
   </div>
   <div class="opts" id="playOpts" hidden>
@@ -494,7 +495,7 @@ var I18N = {
   en: { badge: '✦ Free music game', lead: 'Tap in time to pop the notes, build a combo, and chase three stars. Or play along on your own piano and watch the music light up.',
     m1: 'Rhythm Pop', m1s: 'Count 1 2 3 4 with the conductor and tap on time.', m2: 'Play Along', m2s: 'Play the song on your piano. The keys and notes follow you.', mTitle: 'New: Maestro!', mSub: 'Be the conductor of an animal orchestra', m3: 'Sight-Sing', m3s: 'Sing each note on the stave. Hold it right and it pops!',
     singTitle: 'Sing each note', singTip: 'Sing the glowing note. Hold it until the ring fills', hearNote: '🎵 Hear my note', sing: '🎤 Start singing', singing: 'Singing… hold the note!', voiceBlocked: 'Microphone blocked: allow it in your browser to sing',
-    tBeat: 'Tap the beat', tRhythm: 'Tap the rhythm', sSlow: '🐢 Slow', sNorm: 'Normal', sFast: '🚀 Fast', iMic: '🎤 My real piano', iTap: '👆 Tap the screen', lOn: 'ABC on keys', lOff: 'No letters',
+    tBeat: 'Tap the beat', tRhythm: 'Tap the rhythm', tPat: '🔥 Pattern mix', patMode: 'Pattern mix', pl_easy: 'Easy', pl_medium: 'Medium', pl_hard: 'Hard', pl_expert: 'Expert', plEasy: 'Easy', plMed: 'Medium', plHard: 'Hard', plExp: 'Expert', sSlow: '🐢 Slow', sNorm: 'Normal', sFast: '🚀 Fast', iMic: '🎤 My real piano', iTap: '👆 Tap the screen', lOn: 'ABC on keys', lOff: 'No letters',
     foot1: 'All songs are traditional or classical tunes, free to play.', foot2: 'Love music games?', book: 'Book a lesson with Eric', aural: 'Aural practice',
     tip: 'Count along: tap when a bubble reaches the ring', padS: 'or space bar', settings: 'Settings', vMusic: 'Music volume', vSfx: 'Sound effects', vBuzz: 'Vibration', done: 'Done',
     install: 'Tip: add Beat Pop to your home screen to open it like an app (Share → Add to Home Screen).',
@@ -506,7 +507,7 @@ var I18N = {
   zh: { badge: '✦ 免費音樂遊戲', lead: '跟住節拍拍落去，擊破音符泡泡、連擊儲分，挑戰三粒星！又或者用你自己部琴一齊彈，睇住樂譜同琴鍵跟住你郁。',
     m1: '節拍泡泡', m1s: '跟住指揮數 1 2 3 4，啱拍就拍！', m2: '跟住彈', m2s: '用你部琴彈首歌，琴鍵同樂譜會跟住你。', mTitle: '新遊戲：Maestro!', mSub: '做動物樂團嘅指揮家', m3: '視唱', m3s: '唱出五線譜上每粒音，唱啱同keep住就會爆開！',
     singTitle: '唱出每粒音', singTip: '唱發光嗰粒音，keep住直到個圈滿', hearNote: '🎵 聽我粒音', sing: '🎤 開始唱', singing: '唱緊… keep住粒音！', voiceBlocked: '咪高峰被封鎖：請喺瀏覽器容許先可以唱',
-    tBeat: '拍拍子', tRhythm: '拍節奏', sSlow: '🐢 慢', sNorm: '正常', sFast: '🚀 快', iMic: '🎤 用我部琴', iTap: '👆 㩒螢幕', lOn: '琴鍵顯示音名', lOff: '唔顯示音名',
+    tBeat: '拍拍子', tRhythm: '拍節奏', tPat: '🔥 節奏大混合', patMode: '節奏大混合', pl_easy: '容易', pl_medium: '中等', pl_hard: '難', pl_expert: '專家', plEasy: '容易', plMed: '中等', plHard: '難', plExp: '專家', sSlow: '🐢 慢', sNorm: '正常', sFast: '🚀 快', iMic: '🎤 用我部琴', iTap: '👆 㩒螢幕', lOn: '琴鍵顯示音名', lOff: '唔顯示音名',
     foot1: '全部歌曲都係傳統或古典樂曲，免費玩。', foot2: '鍾意音樂遊戲？', book: '同 Eric 上堂', aural: '聽力練習',
     tip: '跟住數拍子：泡泡到金圈就拍！', padS: '或者㩒空白鍵', settings: '設定', vMusic: '音樂音量', vSfx: '音效', vBuzz: '震動', done: '完成',
     install: '小貼士：加 Beat Pop 去主畫面，好似 app 咁開（分享 → 加至主畫面）。',
@@ -623,7 +624,7 @@ function build(song) {
     ev.push({ m: root, b: i * song.bpb, d: song.bpb * 0.95, v: 0.38 });
     for (var t = 1; t < song.bpb; t++) c.forEach(function (iv) { ev.push({ m: T - 12 + iv, b: i * song.bpb + t, d: 0.8, v: 0.2 }); });
   }
-  notes.forEach(function (n) { ev.push({ m: n.m, b: n.b, d: n.d * 0.92, v: 0.62 }); });
+  notes.forEach(function (n) { ev.push({ m: n.m, b: n.b, d: n.d * 0.92, v: 0.62, mel: true }); });
   return { notes: notes, acc: ev, total: total };
 }
 
@@ -707,6 +708,32 @@ var FX = (function () {
   };
 })();
 
+/* ---------- 4a. RHYTHM PATTERNS (Kodály-style names). d < 0 = rest ---------- */
+var CELLS = [
+  { k: 'ta', d: [1], lv: 0 }, { k: 'ti-ti', d: [0.5, 0.5], lv: 0 }, { k: 'ta-a', d: [2], lv: 0 }, { k: 'sh', d: [-1], lv: 0, rest: true },
+  { k: 'ti-ka-ti-ka', d: [0.25, 0.25, 0.25, 0.25], lv: 1 }, { k: 'ta-i ti', d: [1.5, 0.5], lv: 1 }, { k: 'sh-ti', d: [-0.5, 0.5], lv: 1 },
+  { k: 'syn-co-pa', d: [0.5, 1, 0.5], lv: 2 }, { k: 'ti-tika', d: [0.5, 0.25, 0.25], lv: 2 }, { k: 'tika-ti', d: [0.25, 0.25, 0.5], lv: 2 }, { k: 'tim-ka', d: [0.75, 0.25], lv: 2 },
+  { k: 'tri-o-la', d: [1 / 3, 1 / 3, 1 / 3], lv: 3 }, { k: 'ta-a-a', d: [3], lv: 3 }
+];
+function cellLen(c) { return c.d.reduce(function (a, x) { return a + Math.abs(x); }, 0); }
+function genPatternBar(bpb, lvl, first, last, prevRest) {
+  var out = [], left = bpb, guard = 0;
+  while (left > 1e-6 && guard++ < 50) {
+    var pool = CELLS.filter(function (c) {
+      var L = cellLen(c); if (c.lv > lvl || L > left + 1e-6) return false;
+      if (first && (c.rest || c.d[0] < 0)) return false;
+      if (last && Math.abs(L - left) < 1e-6 && (c.rest || c.d[c.d.length - 1] < 1 - 1e-6) && left <= 2) return false;
+      if ((c.rest || c.d[0] < 0) && (prevRest || out.length === 0 && bpb === 2)) return false;
+      if (c.k === 'ta-a-a' && bpb < 3) return false;
+      return true;
+    });
+    if (!pool.length) pool = [CELLS[0]];
+    var bag = []; pool.forEach(function (c) { var w = c.lv === lvl ? 4 : c.rest ? 1 : 2; for (var i = 0; i < w; i++) bag.push(c); });
+    var c = pick(bag); out.push(c); left -= cellLen(c); prevRest = !!c.rest;
+  }
+  return out;
+}
+
 /* ---------- 4. RHYTHM POP ---------- */
 var Rhythm = (function () {
   var cv = $('#rCan'), cx = cv.getContext('2d'), W = 0, H = 0, dpr = 1;
@@ -718,14 +745,31 @@ var Rhythm = (function () {
   function start(song, opt) {
     stop(true);
     var sp = { slow: 0.75, normal: 1, fast: 1.25 }[opt.speed] || 1, bpm = Math.round(song.bpm * sp), data = build(song), lead = song.bpb; // one bar of count-in
-    var targets = [];
-    if (opt.tap === 'rhythm') data.notes.forEach(function (n) { targets.push({ b: n.b + lead, m: n.m, d: n.d, strong: Math.abs(mod(n.b, song.bpb)) < 1e-6 }); });
+    var targets = [], cells = null;
+    if (opt.tap === 'pattern') {
+      var lv = { easy: 0, medium: 1, hard: 2, expert: 3 }[opt.plv] || 0, nb = Math.min(Math.ceil(data.total / song.bpb - 1e-6), 12), pv = false, T0 = song.tonic, pat = [];
+      data.acc = data.acc.filter(function (e) { return !e.mel && e.b < nb * song.bpb - 1e-6; }); data.total = nb * song.bpb; cells = [];
+      for (var bi = 0; bi < nb; bi++) {
+        var bar = genPatternBar(song.bpb, lv, bi === 0, bi === nb - 1, pv), at = bi * song.bpb;
+        var bass = data.acc.filter(function (e) { return Math.abs(e.b - at) < 1e-6 && e.d > 1; })[0], iv = bass ? mod(bass.m - T0, 12) : 0;
+        var tri = (iv === 7 || !song.minor) ? [0, 4, 7, 12] : [0, 3, 7, 12], root = T0 + iv - (iv > 6 ? 12 : 0), step = 0;
+        bar.forEach(function (c) {
+          cells.push({ b: at + lead, k: c.k });
+          c.d.forEach(function (x) {
+            var len = Math.abs(x);
+            if (x > 0) { var m = root + 12 + tri[step % tri.length]; step += pick([1, 1, 2]); data.acc.push({ m: m, b: at, d: Math.max(0.12, len * 0.9), v: 0.66, mel: true }); targets.push({ b: at + lead, m: m, d: len, strong: Math.abs(mod(at, song.bpb)) < 1e-6 }); }
+            at += len;
+          });
+          pv = !!c.rest;
+        });
+      }
+    } else if (opt.tap === 'rhythm') data.notes.forEach(function (n) { targets.push({ b: n.b + lead, m: n.m, d: n.d, strong: Math.abs(mod(n.b, song.bpb)) < 1e-6 }); });
     else for (var b = 0; b < data.total - 1e-6; b += 1) targets.push({ b: b + lead, m: (data.notes.filter(function (n) { return n.b <= b + 1e-6; }).pop() || data.notes[0]).m, strong: b % song.bpb === 0 });
     var ev = data.acc.map(function (e) { return Object.assign({}, e, { b: e.b + lead }); });
     for (var c = 0; c < song.bpb; c++) ev.push({ click: true, b: c, accent: c === 0 });
-    G = { song: song, opt: opt, bpm: bpm, targets: targets, ev: ev, total: data.total + lead, lead: lead, t0: null, map: null,
+    G = { song: song, opt: opt, bpm: bpm, targets: targets, ev: ev, total: data.total + lead, lead: lead, t0: null, map: null, cells: cells,
       face: { k: 'idle', t: 0 }, score: 0, combo: 0, max: 0, hits: { perfect: 0, great: 0, good: 0, miss: 0 }, mult: 1, ring: 0, shake: 0, pulse: 0, lastBeat: -1, done: false, ended: false };
-    $('#rTitle').innerHTML = esc(songName(song)) + '<small>' + (opt.tap === 'rhythm' ? T('rhyMode') : T('beatMode')) + ' · ' + bpm + ' bpm</small>';
+    $('#rTitle').innerHTML = esc(songName(song)) + '<small>' + (opt.tap === 'pattern' ? T('patMode') + ' · ' + T('pl_' + (opt.plv || 'easy')) : opt.tap === 'rhythm' ? T('rhyMode') : T('beatMode')) + ' · ' + bpm + ' bpm</small>';
     $('#rScore').textContent = '0'; $('#rProg').style.width = '0';
     show('#gR'); size();
     var cnt = $('#rCount'); cnt.innerHTML = '';
@@ -739,7 +783,7 @@ var Rhythm = (function () {
     setTimeout(function () { if (G) cnt.innerHTML = '<span>Go!</span>'; setTimeout(function () { cnt.innerHTML = ''; }, 500); }, 350 + song.bpb * 60000 / bpm);
     loop();
   }
-  function countLabel(b, bpb) { var p = mod(b, bpb), i = Math.floor(p + 1e-6), f = p - i; return Math.abs(f) < 1e-3 ? String(i + 1) : Math.abs(f - 0.5) < 1e-3 ? '&' : Math.abs(f - 0.25) < 1e-3 ? 'e' : 'a'; }
+  function countLabel(b, bpb) { var p = mod(b, bpb), i = Math.floor(p + 1e-6), f = p - i; return Math.abs(f) < 1e-3 ? String(i + 1) : Math.abs(f - 0.5) < 1e-3 ? '&' : Math.abs(f - 0.25) < 1e-3 ? 'e' : Math.abs(f - 0.75) < 1e-3 ? 'a' : Math.abs(f - 1 / 3) < 1e-2 ? 'trip' : 'let'; }
   function judge(dt) { var a = Math.abs(dt); return a <= WIN.perfect ? 'perfect' : a <= WIN.great ? 'great' : a <= WIN.good ? 'good' : null; }
   function hitX() { return Math.max(70, W * 0.2); }
   function laneY() { return H * 0.52; }
@@ -784,7 +828,7 @@ var Rhythm = (function () {
     if (!G) return;
     var now = Piano.heardNow();
     cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
-    var spb = 60 / G.bpm, x0 = hitX(), y0 = laneY(), ppb = clamp((W - x0 - 20) / (G.song.bpb + 0.6), 64, 170), speed = ppb / spb;
+    var spb = 60 / G.bpm, x0 = hitX(), y0 = laneY(), ppb = G.cells ? clamp((W - x0 - 20) / 2.6, 110, 220) : clamp((W - x0 - 20) / (G.song.bpb + 0.6), 64, 170), speed = ppb / spb;
     if (G.t0 != null) {
       var beat = (now - G.t0) / spb; if (Math.floor(beat) !== G.lastBeat && beat >= 0) { G.lastBeat = Math.floor(beat); G.pulse = 1; }
       $('#rProg').style.width = clamp((now - G.t0) / (G.map(G.total) || 1) * 100, 0, 100) + '%';
@@ -826,10 +870,16 @@ var Rhythm = (function () {
         if (t.j && t.j !== 'miss') { var k = (now - t.jt) / 0.25; if (k < 1) bubble(x0, y0, 30 * (1 + k * 0.8), NOTE_COL[mod(t.m, 12)], 1 - k); continue; }
         if (t.j === 'miss') { var k2 = (now - t.jt) / 0.5; if (k2 < 1) bubble(x0 - 30 - k2 * 60, y0 + k2 * 60, 22, '#7d6f8a', 1 - k2, '·'); continue; }
         if (x > W + 40 || x < -40) continue;
-        var rad = t.strong ? 31 : 26, col = NOTE_COL[mod(t.m, 12)];
+        var gapB = Math.min(i > 0 ? t.b - G.targets[i - 1].b : 9, i < G.targets.length - 1 ? G.targets[i + 1].b - t.b : 9), rad = Math.min(t.strong ? 31 : 26, Math.max(11, gapB * ppb * 0.46)), col = NOTE_COL[mod(t.m, 12)];
         if (t.d && t.d > 1) { cx.fillStyle = col; cx.globalAlpha = 0.35; var tl = t.d * ppb - rad - 6; cx.beginPath(); cx.roundRect ? cx.roundRect(x, y0 - 7, Math.max(0, tl), 14, 7) : cx.rect(x, y0 - 7, Math.max(0, tl), 14); cx.fill(); cx.globalAlpha = 1; }
-        bubble(x, y0, rad, col, 1, countLabel(t.b, G.song.bpb));
+        bubble(x, y0, rad, col, 1, rad >= 18 ? countLabel(t.b, G.song.bpb) : '');
       }
+      if (G.cells) G.cells.forEach(function (c) {
+        var cxp = x0 + (G.t0 + G.map(c.b) - now) * speed; if (cxp < -80 || cxp > W + 10) return;
+        cx.font = '600 15px Fredoka, sans-serif'; cx.textAlign = 'left'; cx.textBaseline = 'middle';
+        cx.fillStyle = c.k === 'sh' || c.k === 'sh-ti' ? 'rgba(127,200,248,.9)' : 'rgba(255,230,170,.95)'; cx.fillText(c.k, cxp - 8, y0 - 62);
+        cx.strokeStyle = 'rgba(255,230,170,.35)'; cx.lineWidth = 1.5; cx.beginPath(); cx.moveTo(cxp, y0 - 52); cx.lineTo(cxp, y0 - 40); cx.stroke();
+      });
     }
     cx.restore();
     if (G.t0 != null) {
@@ -895,7 +945,7 @@ var Rhythm = (function () {
     G.targets.forEach(function (t) { if (!t.j) { t.j = 'miss'; G.hits.miss++; } });
     var n = G.targets.length, acc = (G.hits.perfect + G.hits.great * 0.8 + G.hits.good * 0.5) / n;
     var stars = acc >= 0.92 ? 3 : acc >= 0.75 ? 2 : acc >= 0.5 ? 1 : 0;
-    var key = 'best.' + G.song.id + '.' + G.opt.tap, best = store(key) || 0, isBest = G.score > best;
+    var key = 'best.' + G.song.id + '.' + G.opt.tap + (G.opt.tap === 'pattern' ? '.' + (G.opt.plv || 'easy') : ''), best = store(key) || 0, isBest = G.score > best;
     if (isBest) store(key, G.score);
     var bs = store('stars.' + G.song.id) || 0; if (stars > bs) store('stars.' + G.song.id, stars);
     var g = G;
@@ -1201,7 +1251,7 @@ var Results = (function () {
 })();
 
 /* ---------- 7. HOME ---------- */
-var OPT = { mode: store('mode') || 'rhythm', tap: store('tap') || 'beat', speed: store('speed') || 'normal', input: store('input') || 'mic', letters: store('letters') !== false };
+var OPT = { plv: store('plv') || 'easy', mode: store('mode') || 'rhythm', tap: store('tap') || 'beat', speed: store('speed') || 'normal', input: store('input') || 'mic', letters: store('letters') !== false };
 function show(sel) { $(sel).hidden = false; document.body.style.overflow = 'hidden'; }
 function hide(sel) { $(sel).hidden = true; document.body.style.overflow = ''; }
 function seg(ids, val, key) {
@@ -1213,7 +1263,9 @@ function seg(ids, val, key) {
 function paint() {
   $('#mRhythm').setAttribute('aria-pressed', String(OPT.mode === 'rhythm')); $('#mPlay').setAttribute('aria-pressed', String(OPT.mode === 'play')); $('#mSing').setAttribute('aria-pressed', String(OPT.mode === 'sing'));
   $('#rhythmOpts').hidden = OPT.mode !== 'rhythm'; $('#playOpts').hidden = OPT.mode !== 'play';
-  seg({ beat: 'tBeat', rhythm: 'tRhythm' }, OPT.tap, 'tap');
+  seg({ beat: 'tBeat', rhythm: 'tRhythm', pattern: 'tPat' }, OPT.tap, 'tap');
+  seg({ easy: 'plE', medium: 'plM', hard: 'plH', expert: 'plX' }, OPT.plv, 'plv');
+  $('#plvSeg').hidden = OPT.mode !== 'rhythm' || OPT.tap !== 'pattern';
   seg({ slow: 'sSlow', normal: 'sNorm', fast: 'sFast' }, OPT.speed, 'speed');
   seg({ mic: 'iMic', tap: 'iTap' }, OPT.input, 'input');
   $('#lOn').setAttribute('aria-pressed', String(OPT.letters)); $('#lOff').setAttribute('aria-pressed', String(!OPT.letters));
@@ -1227,12 +1279,12 @@ $('#mSing').onclick = function () { OPT.mode = 'sing'; store('mode', 'sing'); pa
 function renderSongs() {
   var box = $('#songs'); box.innerHTML = '';
   SONGS.forEach(function (s) {
-    var st = store('stars.' + s.id) || 0, best = store('best.' + s.id + '.' + (OPT.mode === 'rhythm' ? OPT.tap : OPT.mode)) || 0;
+    var st = store('stars.' + s.id) || 0, best = store('best.' + s.id + '.' + (OPT.mode === 'rhythm' ? OPT.tap + (OPT.tap === 'pattern' ? '.' + OPT.plv : '') : OPT.mode)) || 0;
     var b = document.createElement('button'); b.type = 'button'; b.className = 'song';
     b.innerHTML = '<span class="cov" style="background:' + s.col + '">' + s.ic + '</span><span><b>' + esc(songName(s)) + '</b><span class="meta">' + (s.orig ? '<span class="orig">✦ ' + (LANG === 'zh' ? 'Cadenza 原創' : 'Cadenza original') + '</span>' : esc(LANG === 'zh' && s.by === 'Traditional' ? '傳統歌曲' : s.by)) + ' · ' + T('levels')[s.lvl - 1] + (best ? ' · ' + T('best') + ' ' + best.toLocaleString() : '') + '</span><span class="stars">' + [0, 1, 2].map(function (i) { return i < st ? '★' : '<i>★</i>'; }).join('') + '</span></span>';
     b.addEventListener('click', function () {
       Piano.unlock(); Piano.load();
-      if (OPT.mode === 'rhythm') Rhythm.start(s, { tap: OPT.tap, speed: OPT.speed });
+      if (OPT.mode === 'rhythm') Rhythm.start(s, { tap: OPT.tap, speed: OPT.speed, plv: OPT.plv });
       else if (OPT.mode === 'sing') Play.start(s, { input: 'voice', letters: true });
       else Play.start(s, { input: OPT.input, letters: OPT.letters });
     });
