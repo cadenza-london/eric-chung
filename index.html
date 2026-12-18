@@ -3487,40 +3487,39 @@
 .bf-bright .bf-intl{color:#8a6a1f;border-color:rgba(168,134,47,.45);background:#fffaf0}
 .bf-bright .bf-btn{background:#C9A84C;color:#2b2210}
 @media (hover:hover){.bf-bright .bf-btn:hover{background:#d8b85c}}
-/* Christmas sale slide (20 Dec 2026 – 5 Jan 2027) */
-.bf-xmas{background:radial-gradient(120% 60% at 50% 0%,#8e2238 0%,#6a1428 45%,#4a0d1b 100%);position:relative;overflow:hidden}
-.bf-xmas .bf-band{background:linear-gradient(100deg,#0f3a26 0%,#16533a 45%,#2c7a57 50%,#16533a 55%,#0f3a26 100%);background-size:250% 100%;animation:xmShine 5s ease-in-out infinite;color:#fbe9b7;letter-spacing:.08em;font-size:11px;padding:10px 36px;border-bottom:1px solid rgba(232,194,92,.6)}
-@keyframes xmShine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
-.bf-xmas .bf-hl em{background:linear-gradient(90deg,#d9a93c,#fff1b8,#e8c25c,#fff1b8,#d9a93c);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:xmShine 4s ease-in-out infinite}
-.bf-xmas .bf-ey{color:#e8c25c}
-.bf-xmas .bf-hl b{color:#fdf6e6}
-.bf-xmas .bf-sub{color:#e8c25c}
-.bf-xmas .bf-intl{color:#fbe9b7;border-color:rgba(232,194,92,.45);background:rgba(15,58,38,.45)}
-.bf-xmas .bf-r{border-bottom-color:rgba(232,194,92,.22)}
-.bf-xmas .bf-p{color:#f3d9c4}
-.bf-xmas .bf-c{border-color:#e8c25c;color:#fbe9b7}
-.bf-xmas .bf-btn{background:#e8c25c;color:#123524}
-.bf-xmas .bf-btn2{background:none;color:#fbe9b7;border:1px solid #e8c25c}
-.bf-xmas .bf-ft{color:#e3bfae}
-.bf-xmas .bf-more{color:#fbe9b7;border-color:rgba(232,194,92,.55);background:rgba(15,58,38,.5)}
-.bf-xmas .bf-in{position:relative}
-.xm-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.xm-snow i{position:absolute;top:-20px;color:rgba(255,255,255,.55);font-style:normal;font-size:14px;animation:xmFall 9s linear infinite}
-.xm-snow i:nth-child(1){left:8%;animation-delay:0s}.xm-snow i:nth-child(2){left:28%;font-size:10px;animation-delay:2.5s}.xm-snow i:nth-child(3){left:52%;animation-delay:5s}.xm-snow i:nth-child(4){left:74%;font-size:11px;animation-delay:1.2s}.xm-snow i:nth-child(5){left:92%;animation-delay:6.5s}
-@keyframes xmFall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(720px) rotate(200deg)}}
-.xm-snow i:nth-child(even){color:#f2d27a}
-.xm-spark{position:absolute;inset:0;pointer-events:none}
-.xm-spark b{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff3c4;box-shadow:0 0 6px 2px rgba(242,201,92,.75);opacity:0;animation:xmTwinkle 2.6s ease-in-out infinite}
-.xm-spark b:nth-child(1){left:12%;top:9%}.xm-spark b:nth-child(2){left:86%;top:7%;animation-delay:.6s}.xm-spark b:nth-child(3){left:6%;top:30%;animation-delay:1.2s}.xm-spark b:nth-child(4){left:93%;top:26%;animation-delay:1.8s}
-.xm-spark b:nth-child(5){left:18%;top:48%;animation-delay:.9s}.xm-spark b:nth-child(6){left:82%;top:52%;animation-delay:2.1s}.xm-spark b:nth-child(7){left:9%;top:74%;animation-delay:1.5s}.xm-spark b:nth-child(8){left:90%;top:80%;animation-delay:.3s}
-@keyframes xmTwinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.2)}}
-@media (prefers-reduced-motion:reduce){.xm-snow i{animation:none;top:8px}.xm-spark b{animation:none;opacity:.7}.bf-xmas .bf-band,.bf-xmas .bf-hl em{animation:none}}
-.bf-xmas .bf-u{background:linear-gradient(180deg,#16533a,#0f3a26);border-color:rgba(232,194,92,.55)}
-.bf-xmas .bf-n{color:#fff1c9}.bf-xmas .bf-l{color:#f2c9a0}
-.bf-xmas .bf-c{background:rgba(15,58,38,.65)}
-.bf-xmas .bf-btn2{background:linear-gradient(135deg,#16533a,#0f3a26);color:#fbe9b7;border:1px solid #e8c25c}
-#bf-pop.xmpop{background:#0f3a26;border-color:rgba(232,194,92,.6);box-shadow:0 0 0 1px rgba(232,194,92,.2),0 0 40px rgba(232,194,92,.18)}
-#bf-tab.xm{background:linear-gradient(135deg,#6e1426,#123524);border-color:#e8c25c;color:#fbe9b7;box-shadow:0 0 0 1px rgba(232,194,92,.25),0 6px 18px rgba(110,20,38,.35)}
+/* Christmas sale slide (20 Dec 2026 – 5 Jan 2027): "Unwrap your gift" */
+#bf-pop.xmpop{background:#fbf4ec;border-color:#e6d3bd;color:#2b1d14;border-radius:24px}
+#bf-pop.xmpop .bf-x{top:22px;transform:none;right:10px;width:36px;height:36px;border-radius:50%;background:#fff;color:#7d1529;font-size:22px;box-shadow:0 2px 6px rgba(0,0,0,.08);z-index:3}
+.bf-xmas{background:#fbf4ec;color:#2b1d14;text-align:center}
+.gx-ribbon{position:relative;height:92px;background:#f4e6d6}
+.gx-ribbon:before{content:"";position:absolute;left:0;right:0;top:40px;height:16px;background:linear-gradient(180deg,#a8243d,#7d1529)}
+.gx-bow{position:absolute;left:50%;top:6px;transform:translateX(-50%);width:120px;height:auto}
+.gx-in{padding:8px 18px 18px}
+.gx-ey{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#7d1529}
+.gx-hl{font:500 40px/1.02 'Cormorant Garamond',serif;color:#2b1d14}
+.gx-hl em{font-style:italic;color:#7d1529}
+.gx-tix{display:grid;gap:12px;text-align:left}
+.gx-tk{position:relative;display:grid;grid-template-columns:92px 1fr;border-radius:16px;overflow:hidden;color:#fff}
+.gx-l{display:grid;place-items:center;padding:12px 6px;border-right:2px dashed rgba(255,255,255,.55);text-align:center}
+.gx-l b{display:block;font:600 36px/1 'Cormorant Garamond',serif}
+.gx-l span{display:block;font-size:10px;letter-spacing:.2em;margin-top:2px}
+.gx-r{padding:12px 14px}
+.gx-t{font-weight:500;font-size:16px}
+.gx-s{font-size:12.5px;opacity:.9;margin:2px 0 8px}
+.gx-a{display:inline-block;background:#fff;border-radius:99px;padding:8px 14px;font-weight:500;font-size:13px;text-decoration:none}
+.gx-tk:before,.gx-tk:after{content:"";position:absolute;left:83px;width:18px;height:18px;border-radius:50%;background:#fbf4ec}
+.gx-tk:before{top:-9px}.gx-tk:after{bottom:-9px}
+.gx-t1{background:linear-gradient(135deg,#8e1f35,#6a1426)}.gx-t1 .gx-a{color:#7d1529}
+.gx-t2{background:linear-gradient(135deg,#1f5a40,#143f2c)}.gx-t2 .gx-a{color:#1f5a40}
+.gx-gate{margin:16px 0 10px;background:#fff8ef;border:1.5px dashed #c9a34a;border-radius:16px;padding:14px}
+.gx-gate .xg-code{border:0;padding:0;background:none}
+.gx-foot{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:#6e5a48}
+.gx-foot strong{color:#7d1529;font-weight:500;font-variant-numeric:tabular-nums}
+.gx-more{display:block;margin:12px auto 0;border:0;background:none;color:#1f5a40;font:500 13px/1.3 'Jost',sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#bf-pop .gx-hl{margin:6px 0 14px}#bf-pop .gx-s{margin:2px 0 8px}#bf-pop .gx-gate{margin:16px 0 10px}#bf-pop .gx-more{margin:10px auto 0}
+#bf-pop .xg-lbl{margin:0 0 8px}#bf-pop .xg-fine,#bf-pop .xg-err,#bf-pop .xg-ok{margin:8px 0 0}
+#bf-track{transition:height .25s ease}
+#bf-tab.xm{background:linear-gradient(135deg,#8e1f35,#6a1426);border-color:#e6c27a;color:#fff6e6;box-shadow:0 6px 18px rgba(110,20,38,.35)}
 /* "New ways to learn with Eric" (after Black Friday) */
 #bf-s-svc{background:linear-gradient(180deg,#fdeee6 0%,#fbf3df 38%,#fbf3df 100%)}
 .nw-hero{position:relative;padding:20px 22px 6px;overflow:hidden}
@@ -3621,26 +3620,17 @@
   </section>
 
   <section class="bf-slide bf-xmas" id="bf-s-xmas" aria-label="Christmas offer">
-  <div class="bf-band"><span>&#10052; CHRISTMAS SALE &middot; 20 DEC – 5 JAN &#10052;</span></div>
-  <div class="bf-in">
-    <div class="xm-snow" aria-hidden="true"><i>&#10052;</i><i>&#10022;</i><i>&#10052;</i><i>&#10022;</i><i>&#10052;</i></div>
-    <div class="xm-spark" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
-    <p class="bf-ey">MERRY CHRISTMAS FROM CADENZA</p>
-    <h2 class="bf-hl"><b>A GIFT OF MUSIC,</b><em>up to 15% off.</em></h2>
-    <p class="bf-sub">ONLINE TRIAL LESSONS &amp; VIDEO FEEDBACK</p>
-    <span class="bf-intl">Open to international students</span>
-    <div class="bf-cd" aria-label="Time left">
-      <div class="bf-u"><div class="bf-n" data-bf="d">0</div><div class="bf-l">DAYS</div></div>
-      <div class="bf-u"><div class="bf-n" data-bf="h">00</div><div class="bf-l">HRS</div></div>
-      <div class="bf-u"><div class="bf-n" data-bf="m">00</div><div class="bf-l">MIN</div></div>
-      <div class="bf-u"><div class="bf-n" data-bf="s">00</div><div class="bf-l">SEC</div></div>
+  <div class="gx-ribbon" aria-hidden="true"><svg class="gx-bow" viewBox="0 0 120 84"><path d="M60 46C44 22 18 12 8 22s6 30 52 24z" fill="#b12a44"/><path d="M60 46c16-24 42-34 52-24S106 52 60 46z" fill="#9c2139"/><path d="M60 46c-8 10-18 26-26 34l12-2 4 6c4-12 8-26 10-38z" fill="#8e1f35"/><path d="M60 46c8 10 18 26 26 34l-12-2-4 6c-4-12-8-26-10-38z" fill="#7d1529"/><ellipse cx="60" cy="46" rx="10" ry="9" fill="#c33650"/></svg></div>
+  <div class="gx-in">
+    <p class="gx-ey">Christmas sale &middot; 20 Dec &ndash; 5 Jan</p>
+    <h2 class="gx-hl">Unwrap <em>your gift</em></h2>
+    <div class="gx-tix">
+      <div class="gx-tk gx-t1"><div class="gx-l"><div><b>15%</b><span>OFF</span></div></div><div class="gx-r"><div class="gx-t">Video Feedback</div><div class="gx-s">Eric&rsquo;s notes on your exam pieces</div><a class="gx-a bf-go" href="https://cadenza-london.com/digital-exam-ready/upload.html?mode=coaching&amp;xmas=1">Get feedback &rarr;</a></div></div>
+      <div class="gx-tk gx-t2"><div class="gx-l"><div><b>10%</b><span>OFF</span></div></div><div class="gx-r"><div class="gx-t">Trial online lesson</div><div class="gx-s">For new students</div><a class="gx-a bf-go" href="https://cadenza-london.com/booking/?xmas=1">Book a trial &rarr;</a></div></div>
     </div>
-    <div class="bf-r"><div><div class="bf-t">Trial online lesson</div><div class="bf-p">10% off · new students only</div></div><button class="bf-c" type="button" data-code="XMAS2026">XMAS2026</button></div>
-    <div class="bf-r"><div><div class="bf-t">Video Feedback</div><div class="bf-p">15% off · any grade</div></div><button class="bf-c" type="button" data-code="XMAS2026">XMAS2026</button></div>
-    <a class="bf-btn bf-go" href="https://cadenza-london.com/booking/?xmas=1">BOOK A TRIAL LESSON &rarr;</a>
-    <a class="bf-btn bf-btn2 bf-go" href="https://cadenza-london.com/digital-exam-ready/upload.html?mode=coaching&amp;xmas=1">GET VIDEO FEEDBACK &rarr;</a>
-    <p class="bf-ft">Tap the code to copy it &middot; Ends midnight 5 Jan &middot; Online trial lessons taken by 31 Jan</p>
-    <button class="bf-more" type="button" id="bf-more3">&#127903; Concert tickets: get yours now <span aria-hidden="true">&rarr;</span></button>
+    <div class="gx-gate" id="gx-gate"></div>
+    <div class="gx-foot"><span>Ends midnight 5 Jan</span><strong><span data-bf="d">0</span>d <span data-bf="h">00</span>h <span data-bf="m">00</span>m left</strong></div>
+    <button class="gx-more" type="button" id="bf-more3">&#127903; New Year concert tickets <span aria-hidden="true">&rarr;</span></button>
   </div>
   </section>
 
@@ -3695,6 +3685,7 @@
 
 </div>
 
+<script src="/js/xmas-gate.js"></script>
 <script>
 (function(){
   var FIRST_END = Date.UTC(2026, 10, 30, 23, 59, 59); /* Sun 30 Nov 2026, 23:59:59 London (GMT) */
@@ -3711,8 +3702,8 @@
   if (!bfOn) { /* after Black Friday: page 1 "New ways to learn with Eric" (Sight-Reading Club, Video Feedback, Exam Ready Course), page 2 the concert */
     var sb = document.getElementById('bf-s-bf'); if (sb) sb.remove();
     if (xmasOn) {
-      document.querySelectorAll('.bf-tick span:not(.ticker-sep)').forEach(function(x){ x.textContent = 'Christmas sale · 15% off Video Feedback & 10% off online trial lessons · Code XMAS2026 · 20 Dec – 5 Jan'; });
-      document.querySelectorAll('.bf-tick a').forEach(function(x){ x.textContent = 'See the code →'; });
+      document.querySelectorAll('.bf-tick span:not(.ticker-sep)').forEach(function(x){ x.textContent = 'Christmas sale · 15% off Video Feedback & 10% off online trial lessons · 20 Dec – 5 Jan'; });
+      document.querySelectorAll('.bf-tick a').forEach(function(x){ x.textContent = 'Unwrap your code →'; });
     } else document.querySelectorAll('.bf-tick').forEach(function(x){ x.remove(); });
     pop.setAttribute('aria-label','New ways to learn with Eric, and the New Year Debut Concert');
     var tb = document.getElementById('bf-tab');
@@ -3720,6 +3711,7 @@
     if (xmasOn) {
       var sv0 = document.getElementById('bf-s-svc'); if (sv0) sv0.remove();   /* Christmas page first, then the concert */
       pop.setAttribute('aria-label','Christmas sale and the New Year Debut Concert'); pop.classList.add('xmpop');
+      var gg = document.getElementById('gx-gate'); if (gg && window.CadenzaXmasGate) window.CadenzaXmasGate.mount(gg, { source: 'homepage pop-up', id: 'home' });
       if (tb) { tb.classList.add('xm'); tb.innerHTML = '<b>&#10052;</b> CHRISTMAS &middot; UP TO 15% OFF'; tb.setAttribute('aria-label','Show the Christmas offer'); }
     }
   } else { var sv = document.getElementById('bf-s-svc'); if (sv) sv.remove(); }
@@ -3746,13 +3738,18 @@
     pop.querySelectorAll('[data-bf]').forEach(function(e){ e.textContent = v[e.getAttribute('data-bf')]; });
   }
   tick(); var timer = setInterval(tick, 1000);
+  /* the pages have different heights: size the popup to the page being shown */
+  var trk = document.getElementById('bf-track');
+  function fitH(){ if (!trk || !trk.children.length) return; var i = Math.round(trk.scrollLeft / Math.max(1, trk.clientWidth)); var c = trk.children[Math.min(i, trk.children.length - 1)]; if (c) trk.style.height = c.scrollHeight + 'px'; }
+  if (trk) { var fitT; trk.addEventListener('scroll', function(){ clearTimeout(fitT); fitT = setTimeout(fitH, 120); }, { passive: true }); window.addEventListener('resize', fitH); setTimeout(fitH, 50); if (window.MutationObserver) new MutationObserver(function(){ setTimeout(fitH, 30); }).observe(trk, { subtree: true, childList: true, attributes: true, attributeFilter: ['style'] }); }
 
   var tab = document.getElementById('bf-tab');
   var autoT = null, touched = false;
   function open(){
+    setTimeout(function(){ if (typeof fitH === 'function') fitH(); }, 60);
     if (track) track.scrollLeft = 0; touched = false; clearTimeout(autoT);
     /* 3.5 seconds after page 1 appears, slide over to the concert (unless they're already using the popup) */
-    if (track && track.children.length > 1) autoT = setTimeout(function(){ if (pop.classList.contains('on') && !touched && idx() === 0) go(1); }, xmasOn ? 6000 : 3500);
+    if (track && track.children.length > 1) if (!xmasOn) autoT = setTimeout(function(){ if (pop.classList.contains('on') && !touched && idx() === 0) go(1); }, 3500); /* Christmas: no auto-slide, they may be typing their email */
     pop.classList.add('on'); ov.classList.add('on'); document.body.style.overflow = 'hidden'; if (tab) tab.classList.remove('on'); }
   function close(){
     clearTimeout(autoT);

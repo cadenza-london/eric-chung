@@ -1559,21 +1559,23 @@ body.touring .sticky{transform:translateY(110%)!important;opacity:0!important;po
 #bfb-bar b{color:#C9A84C;font-weight:500;letter-spacing:.08em}
 #bfb-bar .bfb-c{min-width:0;padding:5px 8px}
 #bfb-bar .bfb-x{color:#b3a593;right:4px}
-#bfb.xm{background:radial-gradient(120% 70% at 50% 0%,#8e2238 0%,#6a1428 50%,#4a0d1b 100%);border-color:rgba(232,194,92,.55)}
-#bfb.xm .bfb-band{background:linear-gradient(100deg,#0f3a26 0%,#16533a 45%,#2c7a57 50%,#16533a 55%,#0f3a26 100%);background-size:250% 100%;animation:xmShine 5s ease-in-out infinite;color:#fbe9b7;letter-spacing:.12em;padding:9px 36px;border-bottom:1px solid rgba(232,194,92,.6)}
-@keyframes xmShine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
-@media (prefers-reduced-motion:reduce){#bfb.xm .bfb-band,#bfb-bar.xm{animation:none}}
-#bfb.xm .bfb-x{color:#fbe9b7}
-#bfb.xm .bfb-hl em,#bfb.xm .bfb-p{color:#f2c14e}
-#bfb.xm .bfb-tip{color:#f6e2d3}
-#bfb.xm .bfb-c{border-color:#e8c25c;color:#fbe9b7;background:rgba(15,58,38,.65)}
-#bfb.xm{box-shadow:0 0 0 1px rgba(232,194,92,.2),0 0 36px rgba(232,194,92,.2)}
-#bfb.xm .bfb-btn{background:#e8c25c;color:#123524}
-#bfb-bar.xm{background:linear-gradient(100deg,#6a1428 0%,#6a1428 30%,#16533a 50%,#6a1428 70%,#6a1428 100%);background-size:250% 100%;animation:xmShine 6s ease-in-out infinite;border-bottom-color:#e8c25c}
-#bfb-bar.xm b{color:#f2c14e}
-#bfb-bar.xm .bfb-c{border-color:#e8c25c;color:#fbe9b7}
+#bfb.xm{background:#fbf4ec;border-color:#e6d3bd;border-radius:22px;overflow:hidden;color:#2b1d14;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+#bfb.xm .bfb-band{background:linear-gradient(180deg,#a8243d,#7d1529);color:#fff6e6;animation:none;letter-spacing:.1em;font-size:11px}
+@media (prefers-reduced-motion:reduce){#bfb-bar.xm{animation:none}}
+#bfb.xm .bfb-x{color:#fff6e6}
+#bfb.xm .bfb-hl{color:#2b1d14}
+#bfb.xm .bfb-hl em,#bfb.xm .bfb-p{color:#7d1529}
+#bfb.xm .bfb-t{color:#2b1d14}
+#bfb.xm .bfb-tip{color:#6e5a48}
+#bfb.xm .bfb-r{border-bottom-color:#e6d3bd}
+#bfb.xm .bfb-btn{background:#1f5a40;color:#fff;border-radius:99px}
+#bfb-bar.xm{background:linear-gradient(135deg,#8e1f35,#6a1426);animation:none;border-bottom-color:#c9a34a;color:#fff6e6}
+#bfb-bar.xm b{color:#f6dca0}
+#bfb-bar.xm .bfb-c{border:1.5px solid #fff;border-radius:99px;color:#7d1529;background:#fff;font-weight:600}
+#bfb .bfb-gate{margin:12px 0 4px;background:#fff8ef;border:1.5px dashed #c9a34a;border-radius:16px;padding:14px;text-align:left}
 </style>
 
+<script src="/js/xmas-gate.js"></script>
 <div id="bfb-ov"></div>
 <div id="bfb" role="dialog" aria-modal="true" aria-label="Black Friday discount codes">
   <div class="bfb-band"><span id="bfb-band">BLACK FRIDAY · UNTIL 30 NOV</span><button class="bfb-x" type="button" aria-label="Close">&times;</button></div>
@@ -1598,8 +1600,8 @@ body.touring .sticky{transform:translateY(110%)!important;opacity:0!important;po
   if (xmas) {
     box.classList.add('xm');
     document.getElementById('bfb-band').textContent = '\u2744 CHRISTMAS SALE · 20 DEC – 5 JAN \u2744';
-    var tip = box.querySelector('.bfb-tip'); if (tip) tip.textContent = 'Booking an online lesson? Enter XMAS2026 under “Have a discount code?” before you pay to get 10% off. New students only, for lessons taken by 31 January. In-person lessons aren’t discounted.';
-    var row = box.querySelector('.bfb-r[data-for="booking"]'); if (row) row.innerHTML = '<div><div class="bfb-t">Trial online lesson</div><div class="bfb-p">10% off · new students only</div></div><button class="bfb-c" type="button" data-code="XMAS2026">XMAS2026</button>';
+    var tip = box.querySelector('.bfb-tip'); if (tip) tip.textContent = 'Booking an online lesson? Get your code below, then enter it under “Have a discount code?” before you pay to get 10% off. New students only, for lessons taken by 31 January.';
+    var row = box.querySelector('.bfb-r[data-for="booking"]'); if (row) { row.innerHTML = '<div><div class="bfb-t">Trial online lesson</div><div class="bfb-p">10% off · new students only</div></div>'; var gt = document.createElement('div'); gt.className = 'bfb-gate'; row.parentNode.insertBefore(gt, row.nextSibling); if (window.CadenzaXmasGate) window.CadenzaXmasGate.mount(gt, { source: 'trial booking page', id: 'book' }); }
   }
   var fromPopup = /[?&](bf|xmas)=1/.test(location.search);
   var ext = !xmas && (Date.now() > FIRST_END || /[?&]bfext/.test(location.search));
@@ -1610,8 +1612,8 @@ body.touring .sticky{transform:translateY(110%)!important;opacity:0!important;po
   if (coaching) { /* Video Feedback: a slim bar at the top, so it never blocks the upload */
     box.remove(); ov.remove();
     var bar = document.createElement('div'); bar.id = 'bfb-bar'; bar.setAttribute('role','status');
-    bar.innerHTML = xmas ? '<span><b>\u2744 CHRISTMAS SALE · 20 DEC – 5 JAN</b> 15% off Video Feedback · enter this code at payment</span><button class="bfb-c" type="button" data-code="XMAS2026">XMAS2026</button>' + '<button class="bfb-x" type="button" aria-label="Close">&times;</button>' : '<span><b>' + (ext ? 'BLACK FRIDAY · EXTENDED TO 15 DEC!' : 'BLACK FRIDAY') + '</b> 30% off · enter this code at payment</span><button class="bfb-c" type="button" data-code="BLACKFRIDAY">BLACKFRIDAY</button><button class="bfb-x" type="button" aria-label="Close">&times;</button>';
-    if (xmas) bar.classList.add('xm');
+    bar.innerHTML = xmas ? '<span><b>\u2744 CHRISTMAS SALE · 20 DEC – 5 JAN</b> 15% off Video Feedback</span><button class="bfb-c bfb-getcode" type="button">' + (window.CadenzaXmasGate && window.CadenzaXmasGate.unlocked() ? 'XMAS2026' : 'Get your code') + '</button>' + '<button class="bfb-x" type="button" aria-label="Close">&times;</button>' : '<span><b>' + (ext ? 'BLACK FRIDAY · EXTENDED TO 15 DEC!' : 'BLACK FRIDAY') + '</b> 30% off · enter this code at payment</span><button class="bfb-c" type="button" data-code="BLACKFRIDAY">BLACKFRIDAY</button><button class="bfb-x" type="button" aria-label="Close">&times;</button>';
+    if (xmas) { bar.classList.add('xm'); var gc = bar.querySelector('.bfb-getcode'); if (gc) { if (window.CadenzaXmasGate && window.CadenzaXmasGate.unlocked()) gc.setAttribute('data-code', 'XMAS2026'); else gc.addEventListener('click', function(){ if (window.CadenzaXmasGate) { var sh = window.CadenzaXmasGate.sheet({ source: 'Video Feedback page', sub: '15% off Video Feedback until 5 January.' }); sh.addEventListener('xg:unlocked', function(){ gc.textContent = 'XMAS2026'; gc.setAttribute('data-code', 'XMAS2026'); }); } }); } }
     document.body.appendChild(bar);
     box = bar;
     bar.querySelector('.bfb-x').addEventListener('click', function(){ bar.classList.remove('on'); try { sessionStorage.setItem(KEY,'1'); } catch(e){} });
@@ -1636,7 +1638,7 @@ body.touring .sticky{transform:translateY(110%)!important;opacity:0!important;po
   }
   box.querySelectorAll('.bfb-c').forEach(function(b){
     b.addEventListener('click', function(){
-      var code = b.getAttribute('data-code');
+      var code = b.getAttribute('data-code'); if (!code) return;
       copy(code).then(function(){
         b.textContent = 'COPIED ✓'; b.classList.add('ok');
         setTimeout(function(){ b.textContent = code; b.classList.remove('ok'); }, 1600);
