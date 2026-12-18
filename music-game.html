@@ -74,6 +74,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webki
 .song .cov{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:1.6rem;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12),inset 0 3px 0 rgba(255,255,255,.45)}
 .song b{display:block;font-family:var(--display);font-size:1.05rem;line-height:1.15}
 .song .meta{display:block;font-size:.78rem;color:var(--ink3);margin-top:3px}
+.song .orig{display:inline-block;font-family:var(--display);font-weight:600;color:#fff;background:linear-gradient(90deg,var(--orange),var(--gold));padding:0 .45rem;border-radius:999px;font-size:.72rem}
 .song .stars{font-size:.85rem;letter-spacing:1px;color:var(--gold);margin-top:2px;display:block}
 .song .stars i{font-style:normal;color:#E2D3B6}
 .foot{font-size:.74rem;color:var(--ink3);text-align:center;padding:0 0 30px;line-height:1.5}
@@ -566,7 +567,33 @@ var SONGS = [
         [69,0.5],[71,0.5],[72,0.5],[74,0.5],[76,0.5],[72,0.5],[76,0.5],[81,0.5],[79,0.5],[76,0.5],[72,0.5],[76,0.5],[79,2]] },
   { id: 'elise', t: 'Für Elise', zh: '給愛麗絲', by: 'Beethoven, 1810', ic: '🌸', col: '#F8D3E8', lvl: 3, bpm: 132, bpb: 3, tonic: 69, minor: true,
     n: [[0,2],[76,0.5],[75,0.5],[76,0.5],[75,0.5],[76,0.5],[71,0.5],[74,0.5],[72,0.5],[69,1],[0,0.5],[60,0.5],[64,0.5],[69,0.5],[71,1],[0,0.5],[64,0.5],[68,0.5],[71,0.5],
-        [72,1],[0,0.5],[64,0.5],[76,0.5],[75,0.5],[76,0.5],[75,0.5],[76,0.5],[71,0.5],[74,0.5],[72,0.5],[69,1],[0,0.5],[60,0.5],[64,0.5],[69,0.5],[71,1],[0,0.5],[64,0.5],[72,0.5],[71,0.5],[69,3]] }
+        [72,1],[0,0.5],[64,0.5],[76,0.5],[75,0.5],[76,0.5],[75,0.5],[76,0.5],[71,0.5],[74,0.5],[72,0.5],[69,1],[0,0.5],[60,0.5],[64,0.5],[69,0.5],[71,1],[0,0.5],[64,0.5],[72,0.5],[71,0.5],[69,3]] },
+  { id: 'theme', t: 'Beat Pop Theme', zh: 'Beat Pop 主題曲', by: 'Cadenza original', orig: true, ic: '🚀', col: '#FFE08A', lvl: 2, bpm: 116, bpb: 4, tonic: 60,
+    n: [[60,0.5],[64,0.5],[67,1],[69,0.5],[67,0.5],[64,1],[65,0.5],[65,0.5],[64,0.5],[62,0.5],[60,2],
+        [60,0.5],[64,0.5],[67,1],[69,0.5],[72,0.5],[71,1],[69,0.5],[67,0.5],[65,0.5],[62,0.5],[67,2],
+        [76,1],[74,0.5],[72,0.5],[69,1],[67,1],[65,0.5],[69,0.5],[67,0.5],[64,0.5],[60,1],[0,1],
+        [62,0.5],[64,0.5],[65,0.5],[67,0.5],[69,0.5],[71,0.5],[72,1],[74,0.5],[71,0.5],[72,3]] },
+  { id: 'monster', t: 'Practice Monster Stomp', zh: '練琴怪獸踏步舞', by: 'Cadenza original', orig: true, ic: '👾', col: '#C9F2E4', lvl: 2, bpm: 108, bpb: 4, tonic: 69, minor: true,
+    n: [[69,1],[69,0.5],[72,0.5],[76,1],[74,1],[72,0.5],[71,0.5],[69,0.5],[67,0.5],[69,2],
+        [69,1],[69,0.5],[72,0.5],[76,1],[79,1],[77,0.5],[76,0.5],[74,0.5],[71,0.5],[76,2],
+        [76,1],[74,1],[72,1],[71,1],[69,0.5],[71,0.5],[72,0.5],[74,0.5],[76,2],
+        [77,1],[76,0.5],[74,0.5],[72,1],[71,1],[69,4]] },
+  { id: 'unicorn', t: 'Unicorn Waltz', zh: '獨角獸圓舞曲', by: 'Cadenza original', orig: true, ic: '🦄', col: '#F3D4FA', lvl: 1, bpm: 138, bpb: 3, tonic: 67,
+    n: [[67,1],[71,1],[74,1],[76,2],[74,1],[72,1],[71,1],[69,1],[71,3],[69,1],[71,1],[72,1],[74,2],[67,1],[69,1],[66,1],[69,1],[67,3]] },
+  { id: 'cancan', t: 'Can-Can', zh: '康康舞', by: 'Offenbach, 1858', ic: '💃', col: '#FFC2D6', lvl: 3, bpm: 104, bpb: 2, tonic: 60,
+    n: [[60,1],[62,0.25],[65,0.25],[64,0.25],[62,0.25],[67,0.5],[67,0.5],[67,0.25],[69,0.25],[64,0.25],[65,0.25],
+        [62,0.5],[62,0.5],[62,0.25],[65,0.25],[64,0.25],[62,0.25],[60,0.25],[72,0.25],[71,0.25],[69,0.25],[67,0.25],[65,0.25],[64,0.25],[62,0.25],
+        [60,1],[62,0.25],[65,0.25],[64,0.25],[62,0.25],[67,0.5],[67,0.5],[67,0.25],[69,0.25],[64,0.25],[65,0.25],
+        [62,0.5],[62,0.5],[62,0.25],[65,0.25],[64,0.25],[62,0.25],[60,0.5],[67,0.5],[64,0.5],[67,0.5],[60,2]] },
+  { id: 'entertainer', t: 'The Entertainer', zh: '娛樂者', by: 'Scott Joplin, 1902', ic: '🎩', col: '#E2D2BE', lvl: 3, bpm: 84, bpb: 2, tonic: 60,
+    n: [[0,1.5],[62,0.25],[63,0.25],[64,0.25],[72,0.5],[64,0.25],[72,0.5],[64,0.25],[72,1.25],[72,0.25],[74,0.25],[75,0.25],[76,0.25],
+        [72,0.25],[74,0.25],[76,0.5],[71,0.25],[74,0.5],[72,1.25],[0,0.5],[62,0.25],[63,0.25],
+        [64,0.25],[72,0.5],[64,0.25],[72,0.5],[64,0.25],[72,1.25],[72,0.25],[74,0.25],[75,0.25],[76,0.25],
+        [72,0.25],[74,0.25],[76,0.5],[71,0.25],[74,0.5],[72,2.25]] },
+  { id: 'turkish', t: 'Turkish March', zh: '土耳其進行曲', by: 'Mozart, 1783', ic: '🥁', col: '#FCD6B5', lvl: 3, bpm: 96, bpb: 2, tonic: 69, minor: true,
+    n: [[0,1],[71,0.25],[69,0.25],[68,0.25],[69,0.25],[72,0.5],[0,0.5],[74,0.25],[72,0.25],[71,0.25],[72,0.25],
+        [76,0.5],[0,0.5],[77,0.25],[76,0.25],[75,0.25],[76,0.25],[83,0.25],[81,0.25],[80,0.25],[81,0.25],[83,0.25],[81,0.25],[80,0.25],[81,0.25],
+        [84,1],[81,0.5],[84,0.5],[83,0.25],[81,0.25],[79,0.25],[81,0.25],[83,0.25],[81,0.25],[79,0.25],[81,0.25],[83,0.25],[81,0.25],[79,0.25],[78,0.25],[76,1]] }
 ];
 SONGS.sort(function (a, b) { return a.lvl - b.lvl; });
 var NOTE_COL = ['#F28C38', '#EF6F5E', '#E8A93A', '#D9547A', '#5BBF73', '#2FB3A6', '#8E6CD8', '#4C9FE6', '#3F7FD1', '#9B7BDA', '#E06BA8', '#F0B429'];
@@ -1198,7 +1225,7 @@ function renderSongs() {
   SONGS.forEach(function (s) {
     var st = store('stars.' + s.id) || 0, best = store('best.' + s.id + '.' + (OPT.mode === 'rhythm' ? OPT.tap : OPT.mode)) || 0;
     var b = document.createElement('button'); b.type = 'button'; b.className = 'song';
-    b.innerHTML = '<span class="cov" style="background:' + s.col + '">' + s.ic + '</span><span><b>' + esc(songName(s)) + '</b><span class="meta">' + esc(LANG === 'zh' && s.by === 'Traditional' ? '傳統歌曲' : s.by) + ' · ' + T('levels')[s.lvl - 1] + (best ? ' · ' + T('best') + ' ' + best.toLocaleString() : '') + '</span><span class="stars">' + [0, 1, 2].map(function (i) { return i < st ? '★' : '<i>★</i>'; }).join('') + '</span></span>';
+    b.innerHTML = '<span class="cov" style="background:' + s.col + '">' + s.ic + '</span><span><b>' + esc(songName(s)) + '</b><span class="meta">' + (s.orig ? '<span class="orig">✦ ' + (LANG === 'zh' ? 'Cadenza 原創' : 'Cadenza original') + '</span>' : esc(LANG === 'zh' && s.by === 'Traditional' ? '傳統歌曲' : s.by)) + ' · ' + T('levels')[s.lvl - 1] + (best ? ' · ' + T('best') + ' ' + best.toLocaleString() : '') + '</span><span class="stars">' + [0, 1, 2].map(function (i) { return i < st ? '★' : '<i>★</i>'; }).join('') + '</span></span>';
     b.addEventListener('click', function () {
       Piano.unlock(); Piano.load();
       if (OPT.mode === 'rhythm') Rhythm.start(s, { tap: OPT.tap, speed: OPT.speed });
