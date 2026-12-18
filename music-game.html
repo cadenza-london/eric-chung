@@ -151,6 +151,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webki
 .sl{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 4px;border-bottom:1px solid var(--line);font-family:var(--display);font-weight:600}
 .sl input[type=range]{flex:1;max-width:200px;accent-color:var(--orange)}
 .sl input[type=checkbox]{width:24px;height:24px;accent-color:var(--orange)}
+.maestro{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin:16px 0 0;padding:12px 14px;border-radius:20px;text-decoration:none;color:#fff;background:linear-gradient(100deg,#7A1730,#4A0C1C);border:2px solid #F2C14E;box-shadow:0 5px 0 #2A0710}
+.maestro:active{transform:translateY(3px);box-shadow:0 2px 0 #2A0710}
+.maestro .mi{font-size:1.8rem}.maestro b{display:block;font-family:var(--display);font-size:1.1rem;color:#F2C14E}.maestro small{font-size:.8rem;opacity:.85}.maestro .mg{font-family:var(--display);font-size:1.2rem;color:#F2C14E}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:50;width:100%;height:100%}
 .tip{font-size:.8rem;opacity:.75;text-align:center;margin:0 16px 6px}
 button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
@@ -170,6 +173,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset
     <h1>Beat <span class="pop">Pop!</span></h1>
     <p data-i="lead">Tap in time to pop the notes, build a combo, and chase three stars. Or play along on your own piano and watch the music light up.</p>
   </section>
+  <a class="maestro" href="/maestro.html"><span class="mi">🎼</span><span><b data-i="mTitle">New: Maestro!</b><small data-i="mSub">Be the conductor of an animal orchestra</small></span><span class="mg">▶</span></a>
   <div class="modes" role="group" aria-label="Game mode">
     <button type="button" class="mode" id="mRhythm" aria-pressed="true"><span class="ic">🥁</span><b data-i="m1">Rhythm Pop</b><span data-i="m1s">Count 1 2 3 4 with the conductor and tap on time.</span></button>
     <button type="button" class="mode" id="mPlay" aria-pressed="false"><span class="ic">🎹</span><b data-i="m2">Play Along</b><span data-i="m2s">Play the song on your piano. The keys and notes follow you.</span></button>
@@ -488,7 +492,7 @@ var Piano = (function () {
 var LANG = store('lang') || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
 var I18N = {
   en: { badge: '✦ Free music game', lead: 'Tap in time to pop the notes, build a combo, and chase three stars. Or play along on your own piano and watch the music light up.',
-    m1: 'Rhythm Pop', m1s: 'Count 1 2 3 4 with the conductor and tap on time.', m2: 'Play Along', m2s: 'Play the song on your piano. The keys and notes follow you.', m3: 'Sight-Sing', m3s: 'Sing each note on the stave. Hold it right and it pops!',
+    m1: 'Rhythm Pop', m1s: 'Count 1 2 3 4 with the conductor and tap on time.', m2: 'Play Along', m2s: 'Play the song on your piano. The keys and notes follow you.', mTitle: 'New: Maestro!', mSub: 'Be the conductor of an animal orchestra', m3: 'Sight-Sing', m3s: 'Sing each note on the stave. Hold it right and it pops!',
     singTitle: 'Sing each note', singTip: 'Sing the glowing note. Hold it until the ring fills', hearNote: '🎵 Hear my note', sing: '🎤 Start singing', singing: 'Singing… hold the note!', voiceBlocked: 'Microphone blocked: allow it in your browser to sing',
     tBeat: 'Tap the beat', tRhythm: 'Tap the rhythm', sSlow: '🐢 Slow', sNorm: 'Normal', sFast: '🚀 Fast', iMic: '🎤 My real piano', iTap: '👆 Tap the screen', lOn: 'ABC on keys', lOff: 'No letters',
     foot1: 'All songs are traditional or classical tunes, free to play.', foot2: 'Love music games?', book: 'Book a lesson with Eric', aural: 'Aural practice',
@@ -500,7 +504,7 @@ var I18N = {
     hits: 'Perfect {p} · Great {g} · Good {o} · Missed {m}', startMic: '🎤 Start listening', listening: 'Listening… play!', hear: '▶\uFE0E Hear the song', heardPre: 'Heard ', youPlayed: 'You played ',
     shareText: 'I scored {s} on {t} in Beat Pop {st} Can you beat me?', lost: 'Combo lost', inRow: ' in a row!', bonus: 'COMBO BONUS!', tryN: 'Try {n}!' },
   zh: { badge: '✦ 免費音樂遊戲', lead: '跟住節拍拍落去，擊破音符泡泡、連擊儲分，挑戰三粒星！又或者用你自己部琴一齊彈，睇住樂譜同琴鍵跟住你郁。',
-    m1: '節拍泡泡', m1s: '跟住指揮數 1 2 3 4，啱拍就拍！', m2: '跟住彈', m2s: '用你部琴彈首歌，琴鍵同樂譜會跟住你。', m3: '視唱', m3s: '唱出五線譜上每粒音，唱啱同keep住就會爆開！',
+    m1: '節拍泡泡', m1s: '跟住指揮數 1 2 3 4，啱拍就拍！', m2: '跟住彈', m2s: '用你部琴彈首歌，琴鍵同樂譜會跟住你。', mTitle: '新遊戲：Maestro!', mSub: '做動物樂團嘅指揮家', m3: '視唱', m3s: '唱出五線譜上每粒音，唱啱同keep住就會爆開！',
     singTitle: '唱出每粒音', singTip: '唱發光嗰粒音，keep住直到個圈滿', hearNote: '🎵 聽我粒音', sing: '🎤 開始唱', singing: '唱緊… keep住粒音！', voiceBlocked: '咪高峰被封鎖：請喺瀏覽器容許先可以唱',
     tBeat: '拍拍子', tRhythm: '拍節奏', sSlow: '🐢 慢', sNorm: '正常', sFast: '🚀 快', iMic: '🎤 用我部琴', iTap: '👆 㩒螢幕', lOn: '琴鍵顯示音名', lOff: '唔顯示音名',
     foot1: '全部歌曲都係傳統或古典樂曲，免費玩。', foot2: '鍾意音樂遊戲？', book: '同 Eric 上堂', aural: '聽力練習',
