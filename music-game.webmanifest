@@ -1,0 +1,23 @@
+{
+ "name": "Beat Pop \u00b7 Cadenza London",
+ "short_name": "Beat Pop",
+ "description": "A free piano rhythm game from Cadenza London Music Academy.",
+ "start_url": "/music-game.html",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#FFF6E6",
+ "theme_color": "#FFF4E2",
+ "icons": [
+  {
+   "src": "/images/brand/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/images/brand/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
