@@ -3449,7 +3449,7 @@
      Paste this block just before </body> on cadenza-london.com.
      From 1 Dec it says "Extended to 15 Dec!", then switches itself off after 23:59 on Tue 15 Dec 2026 (London time),
      and stops the usual welcome popup opening by itself while the offer is live. -->
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=DM+Serif+Display:ital@0;1&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <style>
 #bf-overlay{position:fixed;inset:0;background:rgba(28,22,17,.6);z-index:1000;opacity:0;pointer-events:none;transition:opacity .35s ease}
 #bf-overlay.on{opacity:1;pointer-events:auto}
@@ -3491,13 +3491,14 @@
 #bf-pop.xmpop{background:#fbf4ec;border-color:#e6d3bd;color:#2b1d14;border-radius:24px}
 #bf-pop.xmpop .bf-x{top:22px;transform:none;right:10px;width:36px;height:36px;border-radius:50%;background:#fff;color:#7d1529;font-size:22px;box-shadow:0 2px 6px rgba(0,0,0,.08);z-index:3}
 .bf-xmas{background:#fbf4ec;color:#2b1d14;text-align:center}
-.gx-ribbon{position:relative;height:104px;background:radial-gradient(120% 100% at 50% 0%,#fbeee0,#f2e2cf)}
-.gx-ribbon:before{content:"";position:absolute;left:0;right:0;top:46px;height:18px;background:linear-gradient(180deg,#c43a53 0%,#a82640 40%,#7d1529 100%);box-shadow:0 2px 4px rgba(90,13,28,.25)}.gx-ribbon:after{content:"";position:absolute;left:0;right:0;top:50px;height:2px;background:rgba(255,255,255,.28)}
-.gx-bow{position:absolute;left:50%;top:2px;transform:translateX(-50%);width:150px;height:auto;z-index:1}
+.gx-ribbon{position:relative;height:84px;background:radial-gradient(120% 100% at 50% 0%,#fbeee0,#f2e2cf)}
+.gx-ribbon:before{content:"";position:absolute;left:0;right:0;top:38px;height:18px;background:linear-gradient(180deg,#c43a53 0%,#a82640 40%,#7d1529 100%);box-shadow:0 2px 4px rgba(90,13,28,.25)}.gx-ribbon:after{content:"";position:absolute;left:0;right:0;top:42px;height:2px;background:rgba(255,255,255,.28)}
+.gx-bow{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:136px;height:auto;z-index:1}
 .gx-in{padding:8px 18px 18px}
 .gx-ey{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#7d1529}
-.gx-hl{font-family:'DM Serif Display',serif;font-weight:400;font-size:40px;line-height:1.02;color:#2b1d14}
-.gx-hl em{font-style:italic;color:#7d1529}
+.gx-hl{font-family:'Lilita One','DM Serif Display',sans-serif;font-weight:400;font-size:38px;line-height:1;letter-spacing:.01em;color:#7d1529;white-space:nowrap;text-shadow:0 2px 0 #fff,0 3px 0 rgba(125,21,41,.12)}
+.gx-band{background:#C9A84C;color:#221d18}
+.gx-hl em{font-style:normal;color:#1f5a40}
 .gx-tix{display:grid;gap:12px;text-align:left}
 .gx-tk{position:relative;display:grid;grid-template-columns:92px 1fr;border-radius:16px;overflow:hidden;color:#fff}
 .gx-l{display:grid;place-items:center;padding:12px 6px;border-right:2px dashed rgba(255,255,255,.55);text-align:center}
@@ -3525,7 +3526,7 @@
 @keyframes gxPulse{0%,100%{box-shadow:0 0 0 0 rgba(194,47,74,.0)}50%{box-shadow:0 0 0 5px rgba(194,47,74,.18)}}
 @media (prefers-reduced-motion:reduce){.gx-cd.urgent{animation:none}}
 .gx-more{display:block;margin:12px auto 0;border:0;background:none;color:#1f5a40;font:500 13px/1.3 'Jost',sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-#bf-pop .gx-hl{margin:6px 0 12px}#bf-pop .gx-cd{margin:0 0 14px}#bf-pop .gx-cdr{margin-top:8px}#bf-pop .gx-foot{margin-top:4px}#bf-pop .gx-s{margin:2px 0 8px}#bf-pop .gx-gate{margin:16px 0 10px}#bf-pop .gx-more{margin:10px auto 0}
+#bf-pop .gx-hl{margin:4px 0 12px}#bf-pop .gx-cd{margin:0 0 14px}#bf-pop .gx-cdr{margin-top:8px}#bf-pop .gx-foot{margin-top:4px}#bf-pop .gx-s{margin:2px 0 8px}#bf-pop .gx-gate{margin:16px 0 10px}#bf-pop .gx-more{margin:10px auto 0}
 #bf-pop .xg-lbl{margin:0 0 8px}#bf-pop .xg-fine,#bf-pop .xg-err,#bf-pop .xg-ok{margin:8px 0 0}
 #bf-track{transition:height .25s ease}
 #bf-tab.xm{background:linear-gradient(135deg,#8e1f35,#6a1426);border-color:#e6c27a;color:#fff6e6;box-shadow:0 6px 18px rgba(110,20,38,.35)}
@@ -3629,6 +3630,7 @@
   </section>
 
   <section class="bf-slide bf-xmas" id="bf-s-xmas" aria-label="Christmas offer">
+  <div class="bf-band gx-band">CHRISTMAS SALE</div>
   <div class="gx-ribbon" aria-hidden="true"><svg class="gx-bow" viewBox="0 0 170 118" aria-hidden="true">
 <defs>
 <linearGradient id="gxS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8475e"/><stop offset=".45" stop-color="#a82640"/><stop offset="1" stop-color="#7a1428"/></linearGradient>
@@ -3650,7 +3652,6 @@
 <path d="M76 46c5-3 11-3 16 0" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round"/>
 </g></svg></div>
   <div class="gx-in">
-    <p class="gx-ey">Christmas sale &middot; 20 Dec &ndash; 5 Jan</p>
     <h2 class="gx-hl">Unwrap <em>your gift</em></h2>
     <div class="gx-cd" aria-label="Time left">
       <p class="gx-cdh" id="gx-cdh">&#9200; Hurry, the offer ends in</p>
