@@ -978,6 +978,11 @@ function startPayment(keep){
     .then(function(r){ return r.json().then(function(j){ if(!r.ok || !j.url) throw new Error(j.error || ('pay ' + r.status)); return j; }); })
     .then(function(j){ location.href = j.url; })
     .catch(function(e){
+      if(e.message === 'blocked'){
+        sending = false; drawDock();
+        $('err4').textContent = 'Online booking isn’t available for this account. Please contact us at music@cadenza-london.com.';
+        return;
+      }
       if(/^(used|bad_code|expired|wrong_mode|not_yet|too_late|off_peak|wrong_level)$/.test(e.message) && step === 4){
         promo = null; drawReview(); drawDock(); sending = false; drawDock();
         $('promoIn').disabled = false; $('promoIn').value = '';
