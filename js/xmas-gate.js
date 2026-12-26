@@ -24,11 +24,11 @@
     '.xg-ok{font-size:12.5px;color:#1f5a40;margin:8px 0 0}' +
     '#xg-ov{position:fixed;inset:0;background:rgba(30,20,14,.55);z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;padding:16px}' +
     '@media (min-width:560px){#xg-ov{align-items:center}}' +
-    '#xg-sheet{position:relative;width:100%;max-width:380px;background:#fbf4ec;border-radius:22px;padding:22px 18px 18px;box-shadow:0 24px 60px rgba(0,0,0,.3)}' +
-    '#xg-sheet h3{font:400 30px/1.05 "Lilita One","DM Serif Display",sans-serif;margin:0 0 4px;color:#7d1529}' +
-    '#xg-sheet h3 em{font-style:normal;color:#1f5a40}' +
+    '#xg-sheet{position:relative;width:100%;max-width:380px;background:#f1ede1;border-radius:22px;padding:22px 18px 18px;box-shadow:0 24px 60px rgba(0,0,0,.3)}' +
+    '#xg-sheet h3{font:400 29px/1.15 "Bagel Fat One","DM Serif Display",sans-serif;margin:0 0 6px;padding-right:36px;color:#7f1d2b;text-shadow:2px 2px 0 #f3bcc6}' +
+    '#xg-sheet h3 em{font-style:normal}' +
     '#xg-sheet p.xg-sub{font-size:14px;color:#6e5a48;margin:0 0 14px}' +
-    '#xg-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;border-radius:50%;background:#fff;color:#7d1529;font-size:18px;cursor:pointer}';
+    '#xg-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;border-radius:50%;background:#7f1d2b;color:#f1ede1;font-size:16px;cursor:pointer}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   function saved() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
