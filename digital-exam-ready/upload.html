@@ -148,7 +148,11 @@ main .col{display:grid;gap:22px}
 .field .zhch label{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--field);cursor:pointer;font-weight:700;font-size:.92rem}
 .field .zhch label:has(input:checked){border-color:#c0392b;background:#ffeceb}
 .field .zhch input{flex:none;width:18px;height:18px;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;appearance:auto;-webkit-appearance:radio;accent-color:#c0392b}
-.zhch span{display:grid;line-height:1.15}.zhch b{font-weight:800;font-size:.95rem;color:#a3322a}
+.zhch span{display:grid;line-height:1.15}.zhch b{font-weight:800;font-size:.95rem}
+.field .zhch label.yue{background:#fff6cf;border-color:#f0d264}.field .zhch label.yue b{color:#8a6a00}.field .zhch label.yue input{accent-color:#c99a00}
+.field .zhch label.yue:has(input:checked){background:#ffe680;border-color:#c99a00;box-shadow:0 0 0 3px rgba(240,200,60,.35)}
+.field .zhch label.cmn{background:#e8f1ff;border-color:#a9c6f5}.field .zhch label.cmn b{color:#1f4fa8}.field .zhch label.cmn input{accent-color:#2f63c8}
+.field .zhch label.cmn:has(input:checked){background:#c9ddff;border-color:#2f63c8;box-shadow:0 0 0 3px rgba(47,99,200,.2)}
 .zhpick.need{animation:zhShake .35s}.zhpick.need .zhq{color:#c0392b}
 @keyframes zhShake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .zhopt small{display:block;font-size:.76rem;font-weight:500;color:var(--muted);margin-top:3px;line-height:1.4}
@@ -621,7 +625,7 @@ body.touring .sticky{transform:translateY(110%)!important;opacity:0!important;po
         <label class="zhopt" id="zhRow"><input type="checkbox" id="zhFb"><span>中文評語 · I’d like Eric’s feedback in Chinese<small>Eric will write his comments and record any demonstration videos in Chinese.</small></span></label>
         <div class="zhpick" id="zhPick" hidden role="radiogroup" aria-label="Spoken comments in">
           <p class="zhq">Spoken comments in the videos: <small>(choose one)</small></p>
-          <div class="zhch"><label><input type="radio" name="zhDialect" value="cantonese"><span>Cantonese<b>廣東話</b></span></label><label><input type="radio" name="zhDialect" value="mandarin"><span>Mandarin<b>普通話</b></span></label></div>
+          <div class="zhch"><label class="yue"><input type="radio" name="zhDialect" value="cantonese"><span>Cantonese<b>廣東話</b></span></label><label class="cmn"><input type="radio" name="zhDialect" value="mandarin"><span>Mandarin<b>普通話</b></span></label></div>
         </div>
       </div>
 
