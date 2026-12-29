@@ -140,6 +140,17 @@ main .col{display:grid;gap:22px}
 .zhopt.on{border-style:solid;border-color:#c0392b;background:#ffeceb}
 .field .zhopt input{flex:none;width:20px;height:20px;min-height:0;margin:1px 0 0;padding:0;border:0;border-radius:4px;background:none;box-shadow:none;appearance:auto;-webkit-appearance:checkbox;accent-color:#c0392b}
 .field .zhopt span{flex:1;min-width:0}
+.zhpick{margin-top:-9.5px;padding:12px 14px 14px;border:1.5px solid #c0392b;border-top:0;border-radius:0 0 14px 14px;background:#fff;animation:zhIn .18s ease-out}
+.zhopt.on:has(+ .zhpick:not([hidden])){border-radius:14px 14px 0 0}
+@keyframes zhIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.zhq{margin:0 0 8px;font-size:.88rem;font-weight:800;color:var(--ink)}.zhq small{font-weight:500;color:var(--muted)}
+.zhch{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.field .zhch label{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--field);cursor:pointer;font-weight:700;font-size:.92rem}
+.field .zhch label:has(input:checked){border-color:#c0392b;background:#ffeceb}
+.field .zhch input{flex:none;width:18px;height:18px;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;appearance:auto;-webkit-appearance:radio;accent-color:#c0392b}
+.zhch span{display:grid;line-height:1.15}.zhch b{font-weight:800;font-size:.95rem;color:#a3322a}
+.zhpick.need{animation:zhShake .35s}.zhpick.need .zhq{color:#c0392b}
+@keyframes zhShake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .zhopt small{display:block;font-size:.76rem;font-weight:500;color:var(--muted);margin-top:3px;line-height:1.4}
 .field input,.field select{width:100%;min-height:54px;border:1px solid var(--line);border-radius:14px;background:var(--field);padding:0 16px;font:500 1rem var(--sans);color:var(--ink);appearance:none;-webkit-appearance:none}
 .field select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(-45deg,transparent 50%,var(--ink) 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:44px}
@@ -607,7 +618,11 @@ body.touring .sticky{transform:translateY(110%)!important;opacity:0!important;po
         <label for="famMsg">Questions or comments for Eric <small>(optional)</small></label>
         <textarea id="famMsg" name="message" rows="3" maxlength="1500" placeholder="e.g. I find the trill in bar 12 hard. Is my tempo OK for the exam?"></textarea>
         <small class="msghint">Eric will see this with your video and answer it in his feedback.</small>
-        <label class="zhopt" id="zhRow"><input type="checkbox" id="zhFb"><span>中文評語 · I’d like Eric’s feedback in Chinese<small>Eric will write his comments and record any demonstration videos in Chinese: Cantonese (廣東話) or Mandarin (普通話). Say which in the box above.</small></span></label>
+        <label class="zhopt" id="zhRow"><input type="checkbox" id="zhFb"><span>中文評語 · I’d like Eric’s feedback in Chinese<small>Eric will write his comments and record any demonstration videos in Chinese.</small></span></label>
+        <div class="zhpick" id="zhPick" hidden role="radiogroup" aria-label="Spoken comments in">
+          <p class="zhq">Spoken comments in the videos: <small>(choose one)</small></p>
+          <div class="zhch"><label><input type="radio" name="zhDialect" value="cantonese"><span>Cantonese<b>廣東話</b></span></label><label><input type="radio" name="zhDialect" value="mandarin"><span>Mandarin<b>普通話</b></span></label></div>
+        </div>
       </div>
 
       <div class="coach" id="coachForm" hidden>
@@ -1110,7 +1125,7 @@ body.touring .sticky{transform:translateY(110%)!important;opacity:0!important;po
         p.videos.forEach(function(v){ chain=chain.then(function(){ return sendFile(sub,p,v,'video',acc); }); });
         p.scores.forEach(function(f){ chain=chain.then(function(){ return sendFile(sub,p,f,'score',acc); }); });
       });
-      return chain.then(function(){ return api('/api/uploads/finish',UPMODE?{id:sub.id,message:$('famMsg').value.trim(),zh:$('zhFb').checked}:{id:sub.id}).catch(function(e){ if(UPMODE&&e.code==='missing_videos') return {partial:true}; throw e; }); });
+      return chain.then(function(){ return api('/api/uploads/finish',UPMODE?{id:sub.id,message:$('famMsg').value.trim(),zh:$('zhFb').checked,zhDialect:zhDialect()}:{id:sub.id}).catch(function(e){ if(UPMODE&&e.code==='missing_videos') return {partial:true}; throw e; }); });
     });
   }
   /* ---------- preview: simulated ---------- */
@@ -1202,7 +1217,7 @@ body.touring .sticky{transform:translateY(110%)!important;opacity:0!important;po
     {t:'Choose its video', x:'Tap Choose and pick the video from your phone.', el:function(){ return $('vp1'); }, pt:function(){ return $('vp1').querySelector('.go')||$('vp1'); }},
     {t:'Add the score (optional)', x:'Have photos of the music? Tap Add so Eric can follow along. If not, tap Next.', el:function(){ return $('sp1'); }, pt:function(){ return $('sp1').querySelector('.go')||$('sp1'); }},
     {t:'Another piece? (optional)', x:'Want feedback on a second piece too? Add it here the same way. If not, tap Next.', el:function(){ return $('pieces').children[1]; }, pt:function(){ return $('title2'); }},
-    {t:'Questions for Eric (optional)', x:'Anything you want Eric to look at or answer? Type it here. Would you like his feedback in Chinese? Tick 中文評語. If not, tap Next.', el:function(){ return $('msgField'); }, pt:function(){ return $('famMsg'); }},
+    {t:'Questions for Eric (optional)', x:'Anything you want Eric to look at or answer? Type it here. Would you like his feedback in Chinese? Tick 中文評語, then choose Cantonese or Mandarin. If not, tap Next.', el:function(){ return $('msgField'); }, pt:function(){ return $('famMsg'); }},
     {t:'Pick Video Feedback (Online Coaching)', x:'We\'ve ticked it for you. This tells Eric you want his feedback online.', el:function(){ return $('want'); }, pt:function(){ return document.querySelector('input[name="want"][value="coaching"]'); }, go:pickCoaching},
     {t:'Your package', x:'We pick it from your pieces: 1 piece = Single Piece Check, 2 or more = Full Exam Check. The price shows once your grade is chosen.', el:function(){ return $('pkgs'); }, pt:function(){ return document.querySelector('input[name="pkg"]:checked')||document.querySelector('input[name="pkg"]'); }, go:pickCoaching},
     {t:'Tick to agree', x:'Tick the box to say you\'re happy for Eric to watch your videos.', el:function(){ return $('consentBox').closest('label'); }, pt:function(){ return $('consentBox'); }},
@@ -1212,7 +1227,7 @@ body.touring .sticky{transform:translateY(110%)!important;opacity:0!important;po
     {t:'Your details', x:'Who the feedback is for, and the email Eric replies to. Tap each box to fill it in.', el:function(){ return $('fields').hidden?$('summary'):$('fields'); }, pt:function(){ return $('fields').hidden?$('editBtn'):$('student'); }},
     {t:'Name your piece', x:'Type the piece name and composer. No video needed yet: you upload after booking.', el:function(){ return $('pieces').children[0]; }, pt:function(){ return $('title1'); }},
     {t:'More pieces? (optional)', x:'Want feedback on more pieces? Name them here. 1 piece = Single Piece Check, 2 or more = Full Exam Check.', el:function(){ return $('pieces').children[1]; }, pt:function(){ return $('title2'); }},
-    {t:'Questions for Eric (optional)', x:'Anything you want Eric to look at or answer? Type it here. Would you like his feedback in Chinese? Tick 中文評語. If not, tap Next.', el:function(){ return $('msgField'); }, pt:function(){ return $('famMsg'); }},
+    {t:'Questions for Eric (optional)', x:'Anything you want Eric to look at or answer? Type it here. Would you like his feedback in Chinese? Tick 中文評語, then choose Cantonese or Mandarin. If not, tap Next.', el:function(){ return $('msgField'); }, pt:function(){ return $('famMsg'); }},
     {t:'Your package', x:'Picked for you from your pieces. The price shows once your grade is chosen. Need feedback within 24 hours? Tick ⚡ Express.', el:function(){ return $('pkgs'); }, pt:function(){ return document.querySelector('input[name="pkg"]:checked')||document.querySelector('input[name="pkg"]'); }},
     {t:'Tick to agree', x:'Tick the box to say you\'re happy for Eric to watch your videos.', el:function(){ return $('consentBox').closest('label'); }, pt:function(){ return $('consentBox'); }},
     {t:'Book and pay', x:'Tap here to book and pay securely with Stripe (welcome code goes there). Then upload your video straight away, or any time within 5 days.', el:function(){ return $('send'); }, pt:function(){ return $('send'); }}
@@ -1220,7 +1235,7 @@ body.touring .sticky{transform:translateY(110%)!important;opacity:0!important;po
   if(UPMODE) TOUR=[
     {t:'Choose your video', x:'Tap Choose and pick the video from your phone. One take per piece, like the real exam.', el:function(){ var p=firstOpen(); return p?$('vp'+p.n):$('send'); }, pt:function(){ var p=firstOpen(); return p?($('vp'+p.n).querySelector('.go')||$('vp'+p.n)):$('send'); }},
     {t:'Score photos (optional)', x:'Have photos of the music? Tap Add so Eric can follow along. If not, tap Next.', el:function(){ var p=firstOpen(); return p?$('sp'+p.n):$('send'); }, pt:function(){ var p=firstOpen(); return p?($('sp'+p.n).querySelector('.go')||$('sp'+p.n)):$('send'); }},
-    {t:'Questions for Eric (optional)', x:'Anything you want Eric to look at or answer? Type it here. Would you like his feedback in Chinese? Tick 中文評語. If not, tap Next.', el:function(){ return $('msgField'); }, pt:function(){ return $('famMsg'); }},
+    {t:'Questions for Eric (optional)', x:'Anything you want Eric to look at or answer? Type it here. Would you like his feedback in Chinese? Tick 中文評語, then choose Cantonese or Mandarin. If not, tap Next.', el:function(){ return $('msgField'); }, pt:function(){ return $('famMsg'); }},
     {t:'Upload', x:'Tap the yellow button and keep this page open until it finishes. Not ready with every piece? Upload the rest later with the link in your email.', el:function(){ return $('send'); }, pt:function(){ return $('send'); }}
   ];
   function firstOpen(){ return pieces.filter(function(p){ return !p.el.hidden&&!p.done; })[0]; }
@@ -1316,6 +1331,7 @@ body.touring .sticky{transform:translateY(110%)!important;opacity:0!important;po
     if(!ageVal() && !(reg.email&&reg.student)){ openFields(true); showErr('Please tell us whether the student is under 18.'); $('ageField').scrollIntoView({block:'center'}); return document.querySelector('input[name="age"]').focus(); }
     if(!/^\S+@\S+\.\S+$/.test($('email').value)){ openFields(true); showErr('Check the email address.'); return $('email').focus(); }
     if(!$('editBtn').hidden) openFields(false);
+    if($('zhFb').checked&&!zhDialect()){ showErr('Please choose Cantonese or Mandarin for Eric’s spoken comments.'); var zp=$('zhPick'); zp.classList.remove('need'); void zp.offsetWidth; zp.classList.add('need'); zp.scrollIntoView({behavior:'smooth',block:'center'}); return; }
     if(BOOK) return bookNow();
     if(UPMODE&&!chosen().length){ showErr('Choose a video for at least one piece.'); var fo=firstOpen(); if(fo){ fo.el.scrollIntoView({block:'center'}); } return; }
     if(!chosen().length){ showErr('Add at least one piece: its name and its video.'); pieces[0].el.scrollIntoView({block:'center'}); return $('title1').focus(); }
@@ -1338,7 +1354,7 @@ body.touring .sticky{transform:translateY(110%)!important;opacity:0!important;po
     if(window.hideChat) window.hideChat(); if(tourI>=0) endTour();
     busy=true; stickyShow(); send.disabled=true; send.textContent='Uploading…'; $('prog').hidden=false;
     form.querySelectorAll('input,select').forEach(function(x){ x.disabled=true; });
-    var meta={message:$('famMsg').value.trim(),zh:$('zhFb').checked,rid:reg.rid,token:reg.token,due:reg.due,name:contactName(),email:$('email').value,student:$('student').value,grade:$('grade').value,board:$('board').value,consent:true,choice:choiceText(),
+    var meta={message:$('famMsg').value.trim(),zh:$('zhFb').checked,zhDialect:zhDialect(),rid:reg.rid,token:reg.token,due:reg.due,name:contactName(),email:$('email').value,student:$('student').value,grade:$('grade').value,board:$('board').value,consent:true,choice:choiceText(),
       pieces:chosen().map(function(p){ return {piece:p.n,title:$('title'+p.n).value.trim(),video:{filename:p.video.name,size:p.video.size},videos:p.videos.map(function(f){ return {filename:f.name,size:f.size}; }),scores:p.scores.map(function(f){ return {filename:f.name,size:f.size}; })}; })};
     (isLive?liveUpload(meta):fakeUpload()).then(finish).catch(function(x){
       if(x&&(x.code==='released'||x.code==='withdrawn')) return showGone(x.code);
@@ -1360,7 +1376,7 @@ body.touring .sticky{transform:translateY(110%)!important;opacity:0!important;po
     busy=true; stickyShow(); send.disabled=true; send.textContent='Booking…';
     var again=function(m){ busy=false; stickyShow(); send.disabled=false; updateCount(); showErr(m); };
     if(sandbox){ setTimeout(function(){ location.hash='paid&cs=cs_demo&sub=demo'; },600); return; }
-    var meta={message:$('famMsg').value.trim(),zh:$('zhFb').checked,name:contactName(),email:$('email').value,student:$('student').value,grade:$('grade').value,board:$('board').value,consent:true,later:true,choice:choiceText(),
+    var meta={message:$('famMsg').value.trim(),zh:$('zhFb').checked,zhDialect:zhDialect(),name:contactName(),email:$('email').value,student:$('student').value,grade:$('grade').value,board:$('board').value,consent:true,later:true,choice:choiceText(),
       pieces:named.map(function(p){ return {piece:p.n,title:$('title'+p.n).value.trim()}; })};
     api('/api/uploads/start',meta).then(function(sub){ subId=sub.id;
       return api('/api/pay',{id:sub.id}).then(function(j){
@@ -1493,7 +1509,7 @@ body.touring .sticky{transform:translateY(110%)!important;opacity:0!important;po
 
   /* ---------- upload later: load the booking from the private link ---------- */
   function applyBooking(b){
-    booking=b; window.__booking=b; if(b.message&&$('famMsg')&&!$('famMsg').value) $('famMsg').value=b.message; if(b.zh&&$('zhFb')){ $('zhFb').checked=true; $('zhRow').classList.add('on'); }
+    booking=b; window.__booking=b; if(b.message&&$('famMsg')&&!$('famMsg').value) $('famMsg').value=b.message; if(b.zh&&$('zhFb')){ $('zhFb').checked=true; $('zhRow').classList.add('on'); $('zhPick').hidden=false; var dr=document.querySelector('input[name="zhDialect"][value="'+(b.zhDialect||'')+'"]'); if(dr) dr.checked=true; }
     if(UPMODE&&$('heroLead')) $('heroLead').textContent='Your booking is saved. Choose the video for each piece below, and Eric will send his feedback '+fbWhen()+'.';
     reg.email=b.email; reg.student=b.student;
     ['name','email','student','grade','board'].forEach(function(k){ if(b[k]!=null) $(k).value=b[k]; });
@@ -1678,6 +1694,12 @@ body.touring .sticky{transform:translateY(110%)!important;opacity:0!important;po
 })();
 </script>
 <style>.xp-paused-note{margin:6px 0 0;padding:10px 12px;border:1.5px dashed #e0a458;border-radius:12px;font-size:.78rem;line-height:1.45;color:#7a4a12;background:#fff8ec}.xp-paused{font-style:normal;color:inherit;opacity:.85}</style>
-<script>(function(){ var c=document.getElementById('zhFb'), r=document.getElementById('zhRow'); if(c&&r) c.addEventListener('change',function(){ r.classList.toggle('on', c.checked); }); })();</script>
+<script>
+function zhDialect(){ var r=document.querySelector('input[name="zhDialect"]:checked'); return (document.getElementById('zhFb')||{}).checked&&r?r.value:''; }
+(function(){ var c=document.getElementById('zhFb'), r=document.getElementById('zhRow'), pk=document.getElementById('zhPick'); if(!c||!r||!pk) return;
+  c.addEventListener('change',function(){ r.classList.toggle('on', c.checked); pk.hidden=!c.checked; pk.classList.remove('need'); if(!c.checked) document.querySelectorAll('input[name="zhDialect"]').forEach(function(x){ x.checked=false; }); });
+  pk.addEventListener('change',function(){ pk.classList.remove('need'); });
+})();
+</script>
 </body>
 </html>
