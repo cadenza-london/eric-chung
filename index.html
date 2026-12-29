@@ -3375,6 +3375,8 @@
     return Promise.race([promise, new Promise(function(_, rej){ setTimeout(function(){ rej(new Error('timeout')); }, ms); })]);
   }
   async function subscribe(name, email, source) {
+    // straight into the Resend list (Formspree below stays as the backup and email alert)
+    fetch('https://cadenza-mailing-list.jessiemovement.workers.dev/subscribe', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name || '', email: email }) }).catch(function(){});
     const list = withTimeout(fetch('https://formspree.io/f/xpqydbyq', {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({ name: name || '', email: email, _subject: 'New Mailing List Signup — Cadenza London (' + source + ')' })
@@ -3698,7 +3700,7 @@
 
 </div>
 
-<script src="/js/xmas-gate.js?v=2"></script>
+<script src="/js/xmas-gate.js?v=3"></script>
 <script>
 (function(){
   var FIRST_END = Date.UTC(2026, 10, 30, 23, 59, 59); /* Sun 30 Nov 2026, 23:59:59 London (GMT) */

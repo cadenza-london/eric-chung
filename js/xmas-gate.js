@@ -71,6 +71,8 @@
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Please enter a valid email address.'; err.style.display = 'block'; inp.focus(); return; }
       if (f.querySelector('[name=_gotcha]').value) return;
       err.style.display = 'none'; go.disabled = true; go.textContent = 'Sending…';
+      // straight into the Resend list (Formspree below stays as the backup and email alert)
+      fetch('https://cadenza-mailing-list.jessiemovement.workers.dev/subscribe', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: '', email: email }) }).catch(function(){});
       timeout(fetch(LIST, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({ email: email, offer: 'Christmas sale XMAS2026', _subject: 'New Mailing List Signup — Cadenza London (Christmas sale · ' + (opts.source || 'website') + ')' }) }), 15000)
         .then(function (r) { if (!r.ok) throw new Error('list'); remember(email); showCode(el, true); })
