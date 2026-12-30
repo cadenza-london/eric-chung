@@ -17,109 +17,210 @@
 <meta property="og:description" content="Old book or new book? Dates, pop pieces by grade, filming rules and which books to buy.">
 <meta property="og:image" content="https://cadenza-london.com/digital-exam-ready/eric.jpg">
 <meta property="og:locale" content="en_GB">
-<meta name="theme-color" content="#2A0D14">
+<meta name="theme-color" content="#C9A84C">
 <script>try{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('guideLang');if(l==='zh'){document.documentElement.dataset.lang='zh';document.documentElement.lang='zh-Hant-HK';}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+HK:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--wine:#2A0D14;--red:#4A1722;--pale:#F6EDEB;--gold:#E7B45C;--rose:#E3C9CD;--font:Aptos,Inter,'Noto Sans HK','PingFang HK',system-ui,sans-serif}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--wine)}
-body{font:400 1.0625rem/1.6 var(--font);color:var(--wine);background:var(--pale);-webkit-tap-highlight-color:transparent}
-.zh{display:none}
-html[data-lang="zh"] .en{display:none}
-html[data-lang="zh"] span.zh{display:inline}
-html[data-lang="zh"] p.zh{display:block}
-html[data-lang="zh"] body{line-height:1.7}
-a{color:inherit;text-underline-offset:4px}
-img{display:block;max-width:100%}
-.wrap{max-width:1240px;margin:0 auto;padding-left:max(1.25rem,env(safe-area-inset-left));padding-right:max(1.25rem,env(safe-area-inset-right))}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}.dark :focus-visible,nav :focus-visible,footer :focus-visible{outline-color:var(--gold)}
-.dark,nav,footer{background:var(--wine);color:var(--pale)}
-nav{position:sticky;top:0;z-index:5}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:70px}
-.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;font-weight:600}
-.brand img{width:44px;height:44px}
-.acts{display:flex;align-items:center;gap:.6rem}
-.lang{min-height:44px;padding:0 .8rem;border:0;background:none;color:inherit;font:600 1rem var(--font);white-space:nowrap;cursor:pointer}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.3rem;border-radius:4px;border:2px solid var(--gold);background:var(--gold);color:var(--wine);font:600 1rem var(--font);text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .15s ease-out}
-.btn:active,.gb:active{transform:scale(.97)}
-.btn.line{background:transparent;color:var(--pale)}
-h1,h2,h3{font-family:var(--font);font-weight:700;letter-spacing:-.03em;text-wrap:balance}
-h1{font-size:clamp(2.85rem,7.6vw,5.9rem);line-height:1}
-h2{font-size:clamp(1.95rem,3.9vw,2.9rem);line-height:1.12}
-h3{font-size:clamp(1.45rem,2.4vw,1.75rem);line-height:1.15}
-html[data-lang="zh"] h1,html[data-lang="zh"] h2,html[data-lang="zh"] h3{line-height:1.2;letter-spacing:0}
-html[data-lang="zh"] h1{font-size:clamp(2.7rem,6.6vw,5.3rem)}
-section{padding:clamp(3rem,6.5vw,5rem) 0;scroll-margin-top:70px}
-.lead{font-size:clamp(1.1rem,1.7vw,1.3rem);line-height:1.5;max-width:38rem;margin-top:1.1rem}
-.fine{margin-top:1.3rem;max-width:44rem;font-size:1rem}.dark .fine,.dark .lead.soft{color:var(--rose)}
-/* stage */
-.stage{position:relative;padding:0;height:min(620px,86svh);min-height:540px;overflow:hidden;display:flex;align-items:flex-end}
-.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 50%}
-.stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:74%;background:linear-gradient(to top,var(--wine) 34%,rgba(42,13,20,0))}
-.stage .wrap{position:relative;z-index:1;width:100%;padding-bottom:1.6rem}
-@media (min-width:900px){
-.stage{height:min(720px,82svh)}
-.stage img{left:28%;width:72%;object-position:62% 45%}
-.stage::before{content:"";position:absolute;z-index:1;top:0;bottom:0;left:calc(28% - 2px);width:34%;background:linear-gradient(to right,var(--wine),rgba(42,13,20,0))}
-.stage::after{height:42%;background:linear-gradient(to top,var(--wine) 5%,rgba(42,13,20,0))}
-.stage .wrap{padding-bottom:3rem}.stage .lead{max-width:27rem}
-}
-/* programme */
-.prog{display:grid;grid-template-columns:.8fr 1.2fr;gap:5rem;align-items:start}
-.prog .lead{margin-bottom:1.1rem}
-.gbs{display:grid;grid-template-columns:repeat(9,auto);justify-content:start;gap:.1rem .25rem}
-.gb{min-height:48px;min-width:44px;padding:0 .4rem;border:0;border-bottom:3px solid transparent;background:none;color:var(--pale);font:600 1.15rem var(--font);cursor:pointer;transition:transform .15s ease-out}
-.gb[aria-pressed="true"]{color:var(--gold);border-color:var(--gold)}
-@media (hover:hover){.gb:hover{color:var(--gold)}.lang:hover{text-decoration:underline}}
-.pick{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.2rem 1.5rem}
-.all{min-height:44px;border:0;background:none;color:inherit;font:600 1rem var(--font);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-.songs{list-style:none}
-.songs li{padding:1.05rem 0}
-.t1{display:flex;align-items:baseline;gap:.75rem}
-.t1 b{font-weight:600;font-size:clamp(1.35rem,2.4vw,1.85rem);line-height:1.2}
-.t1 i{flex:1;min-width:1.2rem;border-bottom:2px dotted #A9737F;transform:translateY(-5px)}
-.t1 .r{font-weight:600;font-size:clamp(1.2rem,1.9vw,1.5rem);color:var(--gold)}
-.t2{color:var(--rose);font-size:1rem;line-height:1.5;margin-top:.15rem}
-.t2 .g{display:none}.songs.every .g{display:inline;color:var(--gold);font-weight:600}
-/* sections */
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3rem;margin-top:1.8rem}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem 3.5rem;margin-top:1.4rem}
-.three b,.two b,.film b,.books b{font-weight:700}.three b,.two b,.books b{color:var(--red)}
-.tl{margin-top:1.6rem;max-width:56rem}
-.bar{background:#fff;margin:.3rem 0 1.1rem}
-.bar div{padding:.7rem 1rem;font-weight:700;white-space:nowrap;font-size:clamp(.85rem,3.4vw,1.0625rem)}
-.bar.old div{width:50%;background:var(--red);color:var(--pale)}.bar.new div{background:var(--gold)}
-html[data-lang="zh"] .bar div{font-size:clamp(.8rem,3.2vw,1.0625rem)}
-.yrs{display:grid;grid-template-columns:1fr 1fr;font-weight:700;margin-top:-.7rem}
-.film{display:grid;grid-template-columns:1.15fr .85fr;gap:4rem;margin-top:1.8rem;align-items:start}
-.film li{margin:0 0 1.2rem 1.3rem;padding-left:.4rem}.film li::marker{font-weight:700;color:var(--gold)}
-.times{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:lining-nums tabular-nums}
-.times th,.times td{padding:.45rem .8rem .45rem 0;border-bottom:1px solid #6B3743;font-weight:400;vertical-align:bottom}
-.times thead th{font-weight:700;border-color:var(--gold);line-height:1.2}.times tbody th{font-weight:600;white-space:nowrap}
-.books{margin-top:1.2rem;max-width:56rem;list-style:none}.books li{padding:1.1rem 0;border-top:1px solid #C9A7AD}
-#faq{padding-top:0}
-details{border-top:1px solid #C9A7AD;max-width:56rem}
-.faq{margin-top:1.4rem}
-summary{list-style:none;cursor:pointer;padding:1rem 2.5rem 1rem 0;position:relative;font-weight:600;font-size:1.15rem;line-height:1.4}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:.3rem;top:.6rem;font:400 2rem var(--font);color:var(--red);transition:transform .2s ease-out}
-details[open] summary::after{transform:rotate(45deg)}
-details p{padding:0 2.5rem 1.3rem 0;max-width:44rem}
-.cta .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:4rem;align-items:center}
-.cta img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 62%}
-.row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
-.src ul{margin:.8rem 0 0 1.2rem}.src li{padding:.25rem 0}
-footer{border-top:1px solid #6B3743;padding:2rem 0 calc(2rem + env(safe-area-inset-bottom));font-size:1rem}
-footer .wrap{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem}footer a{display:inline-flex;align-items:center;min-height:44px}
-footer p{flex-basis:100%}
-@media (max-width:899px){.film,.cta .wrap,.prog{grid-template-columns:minmax(0,1fr);gap:2rem}.three{grid-template-columns:minmax(0,1fr);gap:1.3rem}}
-@media (max-width:640px){nav .wrap{padding-left:.9rem;padding-right:.9rem}.brand{gap:.5rem;font-size:.85rem;line-height:1.2}.brand span{white-space:nowrap}.brand .l2{display:block}.acts{gap:.3rem}.lang{padding:0 .4rem;min-width:44px;font-size:.95rem}.acts .btn{font-size:.85rem;padding:0 .65rem;min-height:44px}.two{grid-template-columns:minmax(0,1fr);gap:1.3rem}.gbs{grid-template-columns:repeat(5,minmax(0,1fr));justify-content:stretch}}
-@media (max-width:374px){.acts .btn{display:none}h1{font-size:2.6rem}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-@media print{nav,.stage img,.stage::before,.stage::after,.gbs,.all,.cta,footer{display:none!important}.stage{height:auto;min-height:0}*{color:#000!important}.dark,body,html{background:#fff!important}section{padding:.7rem 0}body{font-size:11pt}h1{font-size:28pt}h2{font-size:18pt}.prog{display:block}.songs li{padding:.25rem 0}.songs li[hidden]{display:block!important}.songs .g{display:inline!important}.t1 b,.t1 .r{font-size:13pt}li,details{break-inside:avoid}.bar div{print-color-adjust:exact;-webkit-print-color-adjust:exact}.bar.old div{color:#fff!important}}
+  :root {
+    --gold: #C9A84C; --gold-dark: #A88A35; --gold-light: #E8D5A3; --gold-pale: #F7F0E0;
+    --white: #FFFFFF; --charcoal: #1C1C1C; --mid: #5A5047; --soft: #8C7B6E;
+    --line: rgba(201,168,76,0.25);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { font-family: 'Jost', sans-serif; font-weight: 300; background: var(--white); color: var(--charcoal); line-height: 1.7; overflow-x: hidden; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+  .serif { font-family: 'Cormorant Garamond', serif; }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(201,168,76,0.18); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; }
+  .brand img { width: 38px; height: 38px; border-radius: 50%; }
+  .brand span { font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500; color: var(--mid); }
+  .nav-links { display: flex; align-items: center; gap: 1.6rem; }
+  .nav-links a.txt { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; color: var(--mid); }
+  .nav-links a.txt:hover { color: var(--gold-dark); }
+
+  /* buttons */
+  .btn { display: inline-block; font-family: 'Jost', sans-serif; font-weight: 500; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; padding: 1rem 2.1rem; transition: background .2s, color .2s, transform .15s; text-align: center; }
+  .btn:active { transform: scale(0.98); }
+  .btn-gold { background: var(--gold); color: var(--white); }
+  .btn-gold:hover { background: var(--gold-dark); }
+  .btn-line { border: 1px solid var(--gold); color: var(--gold-dark); }
+  .btn-line:hover { background: var(--gold-pale); }
+  .btn-sm { padding: 0.7rem 1.2rem; font-size: 0.62rem; }
+
+  /* labels and titles */
+  .label { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-dark); font-weight: 500; margin-bottom: 0.9rem; }
+  h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 300; line-height: 1.12; color: var(--charcoal); }
+  h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); }
+  h1 em, h2 em { font-style: italic; color: var(--gold); }
+  h2 { font-size: clamp(2rem, 4vw, 3rem); }
+  h3 { font-size: 1.45rem; font-weight: 400; }
+  section { padding: 5rem 0; }
+  .intro { max-width: 640px; color: var(--mid); margin-top: 1rem; font-size: 1.02rem; }
+
+  /* hero */
+  .hero { padding: 3.5rem 0 4.5rem; background: linear-gradient(180deg, var(--gold-pale) 0%, var(--white) 100%); }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3.5rem; align-items: center; }
+  .hero .lead { font-size: 1.08rem; color: var(--mid); margin: 1.4rem 0 1.6rem; max-width: 540px; }
+  .divider { width: 56px; height: 1px; background: var(--gold); margin-top: 1.4rem; }
+  .price-line { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; margin-bottom: 1.6rem; }
+  .price-line strong { font-weight: 500; color: var(--gold-dark); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+  .trust { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin-top: 2rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+  .trust div { font-size: 0.82rem; color: var(--mid); }
+  .trust b { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 500; color: var(--gold-dark); line-height: 1.1; }
+  .portrait { position: relative; }
+  .portrait img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+  .portrait::before { content: ""; position: absolute; inset: 14px -14px -14px 14px; border: 1px solid var(--gold); z-index: -1; }
+  .portrait figcaption { font-size: 0.75rem; color: var(--soft); margin-top: 1.4rem; letter-spacing: 0.04em; }
+
+  /* cards */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2.8rem; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-top: 2.8rem; }
+  .card { border: 1px solid var(--line); padding: 2rem 1.7rem; background: var(--white); }
+  .card .ico { font-size: 1.4rem; margin-bottom: 0.9rem; }
+  .card h3 { margin-bottom: 0.55rem; }
+  .card p, .card li { color: var(--mid); font-size: 0.95rem; }
+  .card ul { list-style: none; margin-top: 0.4rem; }
+  .card li { padding-left: 1.1rem; position: relative; margin-top: 0.35rem; }
+  .card li::before { content: "✦"; position: absolute; left: 0; top: 0.1rem; color: var(--gold); font-size: 0.6rem; }
+
+  .band { background: var(--gold-pale); }
+  .subjects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2.8rem; }
+  .subject { display: flex; flex-direction: column; }
+  .subject .from { margin-top: auto; padding-top: 1rem; font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--charcoal); }
+  .subject .from strong { font-weight: 500; color: var(--gold-dark); }
+  .subject .from a { font-family: 'Jost', sans-serif; font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-dark); text-decoration: none; font-weight: 500; }
+
+  /* steps */
+  .steps { counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2.8rem; }
+  .step { background: var(--white); padding: 2rem 1.7rem; border-top: 2px solid var(--gold); }
+  .step::before { counter-increment: s; content: "0" counter(s); font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; color: var(--gold); display: block; line-height: 1; margin-bottom: 0.8rem; }
+  .step p { color: var(--mid); font-size: 0.95rem; margin-top: 0.45rem; }
+  .setup { margin-top: 1.25rem; background: var(--white); padding: 1.6rem 1.7rem; border-left: 2px solid var(--gold); }
+  .setup h3 { font-size: 1.25rem; margin-bottom: 0.4rem; }
+  .setup ul { list-style: none; color: var(--mid); font-size: 0.95rem; }
+  .setup li { margin-top: 0.35rem; padding-left: 1.1rem; position: relative; }
+  .setup li::before { content: "✦"; position: absolute; left: 0; top: 0.1rem; color: var(--gold); font-size: 0.6rem; }
+
+  /* levels */
+  .levels { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1.6rem; }
+  .levels span { border: 1px solid var(--line); padding: 0.45rem 0.95rem; font-size: 0.82rem; color: var(--mid); background: var(--white); }
+
+  /* extras */
+  .extra { display: flex; flex-direction: column; text-decoration: none; transition: border-color .2s, transform .2s; }
+  .extra:hover { border-color: var(--gold); transform: translateY(-2px); }
+  .extra .tag { align-self: flex-start; font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; background: var(--gold-pale); color: var(--gold-dark); padding: 0.3rem 0.6rem; margin-bottom: 0.9rem; font-weight: 500; }
+  .extra .go { margin-top: auto; padding-top: 1rem; font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-dark); font-weight: 500; }
+
+  /* faq */
+  .faq { margin-top: 2.4rem; max-width: 820px; }
+  details { border-bottom: 1px solid var(--line); }
+  details:first-child { border-top: 1px solid var(--line); }
+  summary { list-style: none; cursor: pointer; padding: 1.25rem 2.2rem 1.25rem 0; position: relative; font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 500; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 0.2rem; top: 1.05rem; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 1.5rem; color: var(--gold); transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { padding: 0 0 1.3rem; color: var(--mid); max-width: 720px; }
+  details a { color: var(--gold-dark); }
+
+  /* cta */
+  .cta { text-align: center; background: var(--gold-pale); }
+  .cta .intro { margin: 1rem auto 2rem; }
+  .cta .btn-row { justify-content: center; }
+
+  footer { padding: 3rem 0; border-top: 1px solid var(--line); font-size: 0.88rem; color: var(--mid); }
+  footer .wrap { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 2rem; }
+  footer h4 { font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold-dark); font-weight: 500; margin-bottom: 0.7rem; }
+  footer a { text-decoration: none; display: block; margin-top: 0.3rem; }
+  footer a:hover { color: var(--gold-dark); }
+  .copy { grid-column: 1 / -1; font-size: 0.75rem; color: var(--soft); padding-top: 1.4rem; border-top: 1px solid var(--line); }
+
+  .sticky-cta { display: none; }
+
+  @media (max-width: 860px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 2.4rem; }
+    .portrait { max-width: 420px; margin-right: 14px; }
+    .grid-3, .steps, .subjects { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: 1fr; }
+    footer .wrap { grid-template-columns: 1fr; }
+    section { padding: 3.75rem 0; }
+  }
+  @media (max-width: 600px) {
+    .nav-links a.txt { display: none; }
+    .btn-row .btn { flex: 1 1 100%; }
+    .sticky-cta { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; gap: 0.6rem; padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); }
+    .sticky-cta .btn { flex: 1; padding: 0.95rem 0.5rem; }
+    body { padding-bottom: 76px; }
+  }
+
+  /* exam guide additions: everything above is the shared page style */
+  .zh { display: none; }
+  html[data-lang="zh"] .en { display: none; }
+  html[data-lang="zh"] span.zh { display: inline; }
+  html[data-lang="zh"] p.zh { display: block; }
+  html[data-lang="zh"] h1 em, html[data-lang="zh"] h2 em { font-style: normal; }
+  html[data-lang="zh"] h1, html[data-lang="zh"] h2, html[data-lang="zh"] h3 { line-height: 1.3; }
+  section { scroll-margin-top: 64px; }
+  .brand span { line-height: 1.5; }
+  .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.9rem; }
+  .hero-top .label { margin: 0; }
+  .lang { flex: none; min-height: 44px; padding: 0 1.1rem; border: 1px solid var(--gold); background: var(--white); color: var(--gold-dark); font: 500 0.9rem 'Jost', sans-serif; cursor: pointer; }
+  .lang:hover { background: var(--gold-pale); }
+  .levels.jump { margin: 0 0 1.6rem; }
+  .levels.jump a, .chip { display: inline-flex; align-items: center; min-height: 44px; border: 1px solid var(--line); padding: 0 1rem; font: 400 0.92rem 'Jost', sans-serif; color: var(--mid); background: var(--white); text-decoration: none; cursor: pointer; }
+  .levels.jump a:hover, .chip:hover { border-color: var(--gold); }
+  .levels.jump span { border: 0; padding: 0; background: none; font-size: inherit; color: inherit; }
+  .src h3 { margin-bottom: 0.8rem; } .src ul { padding-left: 1.2rem; } .src li { padding: 0.3rem 0; } .src p { margin-top: 1rem; max-width: 760px; font-size: 0.92rem; color: var(--mid); }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.55rem; margin: 1.8rem 0 0.8rem; }
+  .chip[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--charcoal); font-weight: 500; }
+  .only { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; color: var(--mid); cursor: pointer; }
+  .only input { width: 20px; height: 20px; accent-color: var(--gold-dark); }
+  .tl { margin-top: 2.2rem; max-width: 860px; color: var(--mid); }
+  .tl .bar { background: var(--gold-pale); margin: 0.35rem 0 1.2rem; }
+  .tl .bar div { padding: 0.8rem 1rem; font-weight: 500; white-space: nowrap; font-size: clamp(0.82rem, 3.5vw, 1rem); }
+  .tl .old div { width: 50%; background: var(--charcoal); color: var(--white); }
+  .tl .new div { background: var(--gold); color: var(--charcoal); }
+  .tl .yrs { display: grid; grid-template-columns: 1fr 1fr; margin-top: -0.8rem; }
+  .fine { font-size: 0.92rem; color: var(--mid); margin-top: 1.4rem; max-width: 760px; }
+  .fine a, .src a, .card p a { color: var(--gold-dark); }
+  .songs, .times { width: 100%; border-collapse: collapse; text-align: left; margin-top: 0.8rem; }
+  .songs th, .songs td, .times th, .times td { padding: 0.85rem 1rem 0.85rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .songs thead th, .times thead th { font-weight: 500; border-color: var(--gold); line-height: 1.35; }
+  .songs .g { white-space: nowrap; color: var(--mid); }
+  .songs .r { color: var(--gold-dark); font-weight: 500; }
+  .songs b { display: block; font: 500 1.45rem/1.2 'Cormorant Garamond', serif; }
+  .songs small { font-size: 0.92rem; color: var(--mid); }
+  .songs .b { color: var(--mid); }
+  mark { background: var(--gold-pale); color: var(--charcoal); font-weight: 400; padding: 0.15rem 0.5rem; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .film { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 1.25rem; margin-top: 2.8rem; align-items: start; }
+  .film .card { padding: 2rem 1.7rem; }
+  .film ol { list-style: none; counter-reset: f; }
+  .film .card li { counter-increment: f; padding: 0 0 0 3rem; margin: 0 0 1.3rem; }
+  .film .card li::before { content: "0" counter(f); top: 0; font: 400 1.7rem/1 'Cormorant Garamond', serif; color: var(--gold); }
+  .film li b { font: 500 1.3rem/1.2 'Cormorant Garamond', serif; color: var(--charcoal); }
+  .times { margin: 0; } .times td, .times th { padding: 0.5rem 0.7rem 0.5rem 0; } .times tbody th { font-weight: 400; white-space: nowrap; }
+  :focus-visible { outline: 2px solid var(--charcoal); outline-offset: 2px; }
+  @media (max-width: 860px) { .film { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 600px) {
+    .brand span { font-size: 0.6rem; letter-spacing: 0.16em; } .brand .l2 { display: block; }
+    nav .btn-sm { padding: 0.95rem 1rem; white-space: nowrap; } nav .brand { gap: 0.5rem; }
+    .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+    .songs thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .songs, .songs tbody { display: block; }
+    .songs tr { display: grid; grid-template-columns: 4.4rem minmax(0, 1fr); gap: 0 0.8rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+    .songs tr[hidden] { display: none; }
+    .songs td { border: 0; padding: 0; } .songs .g { grid-area: 1/1; } .songs .r { grid-area: 2/1; } .songs .s { grid-area: 1/2; } .songs .b { grid-area: 2/2; margin-top: 0.25rem; }
+  }
+  @media (max-width: 350px) { .brand span { letter-spacing: 0.08em; } nav .btn-sm { padding: 0.95rem 0.7rem; letter-spacing: 0.1em; } }
+  @media print { nav, .jump, .lang, .chips, .only, .cta, .btn-row, .portrait, .sticky-cta, footer { display: none !important; } section { padding: 0.8rem 0; } .songs tr[hidden] { display: table-row !important; } tr, li { break-inside: avoid; } }
 </style>
 <script type="application/ld+json">
 {
@@ -215,159 +316,241 @@ footer p{flex-basis:100%}
 </script>
 </head>
 <body>
-<nav><div class="wrap">
-  <a class="brand" href="/" aria-label="Cadenza London Music Academy home"><img src="/images/brand/logo-circle.png" alt="" width="44" height="44"><span>Cadenza London <span class="l2">Music Academy</span></span></a>
-  <div class="acts"><button type="button" class="lang" id="lang"><span class="en">中文</span><span class="zh" lang="zh-Hant-HK">EN</span></button><a class="btn" href="/digital-exam-ready/upload.html?mode=coaching">Video Feedback</a></div>
-</div></nav>
-<main>
-<section class="stage dark">
-  <img src="/images/hero/eric-christmas-concert-1600.jpg" srcset="/images/hero/eric-christmas-concert-800.jpg 800w, /images/hero/eric-christmas-concert-1600.jpg 1600w" sizes="(max-width:899px) 240vw, 90vw" alt="Eric Chung at the grand piano on stage" width="1600" height="1067" fetchpriority="high">
+<nav>
   <div class="wrap">
-    <h1><span class="en">The exam<br>programme</span><span class="zh" lang="zh-Hant-HK">鋼琴考試<br>場刊</span></h1>
-    <p class="en lead">ABRSM Piano 2027 &amp; 2028, set out for teachers like a concert programme.</p><p class="zh lead" lang="zh-Hant-HK">ABRSM 鋼琴 2027 及 2028，像音樂會場刊一樣，為老師整理好。</p>
+    <a class="brand" href="/" aria-label="Cadenza London Music Academy home">
+      <img src="/images/brand/logo-circle.png" alt="Cadenza London Music Academy logo" width="38" height="38">
+      <span>Cadenza London <span class="l2">Music Academy</span></span>
+    </a>
+    <div class="nav-links">
+      <a class="txt" href="#dates"><span class="en">Dates</span><span class="zh" lang="zh-Hant-HK">日期</span></a>
+      <a class="txt" href="#songs"><span class="en">Songs</span><span class="zh" lang="zh-Hant-HK">曲目</span></a>
+      <a class="txt" href="#faq"><span class="en">FAQ</span><span class="zh" lang="zh-Hant-HK">常見問題</span></a>
+      <a class="txt" href="/"><span class="en">Official website</span><span class="zh" lang="zh-Hant-HK">官方網站</span></a>
+      <a class="btn btn-gold btn-sm" href="/booking/"><span class="en">Book a trial</span><span class="zh" lang="zh-Hant-HK">預約試堂</span></a>
+    </div>
+  </div>
+</nav>
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="hero-top"><p class="label">Cadenza London Music Academy · <span class="en">Exam Guide</span><span class="zh" lang="zh-Hant-HK">考試指南</span></p><button type="button" class="lang" id="lang"><span class="en">中文版</span><span class="zh" lang="zh-Hant-HK">English</span></button></div>
+      <h1><span class="en">ABRSM Piano Exam Guide <em>2027 &amp; 2028</em></span><span class="zh" lang="zh-Hant-HK">ABRSM 鋼琴考試指南 <em>2027 及 2028</em></span></h1>
+      <div class="divider"></div>
+      <p class="en lead">New book or old book? Which pop songs count? What are the filming rules? A quick reference for piano teachers and parents, checked against ABRSM’s own syllabus.</p><p class="zh lead" lang="zh-Hant-HK">新書定舊書？哪些流行曲可以考？錄影考試有甚麼規則？為鋼琴老師和家長整理的參考，並按 ABRSM 官方大綱核對。</p>
+      <div class="levels jump"><a href="#dates"><span class="en">Which syllabus</span><span class="zh" lang="zh-Hant-HK">用哪一版</span></a><a href="#songs"><span class="en">Pop and film pieces</span><span class="zh" lang="zh-Hant-HK">流行及電影曲目</span></a><a href="#filming"><span class="en">Filming rules</span><span class="zh" lang="zh-Hant-HK">錄影考試規則</span></a><a href="#books"><span class="en">Which book to buy</span><span class="zh" lang="zh-Hant-HK">應該買哪本</span></a></div>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="/booking/"><span class="en">Book a trial lesson</span><span class="zh" lang="zh-Hant-HK">預約試堂</span></a>
+        <a class="btn btn-line" href="/consultation/"><span class="en">Free 20-min consultation</span><span class="zh" lang="zh-Hant-HK">免費 20 分鐘諮詢</span></a>
+      </div>
+      <div class="trust">
+        <div><b>100%</b><span class="en">passing rate</span><span class="zh" lang="zh-Hant-HK">及格率</span></div>
+        <div><b>200+</b><span class="en">students with Merit or Distinction</span><span class="zh" lang="zh-Hant-HK">學生獲 Merit 或 Distinction</span></div>
+        <div><b>16+</b><span class="en">years teaching</span><span class="zh" lang="zh-Hant-HK">年教學經驗</span></div>
+      </div>
+    </div>
+    <figure class="portrait">
+      <img src="/images/christmas-2025/eric-at-the-piano-800.jpg" srcset="/images/christmas-2025/eric-at-the-piano-800.jpg 800w, /images/christmas-2025/eric-at-the-piano-1600.jpg 1600w" sizes="(max-width: 860px) 90vw, 420px" alt="Eric Chung, online piano and violin teacher at Cadenza London Music Academy, playing the piano" width="800" height="533" fetchpriority="high">
+      <figcaption>Eric at the Cadenza London 2025 student Christmas concert</figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="dark" id="songs" style="padding-top:clamp(1.5rem,4vw,3.5rem)"><div class="wrap prog">
-  <div>
-    <h2><span class="en">Pop and film pieces</span><span class="zh" lang="zh-Hant-HK">流行及電影曲目</span></h2>
-    <p class="en lead soft">Choose a grade. The code is the ABRSM list and number, so C3 is List C, number 3.</p><p class="zh lead soft" lang="zh-Hant-HK">選一個級別。編號是 ABRSM 的組別及次序，例如 C3 即 C 組第 3 首。</p>
-    <div class="gbs" role="group" aria-label="Choose a grade"><button type="button" class="gb" data-f="0" aria-pressed="false" aria-label="Initial Grade">Initial</button><button type="button" class="gb" data-f="1" aria-pressed="false" aria-label="Grade 1">1</button><button type="button" class="gb" data-f="2" aria-pressed="false" aria-label="Grade 2">2</button><button type="button" class="gb" data-f="3" aria-pressed="false" aria-label="Grade 3">3</button><button type="button" class="gb" data-f="4" aria-pressed="false" aria-label="Grade 4">4</button><button type="button" class="gb" data-f="5" aria-pressed="false" aria-label="Grade 5">5</button><button type="button" class="gb" data-f="6" aria-pressed="false" aria-label="Grade 6">6</button><button type="button" class="gb" data-f="7" aria-pressed="false" aria-label="Grade 7">7</button><button type="button" class="gb" data-f="8" aria-pressed="false" aria-label="Grade 8">8</button></div>
-    <p class="en fine">A selection, not the full syllabus. Students choose from Lists A, B and C. ABRSM credits the songwriters; we show the artist or film most students know.</p><p class="zh fine" lang="zh-Hant-HK">這是精選曲目，並非完整大綱。考生須從 A、B、C 三組選曲。ABRSM 曲目表寫的是作曲人，這裏寫的是較多人認識的歌手或電影。</p>
+<section id="dates">
+  <div class="wrap">
+    <p class="label"><span class="en">Which syllabus</span><span class="zh" lang="zh-Hant-HK">用哪一版</span></p>
+    <h2><span class="en">In 2027, you can use <em>either one</em></span><span class="zh" lang="zh-Hant-HK">2027 年內，<em>新舊兩版都可以考</em></span></h2>
+    <div class="tl">
+      <span class="en">Old: 2025 &amp; 2026 syllabus</span><span class="zh" lang="zh-Hant-HK">舊版：2025 及 2026 大綱</span>
+      <div class="bar old"><div><span class="en">Until 31 Dec 2027</span><span class="zh" lang="zh-Hant-HK">至 2027 年 12 月 31 日</span></div></div>
+      <span class="en">New: 2027 &amp; 2028 syllabus</span><span class="zh" lang="zh-Hant-HK">新版：2027 及 2028 大綱</span>
+      <div class="bar new"><div><span class="en">1 Jan 2027 to 31 Dec 2028</span><span class="zh" lang="zh-Hant-HK">2027 年 1 月 1 日至 2028 年 12 月 31 日</span></div></div>
+      <div class="yrs"><span>2027</span><span>2028</span></div>
+    </div>
+    <div class="grid-3">
+      <div class="card"><h3><span class="en">Exam in 2027</span><span class="zh" lang="zh-Hant-HK">2027 年考試</span></h3><p class="en">Either syllabus works. Already learning the old pieces? Stay with them.</p><p class="zh" lang="zh-Hant-HK">新舊兩版都可以。已經開始練舊版，繼續練就可以。</p></div>
+      <div class="card"><h3><span class="en">Exam in 2028</span><span class="zh" lang="zh-Hant-HK">2028 年考試</span></h3><p class="en">New syllabus only. For a new grade, we suggest starting with it now.</p><p class="zh" lang="zh-Hant-HK">只可以用新版。現在才開始新級別，我們建議直接選新版。</p></div>
+      <div class="card"><h3><span class="en">Mixing the two</span><span class="zh" lang="zh-Hant-HK">可以混合嗎？</span></h3><p class="en">Not allowed. All the pieces in one exam must come from the same syllabus.</p><p class="zh" lang="zh-Hant-HK">不可以。同一次考試的所有曲目，必須來自同一版大綱。</p></div>
+    </div>
+    
+    <p class="fine"><span class="en">Sending a video near the end of 2027? Check the exact cut-off for Performance Grades on</span><span class="zh" lang="zh-Hant-HK">打算 2027 年底才提交錄影考試？請先查看 ABRSM 的確實截止安排：</span> <a href="https://www.abrsm.org/overlap" target="_blank" rel="noopener">abrsm.org/overlap</a></p>
   </div>
-  <div>
-    <div class="pick"><h3 id="gh" aria-live="polite"><span class="en">All 24 pieces</span><span class="zh" lang="zh-Hant-HK">全部 24 首</span></h3><button type="button" class="all" id="all" aria-pressed="true"><span class="en">Show all 24 pieces</span><span class="zh" lang="zh-Hant-HK">顯示全部 24 首</span></button></div>
-    <ul class="songs every" id="songs-table">
-<li data-g="0"><div class="t1"><b>Day One</b><i aria-hidden="true"></i><span class="r">C3</span></div><div class="t2"><span class="g">Initial. </span>Interstellar. <span class="en">In the exam book: </span><span class="zh" lang="zh-Hant-HK">在考試書內：</span>Piano Exam Pieces 2027 &amp; 2028</div></li>
-<li data-g="0"><div class="t1"><b>Clocks</b><i aria-hidden="true"></i><span class="r">A4</span></div><div class="t2"><span class="g">Initial. </span>Coldplay. Pop Performer! Piano, Grades Initial–3 (ABRSM)</div></li>
-<li data-g="0"><div class="t1"><b>Shotgun</b><i aria-hidden="true"></i><span class="r">C4</span></div><div class="t2"><span class="g">Initial. </span>George Ezra. Pop Performer! Piano, Grades Initial–3 (ABRSM)</div></li>
-<li data-g="1"><div class="t1"><b>What Was I Made For?</b><i aria-hidden="true"></i><span class="r">B2</span></div><div class="t2"><span class="g"><span class="en">Grade 1</span><span class="zh" lang="zh-Hant-HK">第 1 級</span>. </span>Billie Eilish, Barbie. <span class="en">In the exam book: </span><span class="zh" lang="zh-Hant-HK">在考試書內：</span>Piano Exam Pieces 2027 &amp; 2028</div></li>
-<li data-g="1"><div class="t1"><b>Let It Go</b><i aria-hidden="true"></i><span class="r">C4</span></div><div class="t2"><span class="g"><span class="en">Grade 1</span><span class="zh" lang="zh-Hant-HK">第 1 級</span>. </span>Frozen. Pop Performer! Piano, Grades Initial–3 (ABRSM)</div></li>
-<li data-g="1"><div class="t1"><b>Imagine</b><i aria-hidden="true"></i><span class="r">B10</span></div><div class="t2"><span class="g"><span class="en">Grade 1</span><span class="zh" lang="zh-Hant-HK">第 1 級</span>. </span>John Lennon. Pop Performer! Piano, Grades Initial–3 (ABRSM)</div></li>
-<li data-g="2"><div class="t1"><b>Hedwig’s Theme</b><i aria-hidden="true"></i><span class="r">B16</span></div><div class="t2"><span class="g"><span class="en">Grade 2</span><span class="zh" lang="zh-Hant-HK">第 2 級</span>. </span>Harry Potter. The Essential Film Collection – Piano Solo (Faber)</div></li>
-<li data-g="2"><div class="t1"><b>The Joker and the Queen</b><i aria-hidden="true"></i><span class="r">B6</span></div><div class="t2"><span class="g"><span class="en">Grade 2</span><span class="zh" lang="zh-Hant-HK">第 2 級</span>. </span>Ed Sheeran. Pop Performer! Piano, Grades Initial–3 (ABRSM)</div></li>
-<li data-g="2"><div class="t1"><b>Make You Feel My Love</b><i aria-hidden="true"></i><span class="r">B5</span></div><div class="t2"><span class="g"><span class="en">Grade 2</span><span class="zh" lang="zh-Hant-HK">第 2 級</span>. </span>Bob Dylan. Pop Performer! Piano, Grades Initial–3 (ABRSM)</div></li>
-<li data-g="3"><div class="t1"><b>Enchanted</b><i aria-hidden="true"></i><span class="r">B2</span></div><div class="t2"><span class="g"><span class="en">Grade 3</span><span class="zh" lang="zh-Hant-HK">第 3 級</span>. </span>Taylor Swift. <span class="en">In the exam book: </span><span class="zh" lang="zh-Hant-HK">在考試書內：</span>Piano Exam Pieces 2027 &amp; 2028</div></li>
-<li data-g="3"><div class="t1"><b>No Time to Die</b><i aria-hidden="true"></i><span class="r">C13</span></div><div class="t2"><span class="g"><span class="en">Grade 3</span><span class="zh" lang="zh-Hant-HK">第 3 級</span>. </span>Billie Eilish. Pop Performer! Piano, Grades Initial–3 (ABRSM)</div></li>
-<li data-g="3"><div class="t1"><b>Moon River</b><i aria-hidden="true"></i><span class="r">C12</span></div><div class="t2"><span class="g"><span class="en">Grade 3</span><span class="zh" lang="zh-Hant-HK">第 3 級</span>. </span>Breakfast at Tiffany’s. A Dozen a Day Songbook, Book 2 (Willis)</div></li>
-<li data-g="4"><div class="t1"><b>Dancing Queen</b><i aria-hidden="true"></i><span class="r">C4</span></div><div class="t2"><span class="g"><span class="en">Grade 4</span><span class="zh" lang="zh-Hant-HK">第 4 級</span>. </span>ABBA. Pop Performer! Piano, Grades 4–5 (ABRSM)</div></li>
-<li data-g="4"><div class="t1"><b>Easy on Me</b><i aria-hidden="true"></i><span class="r">B4</span></div><div class="t2"><span class="g"><span class="en">Grade 4</span><span class="zh" lang="zh-Hant-HK">第 4 級</span>. </span>Adele. Pop Performer! Piano, Grades 4–5 (ABRSM)</div></li>
-<li data-g="4"><div class="t1"><b>Star Wars (Main Theme)</b><i aria-hidden="true"></i><span class="r">C16</span></div><div class="t2"><span class="g"><span class="en">Grade 4</span><span class="zh" lang="zh-Hant-HK">第 4 級</span>. </span>John Williams. Simply Film, Piano Grades 4–5 (Faber)</div></li>
-<li data-g="4"><div class="t1"><b>A Town with an Ocean View</b><i aria-hidden="true"></i><span class="r">A14</span></div><div class="t2"><span class="g"><span class="en">Grade 4</span><span class="zh" lang="zh-Hant-HK">第 4 級</span>. </span>Kiki’s Delivery Service. Studio Ghibli Best Hits – Intermediate Level (Yamaha)</div></li>
-<li data-g="5"><div class="t1"><b>Popular</b><i aria-hidden="true"></i><span class="r">C1</span></div><div class="t2"><span class="g"><span class="en">Grade 5</span><span class="zh" lang="zh-Hant-HK">第 5 級</span>. </span>Wicked. <span class="en">In the exam book: </span><span class="zh" lang="zh-Hant-HK">在考試書內：</span>Piano Exam Pieces 2027 &amp; 2028</div></li>
-<li data-g="5"><div class="t1"><b>If I Ain’t Got You</b><i aria-hidden="true"></i><span class="r">C8</span></div><div class="t2"><span class="g"><span class="en">Grade 5</span><span class="zh" lang="zh-Hant-HK">第 5 級</span>. </span>Alicia Keys. Pop Performer! Piano, Grades 4–5 (ABRSM)</div></li>
-<li data-g="5"><div class="t1"><b>King of Anything</b><i aria-hidden="true"></i><span class="r">C7</span></div><div class="t2"><span class="g"><span class="en">Grade 5</span><span class="zh" lang="zh-Hant-HK">第 5 級</span>. </span>Sara Bareilles. Pop Performer! Piano, Grades 4–5 (ABRSM)</div></li>
-<li data-g="6"><div class="t1"><b>Somebody to Love</b><i aria-hidden="true"></i><span class="r">C11</span></div><div class="t2"><span class="g"><span class="en">Grade 6</span><span class="zh" lang="zh-Hant-HK">第 6 級</span>. </span>Queen. Queen for Classical Piano (Hal Leonard)</div></li>
-<li data-g="6"><div class="t1"><b>Cool</b><i aria-hidden="true"></i><span class="r">C4</span></div><div class="t2"><span class="g"><span class="en">Grade 6</span><span class="zh" lang="zh-Hant-HK">第 6 級</span>. </span>West Side Story. Broadway Piano Solos (Boosey &amp; Hawkes)</div></li>
-<li data-g="7"><div class="t1"><b>Fly Me to the Moon</b><i aria-hidden="true"></i><span class="r">C9</span></div><div class="t2"><span class="g"><span class="en">Grade 7</span><span class="zh" lang="zh-Hant-HK">第 7 級</span>. </span>Jazz standard. Nikki Iles and Friends, Book 2 (ABRSM)</div></li>
-<li data-g="7"><div class="t1"><b>Nimbus 2000</b><i aria-hidden="true"></i><span class="r">C16</span></div><div class="t2"><span class="g"><span class="en">Grade 7</span><span class="zh" lang="zh-Hant-HK">第 7 級</span>. </span>Harry Potter. The Harry Potter Piano Anthology (Faber)</div></li>
-<li data-g="8"><div class="t1"><b>On the Sunny Side of the Street</b><i aria-hidden="true"></i><span class="r">C14</span></div><div class="t2"><span class="g"><span class="en">Grade 8</span><span class="zh" lang="zh-Hant-HK">第 8 級</span>. </span>Jazz standard. Jazz on a Summer’s Day (OUP)</div></li>
-    </ul>
-  </div>
-</div></section>
+</section>
 
-<section id="dates"><div class="wrap">
-  <h2><span class="en">Old book or new book?</span><span class="zh" lang="zh-Hant-HK">新書定舊書？</span></h2>
-  <div class="tl">
-    <span class="en">Old: 2025 &amp; 2026 syllabus</span><span class="zh" lang="zh-Hant-HK">舊版：2025 及 2026 大綱</span>
-    <div class="bar old"><div><span class="en">Until 31 Dec 2027</span><span class="zh" lang="zh-Hant-HK">至 2027 年 12 月 31 日</span></div></div>
-    <span class="en">New: 2027 &amp; 2028 syllabus</span><span class="zh" lang="zh-Hant-HK">新版：2027 及 2028 大綱</span>
-    <div class="bar new"><div><span class="en">1 Jan 2027 to 31 Dec 2028</span><span class="zh" lang="zh-Hant-HK">2027 年 1 月 1 日至 2028 年 12 月 31 日</span></div></div>
-    <div class="yrs"><span>2027</span><span>2028</span></div>
+<section id="changes" class="band">
+  <div class="wrap">
+    <p class="label"><span class="en">What is different</span><span class="zh" lang="zh-Hant-HK">新舊比較</span></p>
+    <h2><span class="en">What <em>changed</em></span><span class="zh" lang="zh-Hant-HK">有甚麼<em>改動</em></span></h2>
+    <div class="grid-2">
+      <div class="card"><h3><span class="en">Changed</span><span class="zh" lang="zh-Hant-HK">有改動</span></h3><p class="en">The piece lists. They mix new pieces with some kept from the last syllabus.</p><p class="zh" lang="zh-Hant-HK">曲目表：有新曲，也保留了部分舊曲。</p></div>
+      <div class="card"><h3><span class="en">The same, in Practical Grades</span><span class="zh" lang="zh-Hant-HK">不變（Practical Grades 面考）</span></h3><p class="en">Scales and arpeggios, sight-reading and aural tests.</p><p class="zh" lang="zh-Hant-HK">音階及琶音、視奏、聆聽測試。</p></div>
+    </div>
   </div>
-  <div class="three">
-    <div><b><span class="en">Exam in 2027</span><span class="zh" lang="zh-Hant-HK">2027 年考試</span></b><br><span class="en">Either syllabus works. If a student is already learning the old pieces, stay with them.</span><span class="zh" lang="zh-Hant-HK">新舊兩版都可以。已經開始練舊版的學生，繼續練就可以。</span></div>
-    <div><b><span class="en">Exam in 2028</span><span class="zh" lang="zh-Hant-HK">2028 年考試</span></b><br><span class="en">New syllabus only. For a new grade, we suggest starting with it now.</span><span class="zh" lang="zh-Hant-HK">只可以用新版。如果現在才開始新級別，我們建議直接選新版。</span></div>
-    <div><b><span class="en">Both at once?</span><span class="zh" lang="zh-Hant-HK">可以混合嗎？</span></b><br><span class="en">No. All the pieces in one exam must come from the same syllabus.</span><span class="zh" lang="zh-Hant-HK">不可以。同一次考試的所有曲目，必須來自同一版大綱。</span></div>
-  </div>
-  <p class="fine"><span class="en">Sending a video near the end of 2027? Check the exact cut-off for Performance Grades on</span><span class="zh" lang="zh-Hant-HK">打算 2027 年底才提交錄影考試？請先查看 ABRSM 的確實截止安排：</span> <a href="https://www.abrsm.org/overlap" target="_blank" rel="noopener">abrsm.org/overlap</a></p>
-</div></section>
+</section>
 
-<section id="changes" style="padding-top:0"><div class="wrap">
-  <h2><span class="en">What changed</span><span class="zh" lang="zh-Hant-HK">有甚麼改動</span></h2>
-  <div class="two">
-    <div><b><span class="en">Changed</span><span class="zh" lang="zh-Hant-HK">有改動</span></b><br><span class="en">The piece lists. They mix new pieces with some kept from the last syllabus.</span><span class="zh" lang="zh-Hant-HK">曲目表：有新曲，也保留了部分舊曲。</span></div>
-    <div><b><span class="en">The same, in Practical Grades</span><span class="zh" lang="zh-Hant-HK">不變（Practical Grades 面考）</span></b><br><span class="en">Scales and arpeggios, sight-reading and aural tests.</span><span class="zh" lang="zh-Hant-HK">音階及琶音、視奏、聆聽測試。</span></div>
+<section id="songs">
+  <div class="wrap">
+    <p class="label"><span class="en">Repertoire</span><span class="zh" lang="zh-Hant-HK">曲目</span></p>
+    <h2><span class="en">Pop and film pieces <em>by grade</em></span><span class="zh" lang="zh-Hant-HK">流行及電影曲目，<em>按級別查</em></span></h2>
+    <p class="en intro">A selection of 24 pieces from the 2027 &amp; 2028 lists, not the full syllabus. The letter is the list, so C3 means List C, number 3. Students choose from Lists A, B and C.</p><p class="zh intro" lang="zh-Hant-HK">從 2027 及 2028 曲目表選出的 24 首，並非完整大綱。英文字母代表組別，例如 C3 即 C 組第 3 首。考生須從 A、B、C 三組選曲。</p>
+    <div class="chips" role="group" aria-label="Filter by grade"><button type="button" class="chip" data-f="all" aria-pressed="true"><span class="en">All grades</span><span class="zh" lang="zh-Hant-HK">全部級別</span></button><button type="button" class="chip" data-f="0" aria-pressed="false">Initial</button><button type="button" class="chip" data-f="1" aria-pressed="false"><span class="en">Grade 1</span><span class="zh" lang="zh-Hant-HK">第 1 級</span></button><button type="button" class="chip" data-f="2" aria-pressed="false"><span class="en">Grade 2</span><span class="zh" lang="zh-Hant-HK">第 2 級</span></button><button type="button" class="chip" data-f="3" aria-pressed="false"><span class="en">Grade 3</span><span class="zh" lang="zh-Hant-HK">第 3 級</span></button><button type="button" class="chip" data-f="4" aria-pressed="false"><span class="en">Grade 4</span><span class="zh" lang="zh-Hant-HK">第 4 級</span></button><button type="button" class="chip" data-f="5" aria-pressed="false"><span class="en">Grade 5</span><span class="zh" lang="zh-Hant-HK">第 5 級</span></button><button type="button" class="chip" data-f="6" aria-pressed="false"><span class="en">Grade 6</span><span class="zh" lang="zh-Hant-HK">第 6 級</span></button><button type="button" class="chip" data-f="7" aria-pressed="false"><span class="en">Grade 7</span><span class="zh" lang="zh-Hant-HK">第 7 級</span></button><button type="button" class="chip" data-f="8" aria-pressed="false"><span class="en">Grade 8</span><span class="zh" lang="zh-Hant-HK">第 8 級</span></button></div>
+    <label class="only"><input type="checkbox" id="only"> <span class="en">Only show pieces in the new exam book</span><span class="zh" lang="zh-Hant-HK">只顯示收錄於新考試書的曲目</span></label>
+    <table class="songs">
+      <thead><tr><th scope="col"><span class="en">Grade</span><span class="zh" lang="zh-Hant-HK">級別</span></th><th scope="col"><span class="en">List</span><span class="zh" lang="zh-Hant-HK">編號</span></th><th scope="col"><span class="en">Piece</span><span class="zh" lang="zh-Hant-HK">曲目</span></th><th scope="col"><span class="en">Where the music is</span><span class="zh" lang="zh-Hant-HK">樂譜在哪本書</span></th></tr></thead>
+      <tbody>
+<tr data-g="0" data-n="1"><td class="g">Initial</td><td class="r">C3</td><td class="s"><b>Day One</b><small>Interstellar</small></td><td class="b"><mark>Piano Exam Pieces 2027 &amp; 2028</mark></td></tr>
+<tr data-g="0" data-n="0"><td class="g">Initial</td><td class="r">A4</td><td class="s"><b>Clocks</b><small>Coldplay</small></td><td class="b">Pop Performer! Piano, Grades Initial–3 (ABRSM)</td></tr>
+<tr data-g="0" data-n="0"><td class="g">Initial</td><td class="r">C4</td><td class="s"><b>Shotgun</b><small>George Ezra</small></td><td class="b">Pop Performer! Piano, Grades Initial–3 (ABRSM)</td></tr>
+<tr data-g="1" data-n="1"><td class="g"><span class="en">Grade 1</span><span class="zh" lang="zh-Hant-HK">第 1 級</span></td><td class="r">B2</td><td class="s"><b>What Was I Made For?</b><small>Billie Eilish, Barbie</small></td><td class="b"><mark>Piano Exam Pieces 2027 &amp; 2028</mark></td></tr>
+<tr data-g="1" data-n="0"><td class="g"><span class="en">Grade 1</span><span class="zh" lang="zh-Hant-HK">第 1 級</span></td><td class="r">C4</td><td class="s"><b>Let It Go</b><small>Frozen</small></td><td class="b">Pop Performer! Piano, Grades Initial–3 (ABRSM)</td></tr>
+<tr data-g="1" data-n="0"><td class="g"><span class="en">Grade 1</span><span class="zh" lang="zh-Hant-HK">第 1 級</span></td><td class="r">B10</td><td class="s"><b>Imagine</b><small>John Lennon</small></td><td class="b">Pop Performer! Piano, Grades Initial–3 (ABRSM)</td></tr>
+<tr data-g="2" data-n="0"><td class="g"><span class="en">Grade 2</span><span class="zh" lang="zh-Hant-HK">第 2 級</span></td><td class="r">B16</td><td class="s"><b>Hedwig’s Theme</b><small>Harry Potter</small></td><td class="b">The Essential Film Collection – Piano Solo (Faber)</td></tr>
+<tr data-g="2" data-n="0"><td class="g"><span class="en">Grade 2</span><span class="zh" lang="zh-Hant-HK">第 2 級</span></td><td class="r">B6</td><td class="s"><b>The Joker and the Queen</b><small>Ed Sheeran</small></td><td class="b">Pop Performer! Piano, Grades Initial–3 (ABRSM)</td></tr>
+<tr data-g="2" data-n="0"><td class="g"><span class="en">Grade 2</span><span class="zh" lang="zh-Hant-HK">第 2 級</span></td><td class="r">B5</td><td class="s"><b>Make You Feel My Love</b><small>Bob Dylan</small></td><td class="b">Pop Performer! Piano, Grades Initial–3 (ABRSM)</td></tr>
+<tr data-g="3" data-n="1"><td class="g"><span class="en">Grade 3</span><span class="zh" lang="zh-Hant-HK">第 3 級</span></td><td class="r">B2</td><td class="s"><b>Enchanted</b><small>Taylor Swift</small></td><td class="b"><mark>Piano Exam Pieces 2027 &amp; 2028</mark></td></tr>
+<tr data-g="3" data-n="0"><td class="g"><span class="en">Grade 3</span><span class="zh" lang="zh-Hant-HK">第 3 級</span></td><td class="r">C13</td><td class="s"><b>No Time to Die</b><small>Billie Eilish</small></td><td class="b">Pop Performer! Piano, Grades Initial–3 (ABRSM)</td></tr>
+<tr data-g="3" data-n="0"><td class="g"><span class="en">Grade 3</span><span class="zh" lang="zh-Hant-HK">第 3 級</span></td><td class="r">C12</td><td class="s"><b>Moon River</b><small>Breakfast at Tiffany’s</small></td><td class="b">A Dozen a Day Songbook, Book 2 (Willis)</td></tr>
+<tr data-g="4" data-n="0"><td class="g"><span class="en">Grade 4</span><span class="zh" lang="zh-Hant-HK">第 4 級</span></td><td class="r">C4</td><td class="s"><b>Dancing Queen</b><small>ABBA</small></td><td class="b">Pop Performer! Piano, Grades 4–5 (ABRSM)</td></tr>
+<tr data-g="4" data-n="0"><td class="g"><span class="en">Grade 4</span><span class="zh" lang="zh-Hant-HK">第 4 級</span></td><td class="r">B4</td><td class="s"><b>Easy on Me</b><small>Adele</small></td><td class="b">Pop Performer! Piano, Grades 4–5 (ABRSM)</td></tr>
+<tr data-g="4" data-n="0"><td class="g"><span class="en">Grade 4</span><span class="zh" lang="zh-Hant-HK">第 4 級</span></td><td class="r">C16</td><td class="s"><b>Star Wars (Main Theme)</b><small>John Williams</small></td><td class="b">Simply Film, Piano Grades 4–5 (Faber)</td></tr>
+<tr data-g="4" data-n="0"><td class="g"><span class="en">Grade 4</span><span class="zh" lang="zh-Hant-HK">第 4 級</span></td><td class="r">A14</td><td class="s"><b>A Town with an Ocean View</b><small>Kiki’s Delivery Service</small></td><td class="b">Studio Ghibli Best Hits – Intermediate Level (Yamaha)</td></tr>
+<tr data-g="5" data-n="1"><td class="g"><span class="en">Grade 5</span><span class="zh" lang="zh-Hant-HK">第 5 級</span></td><td class="r">C1</td><td class="s"><b>Popular</b><small>Wicked</small></td><td class="b"><mark>Piano Exam Pieces 2027 &amp; 2028</mark></td></tr>
+<tr data-g="5" data-n="0"><td class="g"><span class="en">Grade 5</span><span class="zh" lang="zh-Hant-HK">第 5 級</span></td><td class="r">C8</td><td class="s"><b>If I Ain’t Got You</b><small>Alicia Keys</small></td><td class="b">Pop Performer! Piano, Grades 4–5 (ABRSM)</td></tr>
+<tr data-g="5" data-n="0"><td class="g"><span class="en">Grade 5</span><span class="zh" lang="zh-Hant-HK">第 5 級</span></td><td class="r">C7</td><td class="s"><b>King of Anything</b><small>Sara Bareilles</small></td><td class="b">Pop Performer! Piano, Grades 4–5 (ABRSM)</td></tr>
+<tr data-g="6" data-n="0"><td class="g"><span class="en">Grade 6</span><span class="zh" lang="zh-Hant-HK">第 6 級</span></td><td class="r">C11</td><td class="s"><b>Somebody to Love</b><small>Queen</small></td><td class="b">Queen for Classical Piano (Hal Leonard)</td></tr>
+<tr data-g="6" data-n="0"><td class="g"><span class="en">Grade 6</span><span class="zh" lang="zh-Hant-HK">第 6 級</span></td><td class="r">C4</td><td class="s"><b>Cool</b><small>West Side Story</small></td><td class="b">Broadway Piano Solos (Boosey &amp; Hawkes)</td></tr>
+<tr data-g="7" data-n="0"><td class="g"><span class="en">Grade 7</span><span class="zh" lang="zh-Hant-HK">第 7 級</span></td><td class="r">C9</td><td class="s"><b>Fly Me to the Moon</b><small>Jazz standard</small></td><td class="b">Nikki Iles and Friends, Book 2 (ABRSM)</td></tr>
+<tr data-g="7" data-n="0"><td class="g"><span class="en">Grade 7</span><span class="zh" lang="zh-Hant-HK">第 7 級</span></td><td class="r">C16</td><td class="s"><b>Nimbus 2000</b><small>Harry Potter</small></td><td class="b">The Harry Potter Piano Anthology (Faber)</td></tr>
+<tr data-g="8" data-n="0"><td class="g"><span class="en">Grade 8</span><span class="zh" lang="zh-Hant-HK">第 8 級</span></td><td class="r">C14</td><td class="s"><b>On the Sunny Side of the Street</b><small>Jazz standard</small></td><td class="b">Jazz on a Summer’s Day (OUP)</td></tr>
+      </tbody>
+    </table>
+    <p class="fine" id="none" hidden><span class="en">None of our 24 picks at this grade are in the exam book.</span><span class="zh" lang="zh-Hant-HK">這個級別的精選曲目，都不在新考試書內。</span></p>
+    <p class="fine"><span class="en">ABRSM’s list credits the songwriters. We show the artist or film most students know.</span><span class="zh" lang="zh-Hant-HK">ABRSM 曲目表寫的是作曲人，這裏寫的是較多人認識的歌手或電影。</span></p>
   </div>
-</div></section>
+</section>
 
-<section class="dark" id="filming"><div class="wrap">
-  <h2><span class="en">Filming a Performance Grade</span><span class="zh" lang="zh-Hant-HK">Performance Grade 錄影考試</span></h2>
-  <div class="film">
-      <ol>
+<section id="filming" class="band">
+  <div class="wrap">
+    <p class="label"><span class="en">Performance Grades</span><span class="zh" lang="zh-Hant-HK">錄影考試</span></p>
+    <h2><span class="en">Filming a <em>Performance Grade</em></span><span class="zh" lang="zh-Hant-HK"><em>Performance Grade</em> 錄影考試</span></h2>
+    <div class="film">
+      <div class="card"><ol>
         <li><b><span class="en">Four pieces, one take</span><span class="zh" lang="zh-Hant-HK">四首曲目，一次過錄</span></b><br><span class="en">Record the whole performance without pausing or editing. The pieces can be in any order.</span><span class="zh" lang="zh-Hant-HK">整場演奏必須一次過錄完，不可暫停或剪接。曲目次序可自由安排。</span></li>
         <li><b><span class="en">At least one from Lists A, B and C</span><span class="zh" lang="zh-Hant-HK">A、B、C 每組至少一首</span></b><br><span class="en">The fourth can come from the lists or be the student’s own choice, at about the same standard or above.</span><span class="zh" lang="zh-Hant-HK">第四首可選自曲目表，或自選程度相若或更高的曲目。</span></li>
         <li><b><span class="en">Introduce the performance</span><span class="zh" lang="zh-Hant-HK">演奏前先介紹</span></b><br><span class="en">Before playing, the student announces themselves and their pieces, and shows the opening of the own-choice piece. A responsible adult can do this instead.</span><span class="zh" lang="zh-Hant-HK">開始前，考生說出自己的名字和曲目，並向鏡頭展示自選曲目的開頭。也可由在場的負責成人代為介紹。</span></li>
         <li><b><span class="en">Grades 6 to 8: show photo ID</span><span class="zh" lang="zh-Hant-HK">第 6 至 8 級：出示附相片的身分證明</span></b><br><span class="en">The student shows it to the camera before playing.</span><span class="zh" lang="zh-Hant-HK">考生須在演奏前自行向鏡頭展示。</span></li>
         <li><b><span class="en">Use legal copies</span><span class="zh" lang="zh-Hant-HK">使用正版樂譜</span></b><br><span class="en">No unauthorised photocopies or illegal downloads. ABRSM may withhold the result.</span><span class="zh" lang="zh-Hant-HK">不可使用未經授權的影印本或非法下載的樂譜，否則 ABRSM 可能不發成績。</span></li>
-      </ol>
-    <div>
-      <table class="times">
-        <thead><tr><th scope="col"><span class="en">Grade</span><span class="zh" lang="zh-Hant-HK">級別</span></th><th scope="col"><span class="en">Longest programme</span><span class="zh" lang="zh-Hant-HK">整場上限</span></th><th scope="col"><span class="en">Shortest own-choice piece</span><span class="zh" lang="zh-Hant-HK">自選曲目最短</span></th></tr></thead>
-        <tbody><tr><th scope="row">Initial</th><td>5 <span class="en">min</span><span class="zh" lang="zh-Hant-HK">分鐘</span></td><td>0:20</td></tr><tr><th scope="row"><span class="en">Grade 1</span><span class="zh" lang="zh-Hant-HK">第 1 級</span></th><td>6 <span class="en">min</span><span class="zh" lang="zh-Hant-HK">分鐘</span></td><td>0:25</td></tr><tr><th scope="row"><span class="en">Grade 2</span><span class="zh" lang="zh-Hant-HK">第 2 級</span></th><td>7 <span class="en">min</span><span class="zh" lang="zh-Hant-HK">分鐘</span></td><td>0:30</td></tr><tr><th scope="row"><span class="en">Grade 3</span><span class="zh" lang="zh-Hant-HK">第 3 級</span></th><td>8 <span class="en">min</span><span class="zh" lang="zh-Hant-HK">分鐘</span></td><td>0:35</td></tr><tr><th scope="row"><span class="en">Grade 4</span><span class="zh" lang="zh-Hant-HK">第 4 級</span></th><td>10 <span class="en">min</span><span class="zh" lang="zh-Hant-HK">分鐘</span></td><td>0:45</td></tr><tr><th scope="row"><span class="en">Grade 5</span><span class="zh" lang="zh-Hant-HK">第 5 級</span></th><td>12 <span class="en">min</span><span class="zh" lang="zh-Hant-HK">分鐘</span></td><td>1:00</td></tr><tr><th scope="row"><span class="en">Grade 6</span><span class="zh" lang="zh-Hant-HK">第 6 級</span></th><td>15 <span class="en">min</span><span class="zh" lang="zh-Hant-HK">分鐘</span></td><td>1:30</td></tr><tr><th scope="row"><span class="en">Grade 7</span><span class="zh" lang="zh-Hant-HK">第 7 級</span></th><td>20 <span class="en">min</span><span class="zh" lang="zh-Hant-HK">分鐘</span></td><td>2:00</td></tr><tr><th scope="row"><span class="en">Grade 8</span><span class="zh" lang="zh-Hant-HK">第 8 級</span></th><td>25 <span class="en">min</span><span class="zh" lang="zh-Hant-HK">分鐘</span></td><td>3:00</td></tr></tbody>
-      </table>
-      <p class="en fine">Programme time runs from the first note to the last. The examiner may stop listening if it goes over.</p><p class="zh fine" lang="zh-Hant-HK">時間由第一個音計至最後一個音。超時的話，考官可能停止聆聽。</p>
+      </ol></div>
+      <div class="card">
+        <table class="times">
+          <thead><tr><th scope="col"><span class="en">Grade</span><span class="zh" lang="zh-Hant-HK">級別</span></th><th scope="col"><span class="en">Longest programme</span><span class="zh" lang="zh-Hant-HK">整場上限</span></th><th scope="col"><span class="en">Shortest own-choice piece</span><span class="zh" lang="zh-Hant-HK">自選曲目最短</span></th></tr></thead>
+          <tbody><tr><th scope="row">Initial</th><td>5 <span class="en">min</span><span class="zh" lang="zh-Hant-HK">分鐘</span></td><td>0:20</td></tr><tr><th scope="row"><span class="en">Grade 1</span><span class="zh" lang="zh-Hant-HK">第 1 級</span></th><td>6 <span class="en">min</span><span class="zh" lang="zh-Hant-HK">分鐘</span></td><td>0:25</td></tr><tr><th scope="row"><span class="en">Grade 2</span><span class="zh" lang="zh-Hant-HK">第 2 級</span></th><td>7 <span class="en">min</span><span class="zh" lang="zh-Hant-HK">分鐘</span></td><td>0:30</td></tr><tr><th scope="row"><span class="en">Grade 3</span><span class="zh" lang="zh-Hant-HK">第 3 級</span></th><td>8 <span class="en">min</span><span class="zh" lang="zh-Hant-HK">分鐘</span></td><td>0:35</td></tr><tr><th scope="row"><span class="en">Grade 4</span><span class="zh" lang="zh-Hant-HK">第 4 級</span></th><td>10 <span class="en">min</span><span class="zh" lang="zh-Hant-HK">分鐘</span></td><td>0:45</td></tr><tr><th scope="row"><span class="en">Grade 5</span><span class="zh" lang="zh-Hant-HK">第 5 級</span></th><td>12 <span class="en">min</span><span class="zh" lang="zh-Hant-HK">分鐘</span></td><td>1:00</td></tr><tr><th scope="row"><span class="en">Grade 6</span><span class="zh" lang="zh-Hant-HK">第 6 級</span></th><td>15 <span class="en">min</span><span class="zh" lang="zh-Hant-HK">分鐘</span></td><td>1:30</td></tr><tr><th scope="row"><span class="en">Grade 7</span><span class="zh" lang="zh-Hant-HK">第 7 級</span></th><td>20 <span class="en">min</span><span class="zh" lang="zh-Hant-HK">分鐘</span></td><td>2:00</td></tr><tr><th scope="row"><span class="en">Grade 8</span><span class="zh" lang="zh-Hant-HK">第 8 級</span></th><td>25 <span class="en">min</span><span class="zh" lang="zh-Hant-HK">分鐘</span></td><td>3:00</td></tr></tbody>
+        </table>
+        <p class="fine"><span class="en">Programme time runs from the first note to the last. The examiner may stop listening if it goes over.</span><span class="zh" lang="zh-Hant-HK">時間由第一個音計至最後一個音。超時的話，考官可能停止聆聽。</span></p>
+      </div>
     </div>
   </div>
-</div></section>
+</section>
 
-<section id="books"><div class="wrap">
-  <h2><span class="en">Which book to buy</span><span class="zh" lang="zh-Hant-HK">應該買哪本</span></h2>
-  <ul class="books">
-    <li><b>Piano Exam Pieces 2027 &amp; 2028</b><br><span class="en">One book per grade, and the best place to start. Check that the cover says 2027 &amp; 2028, as shops still sell the old one.</span><span class="zh" lang="zh-Hant-HK">每級一本，建議先買這本。買之前留意封面要寫 2027 &amp; 2028，因為店舖仍有售舊版。</span> <a href="https://shop.abrsm.org/collections/piano-exam-pieces" target="_blank" rel="noopener"><span class="en">See it at the ABRSM shop</span><span class="zh" lang="zh-Hant-HK">到 ABRSM 網店查看</span></a></li>
-    <li><b>Pop Performer! Piano</b><br><span class="en">Book 1 covers Initial to Grade 3. Book 2 covers Grades 4 and 5. Together they have 11 of the 24 pieces above.</span><span class="zh" lang="zh-Hant-HK">第一冊為 Initial 至第 3 級，第二冊為第 4 至 5 級，合共收錄上面 24 首中的 11 首。</span> <a href="https://shop.abrsm.org/collections/piano" target="_blank" rel="noopener"><span class="en">See it at the ABRSM shop</span><span class="zh" lang="zh-Hant-HK">到 ABRSM 網店查看</span></a></li>
-    <li><b><span class="en">Everything else</span><span class="zh" lang="zh-Hant-HK">其他曲目</span></b><br><span class="en">Search the book title from the list at a sheet music shop. For any piece marked “arr.” in the syllabus, students must use the edition ABRSM lists.</span><span class="zh" lang="zh-Hant-HK">到樂譜店或網上樂譜店搜尋上面的書名。凡大綱註明「arr.」的改編曲目，必須使用 ABRSM 指定的版本。</span></li>
-  </ul>
-</div></section>
-
-<section id="faq"><div class="wrap">
-  <h2><span class="en">Questions teachers ask</span><span class="zh" lang="zh-Hant-HK">常見問題</span></h2>
-  <div class="faq"><details><summary><span class="en">Can students still use the 2025 &amp; 2026 pieces in 2027?</span><span class="zh" lang="zh-Hant-HK">2027 年還可以考 2025 及 2026 版的曲目嗎？</span></summary><p class="en">Yes, until 31 December 2027. All the pieces in one exam must come from the same syllabus.</p><p class="zh" lang="zh-Hant-HK">可以，直至 2027 年 12 月 31 日。同一次考試的所有曲目必須來自同一版大綱。</p></details><details><summary><span class="en">Can they use the old syllabus in 2028?</span><span class="zh" lang="zh-Hant-HK">2028 年還可以用舊版嗎？</span></summary><p class="en">No. From 1 January 2028 only the 2027 &amp; 2028 syllabus can be used.</p><p class="zh" lang="zh-Hant-HK">不可以。由 2028 年 1 月 1 日起，只可以用 2027 及 2028 版。</p></details><details><summary><span class="en">Can students play any version of a pop song?</span><span class="zh" lang="zh-Hant-HK">流行曲可以用任何版本的樂譜嗎？</span></summary><p class="en">No. Where the syllabus lists an arrangement (marked “arr.”), the student must use the edition ABRSM lists. For other pieces, any edition is allowed.</p><p class="zh" lang="zh-Hant-HK">不可以。大綱內註明「arr.」的改編曲目，必須使用 ABRSM 指定的版本。其他曲目可以用任何版本。</p></details><details><summary><span class="en">Can a student play two pop songs in one exam?</span><span class="zh" lang="zh-Hant-HK">一次考試可以彈兩首流行曲嗎？</span></summary><p class="en">Yes, if they are on different lists. At Grade 3, Enchanted (B2) and No Time to Die (C13) work together with a List A piece. In a Practical Grade, two List C pieces do not.</p><p class="zh" lang="zh-Hant-HK">可以，只要屬於不同組別。例如第 3 級的 Enchanted（B2）和 No Time to Die（C13），再加一首 A 組曲目就可以。但在 Practical Grade，兩首 C 組曲目不可以同時選。</p></details><details><summary><span class="en">Do Grades 6 to 8 need Grade 5 Theory?</span><span class="zh" lang="zh-Hant-HK">考第 6 至 8 級要先有 5 級樂理嗎？</span></summary><p class="en">Students need ABRSM Grade 5 or above in Music Theory, Practical Musicianship or a Practical Grades solo Jazz instrument. ABRSM also lists alternatives on its website.</p><p class="zh" lang="zh-Hant-HK">考生須持有 ABRSM 第 5 級或以上的 Music Theory、Practical Musicianship，或 Practical Grades 爵士獨奏樂器資格。ABRSM 網站另列有其他可接受的資格。</p></details></div>
-</div></section>
-
-<section class="cta dark"><div class="wrap">
-  <div>
-    <h2><span class="en">A second pair of ears before the exam</span><span class="zh" lang="zh-Hant-HK">考試前，多一雙耳朵</span></h2>
-    <p class="en lead">Send Eric a video of your student’s piece. He replies with written notes and a short video on what to fix. Your student stays with you.</p><p class="zh lead" lang="zh-Hant-HK">把學生的演奏影片傳給 Eric，他會以文字和短片指出要改善的地方。學生仍然跟你上課。</p>
-    <div class="row"><a class="btn" href="/digital-exam-ready/upload.html?mode=coaching"><span class="en">See Video Feedback</span><span class="zh" lang="zh-Hant-HK">了解 Video Feedback</span></a><button type="button" class="btn line" id="print"><span class="en">Print this guide</span><span class="zh" lang="zh-Hant-HK">列印這份指南</span></button></div>
+<section id="books">
+  <div class="wrap">
+    <p class="label"><span class="en">Exam music</span><span class="zh" lang="zh-Hant-HK">樂譜</span></p>
+    <h2><span class="en">Which book <em>to buy</em></span><span class="zh" lang="zh-Hant-HK">應該<em>買哪本</em></span></h2>
+    <div class="grid-3">
+      <div class="card"><h3>Piano Exam Pieces 2027 &amp; 2028</h3><p><span class="en">One book per grade, and the best place to start. Check that the cover says 2027 &amp; 2028, as shops still sell the old one.</span><span class="zh" lang="zh-Hant-HK">每級一本，建議先買這本。買之前留意封面要寫 2027 &amp; 2028，因為店舖仍有售舊版。</span> <a href="https://shop.abrsm.org/collections/piano-exam-pieces" target="_blank" rel="noopener"><span class="en">See it at the ABRSM shop</span><span class="zh" lang="zh-Hant-HK">到 ABRSM 網店查看</span></a></p></div>
+      <div class="card"><h3>Pop Performer! Piano</h3><p><span class="en">Book 1 covers Initial to Grade 3. Book 2 covers Grades 4 and 5. Together they have 11 of the 24 pieces above.</span><span class="zh" lang="zh-Hant-HK">第一冊為 Initial 至第 3 級，第二冊為第 4 至 5 級，合共收錄上面 24 首中的 11 首。</span> <a href="https://shop.abrsm.org/collections/piano" target="_blank" rel="noopener"><span class="en">See it at the ABRSM shop</span><span class="zh" lang="zh-Hant-HK">到 ABRSM 網店查看</span></a></p></div>
+      <div class="card"><h3><span class="en">Everything else</span><span class="zh" lang="zh-Hant-HK">其他曲目</span></h3><p><span class="en">Search the book title from the table at a sheet music shop. For any piece marked “arr.”, students must use the edition ABRSM lists.</span><span class="zh" lang="zh-Hant-HK">到樂譜店或網上樂譜店搜尋上表的書名。凡註明「arr.」的改編曲目，必須使用 ABRSM 指定的版本。</span></p></div>
+    </div>
   </div>
-  <img src="/digital-exam-ready/eric.jpg" alt="Eric Chung playing a grand piano" width="900" height="1588" loading="lazy">
-</div></section>
+</section>
 
-<section id="sources" class="src dark" style="padding-top:0"><div class="wrap">
-  <h3><span class="en">Sources</span><span class="zh" lang="zh-Hant-HK">資料來源</span></h3>
+<section id="faq" class="band">
+  <div class="wrap">
+    <p class="label"><span class="en">Good to know</span><span class="zh" lang="zh-Hant-HK">常見問題</span></p>
+    <h2><span class="en">Questions <em>teachers ask</em></span><span class="zh" lang="zh-Hant-HK"><em>常見問題</em></span></h2>
+    <div class="faq"><details><summary><span class="en">Can students still use the 2025 &amp; 2026 pieces in 2027?</span><span class="zh" lang="zh-Hant-HK">2027 年還可以考 2025 及 2026 版的曲目嗎？</span></summary><p class="en">Yes, until 31 December 2027. All the pieces in one exam must come from the same syllabus.</p><p class="zh" lang="zh-Hant-HK">可以，直至 2027 年 12 月 31 日。同一次考試的所有曲目必須來自同一版大綱。</p></details><details><summary><span class="en">Can they use the old syllabus in 2028?</span><span class="zh" lang="zh-Hant-HK">2028 年還可以用舊版嗎？</span></summary><p class="en">No. From 1 January 2028 only the 2027 &amp; 2028 syllabus can be used.</p><p class="zh" lang="zh-Hant-HK">不可以。由 2028 年 1 月 1 日起，只可以用 2027 及 2028 版。</p></details><details><summary><span class="en">Can students play any version of a pop song?</span><span class="zh" lang="zh-Hant-HK">流行曲可以用任何版本的樂譜嗎？</span></summary><p class="en">No. Where the syllabus lists an arrangement (marked “arr.”), the student must use the edition ABRSM lists. For other pieces, any edition is allowed.</p><p class="zh" lang="zh-Hant-HK">不可以。大綱內註明「arr.」的改編曲目，必須使用 ABRSM 指定的版本。其他曲目可以用任何版本。</p></details><details><summary><span class="en">Can a student play two pop songs in one exam?</span><span class="zh" lang="zh-Hant-HK">一次考試可以彈兩首流行曲嗎？</span></summary><p class="en">Yes, if they are on different lists. At Grade 3, Enchanted (B2) and No Time to Die (C13) work together with a List A piece. In a Practical Grade, two List C pieces do not.</p><p class="zh" lang="zh-Hant-HK">可以，只要屬於不同組別。例如第 3 級的 Enchanted（B2）和 No Time to Die（C13），再加一首 A 組曲目就可以。但在 Practical Grade，兩首 C 組曲目不可以同時選。</p></details><details><summary><span class="en">Do Grades 6 to 8 need Grade 5 Theory?</span><span class="zh" lang="zh-Hant-HK">考第 6 至 8 級要先有 5 級樂理嗎？</span></summary><p class="en">Students need ABRSM Grade 5 or above in Music Theory, Practical Musicianship or a Practical Grades solo Jazz instrument. ABRSM also lists alternatives on its website.</p><p class="zh" lang="zh-Hant-HK">考生須持有 ABRSM 第 5 級或以上的 Music Theory、Practical Musicianship，或 Practical Grades 爵士獨奏樂器資格。ABRSM 網站另列有其他可接受的資格。</p></details></div>
+  </div>
+</section>
+
+<section class="cta" style="background:var(--white)">
+  <div class="wrap">
+    <p class="label"><span class="en">Before the exam</span><span class="zh" lang="zh-Hant-HK">考試前</span></p>
+    <h2><span class="en">Get ready <em>with Eric</em></span><span class="zh" lang="zh-Hant-HK">跟 Eric <em>準備考試</em></span></h2>
+    <p class="en intro">Book a trial lesson, talk it through in a free call, or send a video of an exam piece for written notes and a video reply. If you already have a teacher, you stay with them.</p><p class="zh intro" lang="zh-Hant-HK">預約試堂、先來一次免費諮詢，或傳送考試曲目的影片，收取文字和短片回覆。已經有老師的學生，仍然跟自己的老師上課。</p>
+    <div class="btn-row">
+      <a class="btn btn-gold" href="/booking/"><span class="en">Book a trial lesson</span><span class="zh" lang="zh-Hant-HK">預約試堂</span></a>
+      <a class="btn btn-line" href="/digital-exam-ready/upload.html?mode=coaching"><span class="en">Get Video Feedback</span><span class="zh" lang="zh-Hant-HK">Video Feedback</span></a>
+      <a class="btn btn-line" href="/consultation/"><span class="en">Free consultation</span><span class="zh" lang="zh-Hant-HK">免費諮詢</span></a>
+    </div>
+    <p class="fine" style="margin-left:auto;margin-right:auto"><a href="#" id="print"><span class="en">Print this guide</span><span class="zh" lang="zh-Hant-HK">列印這份指南</span></a></p>
+  </div>
+</section>
+
+<section id="sources" class="src" style="padding-top:0">
+  <div class="wrap">
+    <h3><span class="en">Sources</span><span class="zh" lang="zh-Hant-HK">資料來源</span></h3>
     <ul>
       <li><a href="https://www.abrsm.org/sites/default/files/2026-06/Piano%20Practical%20Grades%20Qualification%20Specification%202027%20&amp;%202028.pdf" target="_blank" rel="noopener">ABRSM Piano Practical Grades 2027 &amp; 2028 (PDF)</a></li>
       <li><a href="https://www.abrsm.org/sites/default/files/2026-06/Piano%20Performance%20Grades%20Syllabus%202027%20&amp;%202028.pdf" target="_blank" rel="noopener">ABRSM Piano Performance Grades 2027 &amp; 2028 (PDF)</a></li>
       <li><a href="https://www.abrsm.org/sites/default/files/2026-02/00%20Performance%20Grades%20Qual%20Spec%20-%20Generic%20Parts%2020260130_access.pdf" target="_blank" rel="noopener">ABRSM Performance Grades Qualification Specification (PDF)</a></li>
     </ul>
-
-  <p class="en fine">Checked on 29 December 2026. Cadenza London is an independent music academy and is not part of ABRSM. Advice on which book to choose is our own. Please check abrsm.org before you book an exam.</p><p class="zh fine" lang="zh-Hant-HK">已於 2026 年 12 月 29 日核對。Cadenza London 是獨立音樂學院，並非 ABRSM 附屬機構。選書建議為我們的意見。報考前請以 abrsm.org 公布為準。</p>
-</div></section>
+    <p class="en">Checked on 29 December 2026. Cadenza London is an independent music academy and is not part of ABRSM. Advice on which book to choose is our own. Please check abrsm.org before you book an exam.</p><p class="zh" lang="zh-Hant-HK">已於 2026 年 12 月 29 日核對。Cadenza London 是獨立音樂學院，並非 ABRSM 附屬機構。選書建議為我們的意見。報考前請以 abrsm.org 公布為準。</p>
+  </div>
+</section>
 </main>
-<footer><div class="wrap">
-  <a href="/">Cadenza London Music Academy</a><a href="/digital-exam-ready/">Digital Exam Ready Course</a><a href="/sight-reading-club/">Sight-Reading Club</a><a href="/aural.html">Free aural practice</a><a href="mailto:music@cadenza-london.com">music@cadenza-london.com</a>
-  <p>© 2026 Cadenza London Music Academy</p>
-</div></footer>
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>Cadenza London Music Academy</h4>
+      <p>Piano, violin, theory and aural lessons with Eric Chung, in person in Colindale, North West London (NW9), and online.</p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <a href="mailto:music@cadenza-london.com">music@cadenza-london.com</a>
+      <a href="tel:+447572010370">+44 7572 010370</a>
+      <a href="https://www.instagram.com/cadenza.london/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <a href="/">Official website</a>
+      <a href="/online-diploma-preparation/">Online diploma preparation</a>
+      <a href="/digital-exam-ready/">Digital Exam Ready Course</a>
+      <a href="/sight-reading-club/">Sight-Reading Club</a>
+      <a href="/aural.html">Free aural practice</a>
+      <a href="/cantonese-piano-lessons/">Cantonese piano &amp; violin lessons</a>
+      <a href="/mandarin-piano-lessons/">Mandarin piano &amp; violin lessons</a>
+    </div>
+    <p class="copy">© 2026 Cadenza London Music Academy</p>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a class="btn btn-gold" href="/booking/"><span class="en">Book a trial</span><span class="zh" lang="zh-Hant-HK">預約試堂</span></a>
+  <a class="btn btn-line" href="/consultation/"><span class="en">Free call</span><span class="zh" lang="zh-Hant-HK">免費諮詢</span></a>
+</div>
 <script>
 (function () {
-  var root = document.documentElement, table = document.getElementById('songs-table'), gh = document.getElementById('gh'), all = document.getElementById('all'), allHead = gh.innerHTML;
+  var root = document.documentElement, g = 'all', only = document.getElementById('only');
   document.getElementById('lang').addEventListener('click', function () {
     var zh = root.dataset.lang !== 'zh';
     root.dataset.lang = zh ? 'zh' : 'en'; root.lang = zh ? 'zh-Hant-HK' : 'en';
     try { localStorage.setItem('guideLang', root.dataset.lang); var u = new URL(location.href); if (zh) u.searchParams.set('lang', 'zh'); else u.searchParams.delete('lang'); history.replaceState(null, '', u); } catch (e) {}
   });
-  function show(g) {
-    var every = g === 'all';
-    table.classList.toggle('every', every); all.setAttribute('aria-pressed', every); all.hidden = every;
-    table.querySelectorAll('li').forEach(function (r) { r.hidden = !every && r.dataset.g !== g; });
-    document.querySelectorAll('.gb').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.f === g); });
-    gh.innerHTML = every ? allHead : g === '0' ? 'Initial' : '<span class="en">Grade ' + g + '</span><span class="zh" lang="zh-Hant-HK">第 ' + g + ' 級</span>';
+  function show() {
+    var n = 0;
+    document.querySelectorAll('.songs tbody tr').forEach(function (r) {
+      r.hidden = (g !== 'all' && r.dataset.g !== g) || (only.checked && r.dataset.n !== '1'); if (!r.hidden) n++;
+    });
+    document.getElementById('none').hidden = n > 0;
   }
-  document.querySelectorAll('.gb').forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.f); }); });
-  all.addEventListener('click', function () { show('all'); });
-  document.getElementById('print').addEventListener('click', function () { window.print(); });
-  show('3');
+  document.querySelectorAll('.chip').forEach(function (b) {
+    b.addEventListener('click', function () {
+      g = b.dataset.f; document.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c === b); }); show();
+    });
+  });
+  only.addEventListener('change', show); document.querySelector('.chip[data-f="3"]').click();
+  document.getElementById('print').addEventListener('click', function (e) { e.preventDefault(); window.print(); });
 })();
 </script>
 </body>
