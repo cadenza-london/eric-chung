@@ -1998,13 +1998,6 @@
     </li>
     <li><a href="#pricing" class="drawer-link">🎵 1-1 Private Lesson &amp; Price <span class="arrow">→</span></a></li>
     <li class="dgroup">
-      <button type="button" class="dgroup-btn" aria-expanded="false">🗣️ 中文鋼琴 / 小提琴課 <span class="chev">›</span></button>
-      <div class="dgroup-body"><div>
-        <a href="cantonese-piano-lessons/" class="drawer-link">廣東話 · Cantonese Piano / Violin Lessons <span class="arrow">→</span></a>
-        <a href="mandarin-piano-lessons/" class="drawer-link">普通话 · Mandarin Piano / Violin Lessons <span class="arrow">→</span></a>
-      </div></div>
-    </li>
-    <li class="dgroup">
       <button type="button" class="dgroup-btn" aria-expanded="false">🌐 Online Class <span class="chev">›</span></button>
       <div class="dgroup-body"><div>
         <a href="online-piano-lessons/" class="drawer-link">Online Piano / Violin / Music Class <span class="arrow">→</span></a>
@@ -2014,7 +2007,6 @@
         <a href="sight-reading-club/" class="drawer-link">🎼 Sight-Reading Club <span class="arrow">→</span></a>
       </div></div>
     </li>
-    <li><a href="exam-guide/" class="drawer-link">📘 Exam Guide <span class="arrow">→</span></a></li>
     <li><a href="https://cadenza-london.com/digital-exam-ready/upload.html?mode=coaching&amp;pkg=single" class="drawer-link"><span style="flex:1;min-width:0;padding-right:.6rem">💻 Video Feedback <small class="oc-sub" style="font-size:.72em;font-weight:400;opacity:.8;letter-spacing:inherit;text-transform:inherit;white-space:nowrap">(Online Coaching)</small><br><span class="dtag dtag-offer" style="margin-top:.4rem">First trial 10% off</span></span> <span class="arrow">→</span></a></li>
     <li><a href="#wedding" class="drawer-link" onclick="closeDrawer(); document.getElementById('wedding').style.display='block'; setTimeout(()=>{document.getElementById('wedding').scrollIntoView({behavior:'smooth'})},420);">Wedding &amp; Accompaniment <span class="arrow">→</span></a></li>
     <li><a href="#contact" class="drawer-link">Contact Us <span class="arrow">→</span></a></li>
@@ -2069,6 +2061,30 @@
       </div>
     </div>
   </div>
+</section>
+
+<style>
+/* Quick links under the cover photo: Chinese-language lessons and the exam guide */
+#quick-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; margin: 0; background: var(--gold-pale); border-top: 1px solid rgba(201,168,76,0.35); border-bottom: 1px solid rgba(201,168,76,0.35); position: relative; z-index: 2; }
+#quick-links a { display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; padding: 2rem 2.4rem; text-decoration: none; color: var(--charcoal); transition: background .2s; }
+#quick-links a + a { border-left: 1px solid rgba(201,168,76,0.35); }
+#quick-links b { display: block; font-family: 'Cormorant Garamond', 'Noto Serif TC', 'Songti TC', serif; font-weight: 500; font-size: 1.65rem; line-height: 1.2; }
+#quick-links small { display: block; margin-top: 0.35rem; font-family: 'Jost', sans-serif; font-size: 0.95rem; line-height: 1.45; color: var(--mid); }
+#quick-links i { flex: none; font-style: normal; font-size: 1.3rem; color: #8F6F22; transition: transform .2s; }
+#quick-links a:focus-visible { outline: 2px solid var(--charcoal); outline-offset: -4px; }
+@media (hover: hover) { #quick-links a:hover { background: #FFFFFF; } #quick-links a:hover i { transform: translateX(4px); } }
+@media (max-width: 860px) {
+  #quick-links { grid-template-columns: minmax(0, 1fr); }
+  #quick-links a { padding: 1.15rem 1.4rem; }
+  #quick-links a + a { border-left: 0; border-top: 1px solid rgba(201,168,76,0.35); }
+  #quick-links b { font-size: 1.45rem; }
+}
+@media (prefers-reduced-motion: reduce) { #quick-links a, #quick-links i { transition: none; } }
+</style>
+<section id="quick-links" aria-label="Quick links">
+  <a href="cantonese-piano-lessons/"><span lang="zh-Hant-HK"><b>廣東話鋼琴 / 小提琴課</b><small lang="en">Lessons in Cantonese, in London and online</small></span><i aria-hidden="true">→</i></a>
+  <a href="mandarin-piano-lessons/"><span lang="zh-Hans"><b>普通话钢琴 / 小提琴课</b><small lang="en">Lessons in Mandarin, in London and online</small></span><i aria-hidden="true">→</i></a>
+  <a href="exam-guide/"><span><b>ABRSM Exam Guide</b><small>Piano 2027 &amp; 2028, for teachers and parents</small></span><i aria-hidden="true">→</i></a>
 </section>
 
 <!-- ABOUT -->
