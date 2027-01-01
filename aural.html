@@ -200,6 +200,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .recbtn.rec{background:linear-gradient(180deg,#F2B3A3,#E07A62);border-color:#B4432E;box-shadow:0 4px 0 -1px #B4432E}
 
 /* notation */
+.sfold{margin-top:.9rem}.sfold summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 1rem;border-radius:14px;border:1px solid var(--line);background:var(--paper2);font-weight:500;color:var(--gold-d)}.sfold summary::before{content:'♪';margin-right:.6rem}.sfold summary::-webkit-details-marker{display:none}
 .clefpick{display:flex;align-items:center;gap:.4rem;font-size:.82rem;color:var(--ink3)}
 .clefpick button{padding:.55rem .9rem;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--paper2);color:var(--ink2)}
 .clefpick button[aria-pressed="true"]{background:var(--mari-l);border-color:var(--mari-d);color:var(--ink)}
@@ -847,10 +848,13 @@ function genPulse(g) {
   var ev = melodyEvents(K, rh, degs, 0, 0.5);
   ev.forEach(function (e) { if (mod(e.b, bl) === 0) e.v = 0.66; });
   var prog = progression(bars, K.m);
+  var lhN = [];
   prog.forEach(function (r, b) {
     var s = b * bl, bass = deg2midi(K, r) - 24, ch = triad(r).map(function (d) { return deg2midi(K, d) - 12; });
     function chord(at, v) { ch.forEach(function (m) { ev.push({ m: m, b: s + at, d: 0.42, v: v }); }); }
     ev.push({ m: bass, b: s, d: bu * 0.9, v: 0.62 });
+    var nB = { ps: [spellIn(K, bass)], dur: meter === '6/8' ? 0.5 : 1 }, nC = { ps: ch.map(function (m) { return spellIn(K, m); }), dur: nB.dur }, n5 = { ps: [spellIn(K, deg2midi(K, r + 4) - 24)], dur: nB.dur };
+    lhN = lhN.concat({ '2/4': [nB, nC], '3/4': [nB, nC, nC], '4/4': [nB, nC, n5, nC], '6/8': [nB, nC, nC, n5, nC, nC] }[meter]);
     if (meter === '2/4') chord(1, 0.3);
     if (meter === '3/4') { chord(1, 0.28); chord(2, 0.26); }
     if (meter === '4/4') { chord(1, 0.28); ev.push({ m: deg2midi(K, r + 4) - 24, b: s + 2, d: 0.9, v: 0.46 }); chord(3, 0.28); }
@@ -860,6 +864,7 @@ function genPulse(g) {
   var total = bars * bl, beats = [];
   for (var b = 0; b < total - 0.001; b += bu) beats.push(b);
   return {
+    score: { K: K, meter: meter, bars: bars, staves: [{ clef: 'treble', notes: on.map(function (o, i) { return { ps: [spellDeg(K, degs[i])], dur: o.d }; }) }, { clef: 'bass', notes: lhN }] },
     kind: 'pulse', meter: meter, K: K, bpm: bpm, events: ev, beats: beats, perBar: bl / bu, total: total,
     answer: METER_LABEL[meter], options: meters.map(function (m) { return METER_LABEL[m]; }),
     why: meter === '6/8' ? 'Two strong beats in each bar, and each beat splits into three quavers: count 1-and-a, 2-and-a.'
@@ -1075,7 +1080,7 @@ function composeListening(g, fix) {
   };
   var rh = []; for (var b = 0; b < bars; b++) rh.push(barFromCells(texture === 'chordal' ? 'romantic' : style, meter, b === bars - 1));
   var roots = mode === 'none' ? [] : progression(bars, mode);
-  var on = onsets(rh), ev = [];
+  var on = onsets(rh), ev = [], sM = [], sL = [], sH = [], wr = function (L, t, d, ms) { L.push({ t: t, dur: d, ps: ms.map(function (m) { return spellIn(K, m); }) }); };   // sM tune, sL left hand, sH held notes
   var lo = mode === 'none' ? 0 : 0, hi = mode === 'none' ? 8 : 9, prev = mode === 'none' ? 3 : pick([2, 4, 7]);
   on.forEach(function (o, i) {
     var bi = Math.floor(o.b / bl + 1e-6), first = Math.abs(o.b - bi * bl) < 1e-6, d;
@@ -1094,6 +1099,7 @@ function composeListening(g, fix) {
     if (mode !== 'none' && bi === 3 && on[i + 1] && Math.floor(on[i + 1].b / bl + 1e-6) === 4) d = [4, 1, 6].sort(function (a, c) { return Math.abs(a - prev) - Math.abs(c - prev); })[0];
     prev = d;
     var dur = artic === 'staccato' ? Math.min(o.d * 0.42, 0.45) : o.d * 1.03;
+    wr(sM, o.b, o.d, [deg2midi(K, d)]);
     ev.push({ m: deg2midi(K, d), b: o.b, d: dur, v: dv(o.b) * (first ? 1.06 : 0.94) });
   });
   var av = function (b) { return dv(b) * (texture === 'contrapuntal' ? 0.78 : texture === 'chordal' ? 0.68 : 0.56); };
@@ -1102,33 +1108,42 @@ function composeListening(g, fix) {
     var s = bi * bl;
     if (mode === 'none') {
       var base = K.tonic - 12 + pick([0, 2, 4, 6]) - (bi % 2) * 2;
-      ev.push({ m: base - 12, b: s, d: bl * 0.9 * sd, v: av(s) });
+      ev.push({ m: base - 12, b: s, d: bl * 0.9 * sd, v: av(s) }); wr(sH, s, bl, [base - 12]);
+      for (var w = 0; w < bl; w++) { sL.push({ t: s + w, dur: 0.5, ps: [] }); wr(sL, s + w + 0.5, 0.5, [base, base + 5, base + 10]); }
       for (var t = 0.5; t < bl; t += 1) [0, 5, 10].forEach(function (iv) { ev.push({ m: base + iv, b: s + t, d: 0.3, v: av(s) * 0.9 }); });
       continue;
     }
     var r2 = roots[bi];
     if (texture === 'melody' && style === 'classical') {
       var alb = [r2, r2 + 4, r2 + 2, r2 + 4];
-      for (var q = 0; q < bl * 2; q++) ev.push({ m: deg2midi(K, alb[q % 4]) - 12, b: s + q * 0.5, d: 0.5 * (artic === 'staccato' ? 0.45 : 1), v: av(s + q * 0.5) * (q % 4 === 0 ? 1 : 0.8) });
+      for (var q = 0; q < bl * 2; q++) wr(sL, s + q * 0.5, 0.5, [deg2midi(K, alb[q % 4]) - 12]), ev.push({ m: deg2midi(K, alb[q % 4]) - 12, b: s + q * 0.5, d: 0.5 * (artic === 'staccato' ? 0.45 : 1), v: av(s + q * 0.5) * (q % 4 === 0 ? 1 : 0.8) });
     } else if (texture === 'melody') {
       var arp = [deg2midi(K, r2 - 14), deg2midi(K, r2 - 10), deg2midi(K, r2 - 7), deg2midi(K, r2 - 5), deg2midi(K, r2 - 3), deg2midi(K, r2 - 5)];
       var n8 = Math.round(bl * 2);
-      for (var q2 = 0; q2 < n8; q2++) ev.push({ m: arp[q2 % 6], b: s + q2 * 0.5, d: artic === 'staccato' ? 0.25 : (bl - q2 * 0.5), v: av(s + q2 * 0.5) * (q2 === 0 ? 1 : 0.75), pedal: artic !== 'staccato' });
+      for (var q2 = 0; q2 < n8; q2++) wr(sL, s + q2 * 0.5, 0.5, [arp[q2 % 6]]), ev.push({ m: arp[q2 % 6], b: s + q2 * 0.5, d: artic === 'staccato' ? 0.25 : (bl - q2 * 0.5), v: av(s + q2 * 0.5) * (q2 === 0 ? 1 : 0.75), pedal: artic !== 'staccato' });
     } else if (texture === 'contrapuntal') {
       var nr = bi < bars - 1 ? roots[bi + 1] : 0, cur = r2 - 7, step = meter === '6/8' ? 0.5 : (speed === 'fast' ? 1 : 0.5), slots = Math.round(bl / step);
       for (var q3 = 0; q3 < slots; q3++) {
         var target = nr - 7 + (Math.abs(nr - 7 - cur) > 3 ? (nr - 7 > cur ? -7 : 7) : 0);
         if (q3 > 0) cur += target > cur ? 1 : target < cur ? -1 : pick([-1, 1]);
+        wr(sL, s + q3 * step, step, [deg2midi(K, cur) - 12]);
         ev.push({ m: deg2midi(K, cur) - 12, b: s + q3 * step, d: step * (artic === 'staccato' ? 0.45 : 0.98), v: av(s + q3 * step) });
       }
     } else {
       for (var t2 = 0; t2 < bl; t2 += 1) {
+        wr(sL, s + t2, 1, [deg2midi(K, r2 - 7) - 12].concat(triad(r2).map(function (dg) { return deg2midi(K, mod(dg, 7)) - 12; })));
         ev.push({ m: deg2midi(K, r2 - 7) - 12, b: s + t2, d: 0.98, v: av(s + t2) });
         triad(r2).forEach(function (dg) { ev.push({ m: deg2midi(K, mod(dg, 7)) - 12, b: s + t2, d: 0.98, v: av(s + t2) * 0.8 }); });
       }
     }
   }
   // final bar: hold a closing chord
+  wr(sH, total - bl, bl, mode === 'none' ? [K.tonic - 24] : [deg2midi(K, 0) - 24].concat(triad(0).map(function (dg) { return deg2midi(K, dg) - 12; })));
+  var DM = { f: 'f', p: 'p', cresc: 'p, crescendo', dim: 'f, diminuendo', fp: 'f', pf: 'p' }[dyn], lhv = [{ notes: sL, dir: 'up' }, { notes: sH, dir: 'down' }];
+  var mk = [{ t: 0, text: (speed === 'fast' ? 'Fast' : 'Slow') + ' · ' + artic + ' · ' + DM }];
+  if (dyn === 'fp' || dyn === 'pf') mk.push({ t: total / 2, text: dyn === 'fp' ? 'suddenly p' : 'suddenly f' });
+  if (tch === 'rit') mk.push({ t: total - 2 * bl, text: 'rit.' }); if (tch === 'accel') mk.push({ t: 2 * bl, text: 'accelerando' });
+  var score = { K: K, meter: meter, bars: bars, staves: [{ clef: 'treble', voices: [{ notes: sM }] }, { clef: clefFor([{ notes: sL }]), voices: lhv }], marks: mk };
   if (mode !== 'none') triad(0).forEach(function (dg) { ev.push({ m: deg2midi(K, dg) - 12, b: total - bl, d: bl * (artic === 'staccato' ? 0.3 : 1), v: av(total - bl) * 0.8, pedal: true }); });
   ev.push({ m: (mode === 'none' ? K.tonic : deg2midi(K, 0)) - 24, b: total - bl, d: bl * (artic === 'staccato' ? 0.3 : 1), v: av(total - bl), pedal: true });
 
@@ -1168,11 +1183,14 @@ function composeListening(g, fix) {
     var STR_OPT = { binary: 'Binary (A B): two different sections', ternary: 'Ternary (A B A): the opening comes back at the end', rondo: 'Rondo (A B A C A): the opening keeps returning' };
     addQ('form', 'Structure', 'How is the piece built?', STR_OPT[form], [STR_OPT.binary, STR_OPT.ternary, STR_OPT.rondo],
       form === 'ternary' ? 'The opening 8 bars came back at the end after a contrasting middle section' + (mode !== 'none' ? ' in ' + K2.n : '') + '.' : 'Two 8-bar sections, the second with new music. The opening did not come back.');
+    // the returning A is the same music, so the score prints A and B once
+    score.staves.forEach(function (S, i) { S.voices.forEach(function (V, k) { V.notes = V.notes.concat(B.score.staves[i].voices[k].notes.map(function (n) { return Object.assign({}, n, { t: n.t + bars * bl }); })); }); });
+    score.marks[0].text = 'A · ' + score.marks[0].text; score.marks.push({ t: bars * bl, text: 'B' + (form === 'ternary' && mode !== 'none' ? ' · in ' + K2.n : '') }); score.bars = bars * 2; score.back = form === 'ternary';
     bars = bars * secs.length; total = total * secs.length;
   }
   return {
     kind: 'listen', style: style, meter: meter, mode: mode, K: K, speed: speed, tch: tch, artic: artic, dyn: dyn, texture: texture,
-    bpm: bpm, tempoAt: tempoAt, events: ev, questions: Q, total: total, bars: bars,
+    score: score, bpm: bpm, tempoAt: tempoAt, events: ev, questions: Q, total: total, bars: bars,
     about: 'An original piece in a ' + PERIOD[style].replace(/ \(.*\)/, '') + ' style, ' + (mode === 'none' ? 'in whole-tone harmony' : 'in ' + K.n) + ', ' + meter + ' time, ' + bars + ' bars.'
   };
 }
@@ -1182,7 +1200,8 @@ function composeListening(g, fix) {
    All music is original and composed in the browser; nothing is copied from ABRSM's specimen tests. */
 function accCount(k) { return keySig(makeKey(k, 64)).filter(function (x) { return x; }).length; }
 function keysUpTo(n, mode) { return KEY_LIST.filter(function (k) { return accCount(k) <= n && (!mode || k.m === mode); }); }
-function spellIn(K, midi) { var i = K.scale.indexOf(mod(midi - K.tonic, 12)); return spell(midi, mod(K.L + i, 7)); }
+function clefFor(voices) { var m = []; voices.forEach(function (V) { V.notes.forEach(function (n) { n.ps.forEach(function (p) { m.push(p.midi); }); }); }); return sum(m) / m.length >= 60 ? 'treble' : 'bass'; }
+function spellIn(K, midi) { if (K.m === 'none') return spell(midi, [0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6][mod(midi, 12)]); var i = K.scale.indexOf(mod(midi - K.tonic, 12)); return spell(midi, mod(K.L + i, 7)); }
 
 /* -- chords and four-part voicing -- */
 var DEG = { I: 0, II: 1, IV: 3, V: 4, VI: 5 };
@@ -1254,7 +1273,7 @@ function voiceChords(chords, o) {
 }
 /* Turn voicings into a played phrase; the tune gets passing notes where it moves by a third. */
 function chorale(chords, vs, durs, at) {
-  var ev = [], top = [], bass = [], t = 0;
+  var ev = [], top = [], alto = [], tenor = [], bass = [], t = 0;
   vs.forEach(function (v, i) {
     var d = durs[i], K = chords[i].K, nx = vs[i + 1], pass = null;
     if (nx && d >= 1 && chords[i + 1].K === K) {
@@ -1265,10 +1284,10 @@ function chorale(chords, vs, durs, at) {
     ev.push({ m: v[0], b: at + t, d: d * 0.97, v: 0.44 + last }, { m: v[1], b: at + t, d: d * 0.97, v: 0.34 }, { m: v[2], b: at + t, d: d * 0.97, v: 0.34 });
     if (pass != null) { ev.push({ m: v[3], b: at + t, d: d / 2, v: 0.6 }, { m: pass, b: at + t + d / 2, d: d / 2, v: 0.54 }); top.push({ ps: [spellIn(K, v[3])], dur: d / 2 }, { ps: [spellIn(K, pass)], dur: d / 2 }); }
     else { ev.push({ m: v[3], b: at + t, d: d * 0.97, v: 0.6 }); top.push({ ps: [spellIn(K, v[3])], dur: d }); }
-    bass.push({ ps: [spellIn(K, v[0])], dur: d });
+    bass.push({ ps: [spellIn(K, v[0])], dur: d }); tenor.push({ ps: [spellIn(K, v[1])], dur: d }); alto.push({ ps: [spellIn(K, v[2])], dur: d });
     t += d;
   });
-  return { ev: ev, top: top, bass: bass, len: t };
+  return { ev: ev, len: t, staves: [{ clef: 'treble', voices: [{ notes: top, dir: 'up' }, { notes: alto, dir: 'down' }] }, { clef: 'bass', voices: [{ notes: tenor, dir: 'up' }, { notes: bass, dir: 'down' }] }] };
 }
 function trochee(meter, n) { var p = { '2/4': [1, 1], '3/4': [2, 1], '4/4': [2, 2] }[meter], d = []; for (var i = 0; i < n - 1; i++) d.push(p[i % 2]); d.push(BL[meter]); return d; }
 
@@ -1316,7 +1335,7 @@ function genCadence(g) {
     kind: 'cadence', g: g, K: K, meter: meter, bpm: 84 + rnd(14), events: ev, phraseAt: at, options: types, answer: type, type: type, seq: chords.map(function (c) { return c.name; }),
     why: CAD_WHY[type] + ' Chords: ' + tail.map(function (n) { return n + ' (' + chordLetters(K, n) + ')'; }).join(' – ') + '.',
     tail: tail, chordOpts: CHORD_OPTS[g] || null, chordEvents: all, singles: tv.map(function (v) { return blk(v, 0, 2.4); }), bars: 4,
-    top: A.top, bass: A.bass
+    score: { K: K, meter: meter, bars: 4, staves: A.staves, labels: tail.map(function (n, i) { return { t: sum(durs.slice(0, 7 - tail.length + i)), text: n }; }) }
   };
 }
 
@@ -1343,7 +1362,8 @@ function genPassage(mode) {
     vs = voiceChords(chords, { topTonic: true });
   }
   var meter = pick(['3/4', '4/4']), durs = trochee(meter, 11), A = chorale(chords, vs, durs, 2.5), lab = function (n) { return n + ' (' + relKey(K, n).n + ')'; };
-  return { K: K, N: N, meter: meter, mode: mode, bpm: 92 + rnd(16), events: keyChordEvents(K, 0).concat(A.ev), phraseAt: 2.5, name: ans, answer: lab(ans), options: names.map(lab), why: 'From ' + K.n + ' to ' + N.n + '. ' + MOD_WHY[ans], vs: vs };
+  return { K: K, N: N, meter: meter, mode: mode, bpm: 92 + rnd(16), events: keyChordEvents(K, 0).concat(A.ev), phraseAt: 2.5, name: ans, answer: lab(ans), options: names.map(lab), why: 'From ' + K.n + ' to ' + N.n + '. ' + MOD_WHY[ans], vs: vs,
+    score: { K: K, meter: meter, bars: 6, staves: A.staves, marks: [{ t: 0, text: K.n }, { t: sum(durs.slice(0, 4)), text: '→ ' + N.n }], labels: chords.map(function (c, i) { return { t: sum(durs.slice(0, i)), text: c.name }; }).slice(-2) } };
 }
 function genModulation(g) {
   var p = g === 7 ? [genPassage('major')] : [genPassage('major'), genPassage('minor')];
@@ -1435,7 +1455,8 @@ function genParts(g) {             // from memory, played twice: G6 upper of two
   return {
     kind: 'echo', g: g, K: K, meter: P.meter, bpm: P.meter === '6/8' ? 1.5 * (52 + rnd(8)) : 78 + rnd(14), P: P, T: T, twoPart: true, twice: true, bars: 4,
     events: intro.concat(countIn(P.meter, 3.5), sh(phr, at), sh(phr, at + P.len + 2)), soloEvents: solo, phraseAt: at,
-    target: mel.map(function (e) { return e.m; }), start: spellDeg(K, start), notes: partNotes(P, T)
+    target: mel.map(function (e) { return e.m; }), start: spellDeg(K, start), notes: partNotes(P, T),
+    score: { K: K, meter: P.meter, bars: 4, staves: P.parts.map(function (_, i) { var n = partNotes(P, i); return { notes: n, clef: clefFor([{ notes: n }]), you: i === T ? 'YOUR PART' : null }; }).reverse() }
   };
 }
 function genSightParts(g) {        // from the score: G6 melody with accompaniment, G7 upper of two, G8 lower of two
@@ -1456,10 +1477,13 @@ function genSightParts(g) {        // from the score: G6 melody with accompanime
     acc.push({ m: deg2midi(K, r) - 24, b: s0, d: BL[meter] * 0.95, v: 0.4 });
     for (var t = 0; t < BL[meter]; t++) inv.forEach(function (x) { acc.push({ m: deg2midi(K, x), b: s0 + t, d: 0.85, v: t === 0 ? 0.3 : 0.24 }); });
   }); else acc = partEvents(P, 1 - T, at, 0.55);
-  var mel = partEvents(P, T, at, 0.6), clicks = countIn(meter, 3.5);
+  var mel = partEvents(P, T, at, 0.6), clicks = countIn(meter, 3.5), accS = null;
+  if (g === 6) { var lh = [], rhd = [], bb = acc.filter(function (e) { return e.v === 0.4; }); bb.forEach(function (e) { lh.push({ t: e.b - at, dur: BL[meter], ps: [spellIn(K, e.m)] }); });
+    for (var q = 0; q < P.len; q++) rhd.push({ t: q, dur: 1, ps: acc.filter(function (e) { return e.v !== 0.4 && Math.abs(e.b - at - q) < 1e-6; }).map(function (e) { return spellIn(K, e.m); }) });
+    accS = [{ clef: 'treble', notes: rhd }, { clef: 'bass', notes: lh }]; }
   return {
     kind: 'sight', g: g, acc: true, K: K, meter: meter, bpm: 72 + rnd(10), P: P, T: T, events: intro, accEvents: intro.concat(clicks, acc), demoEvents: intro.concat(clicks, acc, mel), phraseAt: at,
-    target: mel.map(function (e) { return e.m; }), notes: partNotes(P, T), other: g === 6 ? null : partNotes(P, 1 - T)
+    target: mel.map(function (e) { return e.m; }), notes: partNotes(P, T), other: g === 6 ? null : partNotes(P, 1 - T), accStaves: accS
   };
 }
 
@@ -1525,57 +1549,95 @@ var Notation = (function () {
   var GL = { '-1': '♭', '0': '♮', '1': '♯' }, CLEF_DY = 9;
   function clefMark(x, y, bass) { return bass ? '<text x="' + x + '" y="' + (y(6) + CLEF_DY) + '" font-size="36" class="clef">𝄢</text>' : '<text x="' + x + '" y="' + (y(2) + 12.5) + '" font-size="46" class="clef">𝄞</text>'; }
   var CSS = '<style>.sl{stroke:var(--ink2);stroke-width:1}.bl{stroke:var(--ink2);stroke-width:1.2}.clef{font-family:var(--music);fill:var(--ink)}.acc{font-family:var(--music);fill:var(--ink)}.ts{font-family:var(--serif);font-weight:700;font-size:19px;fill:var(--ink);text-anchor:middle}</style>';
-  /* two staves, notes lined up by time, two bars to a line so it stays readable on a phone.
-     staves: [{ notes, clef, you }] top first */
+  /* Any number of staves, lined up by time.
+     staves: [{ clef, you, hl, notes | voices: [{ notes, dir }] }] top first. A note is { ps: [pitches], dur, t? }; no pitches = a rest.
+     o: K, meter, cap, perLine, labels [{ t, text }] under the music, marks [{ t, text }] above it */
   function system(staves, o) {
-    var bl = BL[o.meter], sig = keySig(o.K), total = sum(staves[0].notes.map(function (n) { return n.dur; })), bars = Math.round(total / bl), html = '';
-    staves.forEach(function (S) { var t = 0; S.ev = S.notes.map(function (n) { var e = { t: t, n: n }; t += n.dur; return e; }); });
-    var need = 0, ln;
-    for (ln = 0; ln < bars; ln += 2) need = Math.max(need, line(ln, Math.min(bars, ln + 2), 1, true).w);
-    for (ln = 0; ln < bars; ln += 2) { var m0 = line(ln, Math.min(bars, ln + 2), 1, true); html += line(ln, Math.min(bars, ln + 2), 1 + (need - m0.w) / m0.flex); }   // every line the same width, so notes stay one size
+    var bl = BL[o.meter], bu = BEAT[o.meter], sig = o.K.m === 'none' ? [0, 0, 0, 0, 0, 0, 0] : keySig(o.K), total = 0, html = '', EPS = 1e-6;
+    staves.forEach(function (S) {
+      var off = S.clef === 'bass' ? 18 : 30;
+      S.vs = (S.voices || [{ notes: S.notes }]).map(function (V) {
+        var t = 0, ev = V.notes.map(function (n) { if (n.t != null) t = n.t; var e = { t: t, d: n.dur, ps: n.ps, P: n.ps.map(function (q) { return q.oct * 7 + q.letter - off; }).sort(function (a, b) { return a - b; }) }; t += n.dur; total = Math.max(total, t); return e; }), g = null;
+        ev.forEach(function (e) {                                                                // beam quavers and semiquavers inside each beat
+          var beat = Math.floor(e.t / bu + EPS);
+          if (e.d >= 1 || !e.ps.length) { g = null; return; }
+          if (!g || g.beat !== beat || Math.abs(g.end - e.t) > EPS) { g = { beat: beat, n: [] }; }
+          g.n.push(e); g.end = e.t + e.d; e.g = g;
+        });
+        ev.forEach(function (e) { var all = e.g ? [].concat.apply([], e.g.n.map(function (x) { return x.P; })) : e.P; e.up = V.dir ? V.dir === 'up' : all.length ? (Math.min.apply(null, all) + Math.max.apply(null, all)) / 2 < 4 : true; });
+        return { ev: ev, dir: V.dir };
+      });
+    });
+    var bars = Math.round(total / bl), per = o.perLine || 2, need = 0, ln;
+    for (ln = 0; ln < bars; ln += per) need = Math.max(need, line(ln, Math.min(bars, ln + per), 1, true).w);
+    for (ln = 0; ln < bars; ln += per) { var m0 = line(ln, Math.min(bars, ln + per), 1, true); html += line(ln, Math.min(bars, ln + per), 1 + (need - m0.w) / m0.flex); }   // every line the same width, so notes stay one size
     function line(b0, b1, k, measure) {
-      var gap = 9, out = [], x0 = 4 + 34, nS = sig.filter(function (a) { return a === 1; }).length, nF = sig.filter(function (a) { return a === -1; }).length, xs = {};
-      x0 += (nS + nF) * 9 + 4 + (b0 === 0 ? 24 : 0) + 12;
-      var ts = [], x = x0, barX = [], flex = 0;
-      staves.forEach(function (S) { S.ev.forEach(function (e) { if (e.t >= b0 * bl - 1e-6 && e.t < b1 * bl - 1e-6 && ts.indexOf(e.t) < 0) ts.push(e.t); }); });
+      var gap = 9, out = [], nS = sig.filter(function (a) { return a === 1; }).length, nF = sig.filter(function (a) { return a === -1; }).length, xs = {}, x = 54 + (nS + nF) * 9 + (b0 === 0 ? 24 : 0), ts = [], barX = [], flex = 0, T0 = b0 * bl - EPS, T1 = b1 * bl - EPS;
+      function here(e) { return e.t >= T0 && e.t < T1; }
+      function key(t) { return Math.round(t * 100); }
+      function needsAcc(q) { return q.acc !== sig[q.letter]; }
+      staves.forEach(function (S) { S.vs.forEach(function (V) { V.ev.forEach(function (e) { if (here(e) && ts.indexOf(key(e.t)) < 0) ts.push(key(e.t)); }); }); });
       ts.sort(function (a, b) { return a - b; });
-      ts.forEach(function (t, i) {
-        if (i && mod(t + 1e-6, bl) < 1e-3) { barX.push(x - 8); x += 8; }
-        var ac = staves.some(function (S) { return S.ev.some(function (e) { return Math.abs(e.t - t) < 1e-6 && e.n.ps[0].acc !== sig[e.n.ps[0].letter]; }); }); if (ac) x += 9;
-        xs[t] = x; var d = (i < ts.length - 1 ? ts[i + 1] : b1 * bl) - t; var adv = 21 + Math.min(d, 2) * 13; flex += adv; x += adv * k;
+      ts.forEach(function (kt, i) {
+        var t = kt / 100;
+        if (i && mod(t + 1e-3, bl) < 2e-3) { barX.push(x - 8); x += 8; }
+        if (staves.some(function (S) { return S.vs.some(function (V) { return V.ev.some(function (e) { return key(e.t) === kt && e.ps.some(needsAcc); }); }); })) x += 10;
+        xs[kt] = x; var d = (i < ts.length - 1 ? ts[i + 1] / 100 : b1 * bl) - t, adv = (d < 0.5 ? 15 : 20) + Math.min(d, 2) * 13; flex += adv; x += adv * k;
       });
       if (measure) return { w: x + 6, flex: flex };
-      var W = x + 6, yTop = 0, tops = [];
+      var W = x + 6, yTop = (o.marks || []).some(function (m) { return m.t >= T0 && m.t < T1; }) ? 16 : 0, tops = [];
+      (o.marks || []).forEach(function (m) { if (m.t >= T0 && m.t < T1) out.push('<text x="' + (m.t < T0 + 0.01 ? 4 : xs[key(m.t)] - 8) + '" y="11" font-size="11.5" fill="var(--mari-d)" font-family="Jost,sans-serif" font-weight="600">' + esc(m.text) + '</text>'); });
       staves.forEach(function (S) {
-        var off = S.clef === 'bass' ? 18 : 30, P = S.ev.map(function (e) { var q = e.n.ps[0]; return q.oct * 7 + q.letter - off; }), hi = Math.max(S.clef === 'bass' ? 11 : 13, Math.max.apply(null, P) + 1), lo = Math.min(S.clef === 'bass' ? -3 : -5, Math.min.apply(null, P) - 1);
-        var top = yTop + (hi - 8) * gap / 2 + (S.you ? 17 : 6); tops.push(top); yTop = top + 36 + (-lo) * gap / 2 + 6;
+        var hi = S.clef === 'bass' ? 11 : 13, lo = S.clef === 'bass' ? -3 : -5;
+        S.vs.forEach(function (V) { V.ev.forEach(function (e) { if (here(e) && e.P.length) { hi = Math.max(hi, e.P[e.P.length - 1] + (e.up && e.d < 4 ? 7 : 1)); lo = Math.min(lo, e.P[0] - (!e.up && e.d < 4 ? 7 : 1)); } }); });
+        var top = yTop + (hi - 8) * gap / 2 + (S.you ? 17 : 5); tops.push(top); yTop = top + 36 + (-lo) * gap / 2 + 5;
         function y(p) { return top + 36 - p * gap / 2; }
         for (var l = 0; l < 5; l++) out.push('<line x1="2" x2="' + W + '" y1="' + (top + l * gap) + '" y2="' + (top + l * gap) + '" class="sl"/>');
         if (S.you) out.push('<text x="34" y="' + (top - (hi - 8) * gap / 2 - 4) + '" font-size="10.5" letter-spacing="1" fill="var(--mari-d)" font-family="Jost,sans-serif" font-weight="600">' + esc(S.you) + '</text>');
         out.push(clefMark(4, y, S.clef === 'bass'));
-        var xx = 38; (nS ? SHARP_ORDER.slice(0, nS) : FLAT_ORDER.slice(0, nF)).forEach(function (k) { out.push('<text x="' + xx + '" y="' + (y(k[1] - (S.clef === 'bass' ? 2 : 0)) + (nS ? 5.5 : 3.5)) + '" font-size="17" class="acc">' + (nS ? '♯' : '♭') + '</text>'); xx += 9; });
+        var xx = 38; (nS ? SHARP_ORDER.slice(0, nS) : FLAT_ORDER.slice(0, nF)).forEach(function (q) { out.push('<text x="' + xx + '" y="' + (y(q[1] - (S.clef === 'bass' ? 2 : 0)) + (nS ? 5.5 : 3.5)) + '" font-size="17" class="acc">' + (nS ? '♯' : '♭') + '</text>'); xx += 9; });
         if (b0 === 0) { var m = o.meter.split('/'); out.push('<text x="' + (xx + 11) + '" y="' + (top + 16) + '" class="ts">' + m[0] + '</text><text x="' + (xx + 11) + '" y="' + (top + 34) + '" class="ts">' + m[1] + '</text>'); }
-        S.ev.forEach(function (e, i) {
-          if (xs[e.t] == null || e.t < b0 * bl - 1e-6 || e.t >= b1 * bl - 1e-6) return;
-          var q = e.n.ps[0], X = xs[e.t], p = P[i], d = e.n.dur, col = (S.hl || []).indexOf(i) >= 0 ? 'var(--bad)' : S.you ? 'var(--mari-d)' : 'var(--ink)', l;
-          for (l = -2; l >= p; l -= 2) out.push('<line x1="' + (X - 9) + '" x2="' + (X + 9) + '" y1="' + y(l) + '" y2="' + y(l) + '" class="sl"/>');
-          for (l = 10; l <= p; l += 2) out.push('<line x1="' + (X - 9) + '" x2="' + (X + 9) + '" y1="' + y(l) + '" y2="' + y(l) + '" class="sl"/>');
-          if (q.acc !== sig[q.letter]) out.push('<text x="' + (X - 17) + '" y="' + (y(p) + (q.acc === -1 ? 3.5 : 5)) + '" font-size="16" class="acc">' + (GL[q.acc] || (q.acc === 2 ? '𝄪' : '')) + '</text>');
-          var open = d >= 2;
-          out.push('<ellipse cx="' + X + '" cy="' + y(p) + '" rx="5.4" ry="3.9" transform="rotate(-22 ' + X + ' ' + y(p) + ')" fill="' + (open ? 'none' : col) + '" stroke="' + col + '" stroke-width="' + (open ? 1.7 : 1) + '"/>');
-          if ([3, 1.5, 0.75].indexOf(d) >= 0) out.push('<circle cx="' + (X + 10) + '" cy="' + (y(p) - (mod(p, 2) === 0 ? 2.5 : 0)) + '" r="1.7" fill="' + col + '"/>');
-          if (d < 4) {
-            var up = p < 4, sx = up ? X + 5 : X - 5, y2 = y(p) + (up ? -30 : 30), sg = up ? 1 : -1, fl = d === 0.5 || d === 0.75 ? 1 : d === 0.25 ? 2 : 0;
-            out.push('<line x1="' + sx + '" x2="' + sx + '" y1="' + y(p) + '" y2="' + y2 + '" stroke="' + col + '" stroke-width="1.3"/>');
-            for (var f = 0; f < fl; f++) out.push('<path d="M' + sx + ' ' + (y2 + sg * f * 7) + ' c 1 ' + 6 * sg + ' 9 ' + 8 * sg + ' 7 ' + 17 * sg + '" fill="none" stroke="' + col + '" stroke-width="1.6"/>');
-          }
+        S.vs.forEach(function (V, vi) {
+          V.ev.forEach(function (e, i) {
+            if (!here(e)) return;
+            var X = xs[key(e.t)], d = e.d, col = (S.hl || []).indexOf(i) >= 0 ? 'var(--bad)' : S.you ? 'var(--mari-d)' : 'var(--ink)', open = d >= 2, l;
+            if (vi && S.vs[0].ev.some(function (f) { return key(f.t) === key(e.t) && f.P.some(function (a) { return e.P.some(function (b) { return Math.abs(a - b) < 2 && !(a === b && f.d === e.d); }); }); })) X += 13;   // two voices too close: step the second one aside
+            e.X = X; e.col = col;
+            if (!e.ps.length) { out.push('<text x="' + (X - 4) + '" y="' + (y(4) + 7) + '" font-size="24" class="acc">' + (d >= 1 ? '𝄽' : '𝄾') + '</text>'); return; }
+            for (l = -2; l >= e.P[0]; l -= 2) out.push('<line x1="' + (X - 9) + '" x2="' + (X + 9) + '" y1="' + y(l) + '" y2="' + y(l) + '" class="sl"/>');
+            for (l = 10; l <= e.P[e.P.length - 1]; l += 2) out.push('<line x1="' + (X - 9) + '" x2="' + (X + 9) + '" y1="' + y(l) + '" y2="' + y(l) + '" class="sl"/>');
+            var off = S.clef === 'bass' ? 18 : 30;
+            e.ps.forEach(function (q) {
+              var pp = q.oct * 7 + q.letter - off, sec = e.P.indexOf(pp - 1) >= 0 ? 9 : 0, hx = X + sec;
+              if (needsAcc(q)) out.push('<text x="' + (X - 17) + '" y="' + (y(pp) + (q.acc === -1 ? 3.5 : 5)) + '" font-size="16" class="acc">' + (GL[q.acc] || (q.acc === 2 ? '𝄪' : '')) + '</text>');
+              out.push('<ellipse cx="' + hx + '" cy="' + y(pp) + '" rx="5.4" ry="3.9" transform="rotate(-22 ' + hx + ' ' + y(pp) + ')" fill="' + (open ? 'none' : col) + '" stroke="' + col + '" stroke-width="' + (open ? 1.7 : 1) + '"/>');
+              if ([3, 1.5, 0.75].indexOf(d) >= 0) out.push('<circle cx="' + (hx + 10) + '" cy="' + (y(pp) - (mod(pp, 2) === 0 ? 2.5 : 0)) + '" r="1.7" fill="' + col + '"/>');
+            });
+            if (d >= 4) return;
+            var up = e.up, sg = up ? 1 : -1, sx = X + 5 * sg, from = up ? y(e.P[0]) : y(e.P[e.P.length - 1]), tip = (up ? y(e.P[e.P.length - 1]) : y(e.P[0])) - 28 * sg, G = e.g && e.g.n.length > 1 ? e.g.n : null;
+            if (G) tip = (up ? Math.min : Math.max).apply(null, G.map(function (x) { return (up ? y(x.P[x.P.length - 1]) : y(x.P[0])) - 26 * sg; }));
+            out.push('<line x1="' + sx + '" x2="' + sx + '" y1="' + from + '" y2="' + tip + '" stroke="' + col + '" stroke-width="1.3"/>');
+            if (!G) { for (var f = 0, fl = d === 0.25 ? 2 : d < 1 ? 1 : 0; f < fl; f++) out.push('<path d="M' + sx + ' ' + (tip + sg * f * 7) + ' c 1 ' + 6 * sg + ' 9 ' + 8 * sg + ' 7 ' + 17 * sg + '" fill="none" stroke="' + col + '" stroke-width="1.6"/>'); return; }
+            if (G[G.length - 1] !== e) return;
+            var bar = function (a, b, yy) { out.push('<line x1="' + (a - 0.6) + '" x2="' + (b + 0.6) + '" y1="' + yy + '" y2="' + yy + '" stroke="' + col + '" stroke-width="4"/>'); };
+            bar(G[0].X + 5 * sg, sx, tip + 2 * sg);
+            G.forEach(function (n, q) { if (n.d !== 0.25) return; var nx = G[q + 1], pv = G[q - 1], a = n.X + 5 * sg, yy = tip + 8 * sg; if (nx && nx.d === 0.25) bar(a, nx.X + 5 * sg, yy); else if (!pv || pv.d !== 0.25) bar(pv ? a - 8 : a, pv ? a : a + 8, yy); });
+          });
         });
       });
       var A = tops[0], B = tops[tops.length - 1] + 36, V = function (X, w) { out.push('<line x1="' + X + '" x2="' + X + '" y1="' + A + '" y2="' + B + '" stroke="var(--ink2)" stroke-width="' + (w || 1.2) + '"/>'); };
       V(2, 2); barX.forEach(function (X) { V(X); }); if (b1 === bars) { V(W - 5); V(W - 1, 3); } else V(W);
-      return '<svg viewBox="0 0 ' + (W + 1) + ' ' + yTop + '" width="100%" style="max-width:' + Math.round(W * 1.5) + 'px;margin-bottom:.4rem" role="img" aria-label="' + esc(o.label || 'Two-part score') + '">' + CSS + out.join('') + '</svg>';
+      var lb = (o.labels || []).filter(function (m) { return m.t >= T0 && m.t < T1; });
+      lb.forEach(function (m) { out.push('<text x="' + xs[key(m.t)] + '" y="' + (yTop + 13) + '" font-size="15" text-anchor="middle" fill="var(--ok)" font-family="Cormorant Garamond,serif" font-weight="700" style="font-variant-numeric:lining-nums">' + esc(m.text) + '</text>'); });
+      if (lb.length) yTop += 20;
+      return '<svg viewBox="0 0 ' + (W + 1) + ' ' + yTop + '" width="100%" style="max-width:' + Math.round(W * 1.5) + 'px;margin-bottom:.5rem" role="img" aria-label="' + esc(o.label || 'Score') + '">' + CSS + out.join('') + '</svg>';
     }
     return '<div class="score">' + (o.cap ? '<div class="cap">' + esc(o.cap) + '</div>' : '') + html + '</div>';
+  }
+  /* a generator's own score object */
+  function full(sc, cap) {
+    var wide = window.innerWidth > 700, busy = sc.staves.some(function (S) { return (S.voices || [S]).some(function (V) { return V.notes.length / sc.bars > 6; }); });
+    return system(sc.staves, { K: sc.K, meter: sc.meter, cap: cap, labels: sc.labels, marks: sc.marks, perLine: wide ? (busy ? 2 : 4) : busy ? 1 : 2 });
   }
   function svg(notes, o) {
     o = o || {};
@@ -1635,7 +1697,7 @@ var Notation = (function () {
       lines + parts.join('') + '</svg>';
   }
   function block(notes, o) { return '<div class="score">' + (o && o.cap ? '<div class="cap">' + esc(o.cap) + '</div>' : '') + svg(notes, o) + '</div>'; }
-  return { svg: svg, block: block, system: system };
+  return { svg: svg, block: block, system: system, full: full };
 })();
 
 var Mic = (function () {
@@ -1843,6 +1905,7 @@ function markOptions(root, chosen, answer) {
   });
 }
 function nextRow(extra) { return '<div class="row">' + (extra || '') + '<button type="button" class="act primary next" id="nextBtn">Next question →</button></div>'; }
+function scoreFold(q) { return '<details class="sfold"><summary>See the score (' + q.score.bars + ' bars)</summary>' + Notation.full(q.score, q.score.back ? 'After B, the opening A returns unchanged' : 'The score') + '</details>'; }
 function wireNext() { var n = $('#nextBtn'); if (n) n.addEventListener('click', nextQ); }
 
 function playQ(id, o) {
@@ -1889,6 +1952,7 @@ function cardPulse(q, el) {
       var ok = b.dataset.o === q.answer; record(ok); markOptions(el, b.dataset.o, q.answer);
       $('#fb').innerHTML = '<div class="fb ' + (ok ? 'ok' : 'bad') + '"><b>' + (ok ? 'Correct. It is in ' : 'It is in ') + esc(q.answer) + '.</b><span class="why">' + esc(q.why) + '</span></div>' +
         nextRow('<button type="button" class="act" id="countBtn">' + PLAY_SVG + ' Replay with counting</button>');
+      $('#fb').insertAdjacentHTML('beforeend', Notation.full(q.score, 'The score'));
       $('#countBtn').addEventListener('click', function () { playQ('pulse', { count: true }); });
       wireNext();
     });
@@ -1980,7 +2044,7 @@ function cardRhythm(q, el) {
     b.addEventListener('click', function () {
       if (q.done) return; q.done = true;
       var ok = b.dataset.o === q.answer; record(ok); markOptions($('.opts', el), b.dataset.o, q.answer);
-      $('#fb').innerHTML = '<div class="fb ' + (ok ? 'ok' : 'bad') + '"><b>' + (ok ? 'Correct, ' : 'It is in ') + esc(q.answer) + '.</b><span class="why">' + esc(q.why) + '</span></div>' + nextRow();
+      $('#fb').innerHTML = '<div class="fb ' + (ok ? 'ok' : 'bad') + '"><b>' + (ok ? 'Correct, ' : 'It is in ') + esc(q.answer) + '.</b><span class="why">' + esc(q.why) + '</span></div>' + (q.ui.checked ? '' : Notation.block(q.notes, { K: q.K, meter: q.meter, cap: 'The rhythm you heard' })) + nextRow();
       wireNext();
     });
   });
@@ -2025,10 +2089,10 @@ function cardSing(q, el) {
 }
 function clefPick() { return '<div class="clefpick" id="clef" role="group" aria-label="Clef"><span>Read from</span>' + ['treble', 'bass'].map(function (c) { return '<button type="button" data-c="' + c + '" aria-pressed="' + (S.clef === c) + '">' + (c === 'treble' ? 'Treble clef' : 'Bass clef') + '</button>'; }).join('') + '</div>'; }
 function octDown(ns) { return ns.map(function (n) { return { ps: n.ps.map(function (p) { return Object.assign({}, p, { oct: p.oct - 1 }); }), dur: n.dur }; }); }
-function sightScore(q, hl, cap) {
+function sightScore(q, hl, cap, all) {
   var bass = S.clef === 'bass', me = { notes: bass ? octDown(q.notes) : q.notes, clef: S.clef, you: 'YOU SING', hl: hl };
   cap = cap || (q.g === 6 ? 'Sing this melody' : 'Sing the ' + (q.g === 7 ? 'upper' : 'lower') + ' part (in gold)');
-  if (q.g === 6) return Notation.system([me], { K: q.K, meter: q.meter, cap: cap });
+  if (q.g === 6) return Notation.system([me].concat(all ? q.accStaves : []), { K: q.K, meter: q.meter, cap: cap });
   var ot = { notes: q.other, clef: q.g === 7 ? 'bass' : 'treble' };
   return Notation.system(q.g === 7 ? [me, ot] : [ot, me], { K: q.K, meter: q.meter, cap: cap });
 }
@@ -2072,9 +2136,9 @@ function showSingAnswer(q, res) {
   if (res) {
     var pct = Math.round(res.score * 100);
     msg = '<div class="fb ' + (pct >= 85 ? 'ok' : pct >= 60 ? 'mid' : 'bad') + '"><b>' + res.matched + ' of ' + q.target.length + ' notes matched (' + pct + '%).</b><span class="why">' +
-      (res.offset && pct >= 60 ? 'You sang the right shape, but started on a different note from the one given. In the exam, begin on the note you are played.' : pct >= 85 ? 'Lovely, accurate singing.' : 'Notes in ' + (q.acc ? 'red' : 'orange') + ' below are the ones to check. Play it again and hum along quietly first.') + '</span></div>';
+      (res.offset && pct >= 60 ? 'You sang the right shape, but started on a different note from the one given. In the exam, begin on the note you are played.' : pct >= 85 ? 'Lovely, accurate singing.' : 'Notes in ' + (q.acc || q.score ? 'red' : 'orange') + ' below are the ones to check. Play it again and hum along quietly first.') + '</span></div>';
   }
-  $('#fb').innerHTML = msg + (q.acc ? sightScore(q, hl, res ? 'Notes in red are the ones to check' : 'The notes') : Notation.block(q.notes, { K: q.K, meter: q.kind === 'sight' ? null : q.meter, hl: hl, cap: q.kind === 'sight' ? 'The notes' : 'What was played' + (q.twoPart ? ' (' + PART_NAME[q.g] + ')' : '') })) +
+  $('#fb').innerHTML = msg + (q.acc ? sightScore(q, hl, res ? 'Notes in red are the ones to check' : 'The full score', true) : q.score ? (q.score.staves.forEach(function (S) { S.hl = S.you ? hl : null; }), Notation.full(q.score, res && hl.length ? 'The full score. Notes in red are the ones to check' : 'The full score, your part in gold')) : Notation.block(q.notes, { K: q.K, meter: q.kind === 'sight' ? null : q.meter, hl: hl, cap: q.kind === 'sight' ? 'The notes' : 'What was played' + (q.twoPart ? ' (' + PART_NAME[q.g] + ')' : '') })) +
     nextRow(q.soloEvents ? '<button type="button" class="act" id="soloBtn">' + PLAY_SVG + ' Hear the ' + PART_NAME[q.g] + ' alone</button>' : '');
   if (q.soloEvents) $('#soloBtn').addEventListener('click', function () { playQ('echo', { events: q.soloEvents }); });
   wireNext();
@@ -2164,7 +2228,7 @@ function cardListen(q, el) {
     var ok = right / q.questions.length >= 0.75; record(ok);
     $('#subL').hidden = true; $('#subNote').textContent = '';
     $('#fb').innerHTML = '<div class="result"><span class="big">' + right + '/' + q.questions.length + '</span><span class="band">' +
-      (right === q.questions.length ? 'Every feature spotted.' : ok ? 'Good listening. Check the ones in red.' : 'Play it again and listen for one feature at a time.') + '<br><span class="note">' + esc(q.about) + '</span></span></div>' +
+      (right === q.questions.length ? 'Every feature spotted.' : ok ? 'Good listening. Check the ones in red.' : 'Play it again and listen for one feature at a time.') + '<br><span class="note">' + esc(q.about) + '</span></span></div>' + scoreFold(q) +
       nextRow('<button type="button" class="act" id="againBtn">' + PLAY_SVG + ' Hear it again</button>').replace('Next question', 'Next piece');
     $('#againBtn').addEventListener('click', function () { playQ('listen'); });
     wireNext();
@@ -2217,7 +2281,7 @@ function cardCadence(q, el) {
   }
   function finish(ok, head) {
     $('#fb').innerHTML = '<div class="fb ' + (ok ? 'ok' : 'bad') + '"><b>' + esc(head || (ok ? 'Correct: ' : 'It was ') + q.answer.toLowerCase() + '.') + '</b><span class="why">' + esc(q.why) + '</span></div>' +
-      Notation.system([{ notes: q.top, clef: 'treble' }, { notes: q.bass, clef: 'bass' }], { K: q.K, meter: q.meter, cap: 'The tune and the bass' }) + nextRow('<button type="button" class="act" id="againBtn">' + PLAY_SVG + ' Hear it again</button>');
+      Notation.full(q.score, 'The score, with the cadence chords marked') + nextRow('<button type="button" class="act" id="againBtn">' + PLAY_SVG + ' Hear it again</button>');
     $('#againBtn').addEventListener('click', function () { playQ('cadence'); });
     wireNext();
   }
@@ -2237,7 +2301,7 @@ function cardModulation(q, el) {
       b.addEventListener('click', function () {
         if (done) return; done = true; left--;
         var ok = b.dataset.o === p.answer; if (ok) right++; markOptions(row, b.dataset.o, p.answer);
-        $('.mfb', row).innerHTML = '<div class="fb ' + (ok ? 'ok' : 'bad') + '"><b>' + (ok ? 'Correct: ' : 'It was the ') + esc(p.answer.charAt(0).toLowerCase() + p.answer.slice(1)) + '.</b><span class="why">' + esc(p.why) + '</span></div><div class="row"><button type="button" class="act" data-cmp>' + PLAY_SVG + ' Compare the two key chords</button></div>';
+        $('.mfb', row).innerHTML = '<div class="fb ' + (ok ? 'ok' : 'bad') + '"><b>' + (ok ? 'Correct: ' : 'It was the ') + esc(p.answer.charAt(0).toLowerCase() + p.answer.slice(1)) + '.</b><span class="why">' + esc(p.why) + '</span></div><div class="row"><button type="button" class="act" data-cmp>' + PLAY_SVG + ' Compare the two key chords</button></div>' + Notation.full(p.score, 'The score: see where the new key begins');
         $('[data-cmp]', row).addEventListener('click', function () { playQ('modulation', { events: keyChordEvents(p.K, 0).concat(keyChordEvents(p.N, 2.5)) }); });
         if (!left) { q.done = true; record(right === q.passages.length); $('#fb').innerHTML = nextRow(two ? '' : '<button type="button" class="act" id="againBtn">' + PLAY_SVG + ' Hear it again</button>'); if (!two) $('#againBtn').addEventListener('click', function () { playPassage(0); }); wireNext(); }
         else { q.events = q.passages[1 - i].events; q.bpm = q.passages[1 - i].bpm; }
@@ -2258,7 +2322,7 @@ function cardDescribe(q, el) {
     $('#descChk').addEventListener('click', function () {
       if (q.done) return; q.done = true;
       var n = $$('.desc input:checked', el).length, ok = n >= 5; record(ok); $$('.desc input', el).forEach(function (x) { x.disabled = true; }); $('#descChk').hidden = true;
-      $('#fb2').innerHTML = '<div class="fb ' + (ok ? 'ok' : 'mid') + '"><b>' + n + ' of ' + Qs.length + ' features.</b><span class="why">' + (ok ? 'A full description.' : 'Play it again and listen for the ones you missed. Texture, structure, character and style are the best places to start.') + ' ' + esc(q.about) + ' This is a practice guide, not an official mark.</span></div>' + nextRow().replace('Next question', 'Next piece');
+      $('#fb2').innerHTML = '<div class="fb ' + (ok ? 'ok' : 'mid') + '"><b>' + n + ' of ' + Qs.length + ' features.</b><span class="why">' + (ok ? 'A full description.' : 'Play it again and listen for the ones you missed. Texture, structure, character and style are the best places to start.') + ' ' + esc(q.about) + ' This is a practice guide, not an official mark.</span></div>' + scoreFold(q) + nextRow().replace('Next question', 'Next piece');
       wireNext();
     });
   });
