@@ -277,6 +277,10 @@ footer a{color:var(--gold-d)}
 @media (max-width:620px){.fbk-btn{width:64px}.fbk-btn img{width:54px;height:54px}.fbk-tip{bottom:calc(88px + env(safe-area-inset-bottom,0px));width:min(270px,calc(100vw - 28px));padding:.8rem .85rem}.fbk-tip p{margin:.15rem 0 .55rem}.fbk-tip::after{right:30px}}
 .fbk-tip{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(104px + env(safe-area-inset-bottom,0px));z-index:71;width:min(310px,calc(100vw - 28px));background:var(--paper);border:1px solid var(--mari);border-radius:18px;padding:1rem 1.05rem;box-shadow:0 18px 40px -12px rgba(60,35,5,.5);animation:fbkIn .32s cubic-bezier(.2,.9,.3,1)}
 .fbk-tip::after{content:"";position:absolute;right:38px;bottom:-8px;width:14px;height:14px;background:var(--paper);border:solid var(--mari);border-width:0 1px 1px 0;transform:rotate(45deg)}
+.fbk-who{display:block;font-size:.8rem;font-weight:600;color:var(--gold-d);margin-bottom:.1rem}
+.fbk-dots{display:none;gap:5px;padding:.55rem 0 .35rem}.fbk-dots i{width:8px;height:8px;border-radius:50%;background:var(--mari-d);animation:fbkDot 1s infinite}.fbk-dots i:nth-child(2){animation-delay:.15s}.fbk-dots i:nth-child(3){animation-delay:.3s}
+.fbk-tip.typing{width:auto;padding-right:3.2rem}.fbk-tip.typing .fbk-dots{display:flex}.fbk-tip.typing>b,.fbk-tip.typing>p,.fbk-tip.typing>div{display:none}
+@keyframes fbkDot{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-4px);opacity:1}}
 .fbk-tip b{display:block;font-family:var(--serif);font-size:1.3rem;font-weight:600;line-height:1.15}.fbk-tip p{font-size:.9rem;color:var(--ink2);margin:.3rem 0 .8rem}
 .fbk-tip div{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}.fbk-tip b{padding-right:2rem}.fbk-tip .fbk-a{padding:.35rem .2rem;border-radius:14px;font-size:.78rem;line-height:1.25}.fbk-tip .fbk-a i{display:block;font-style:normal;font-size:1.25rem}
 .fbk-tip .fbk-no{position:absolute;right:4px;top:4px;width:44px;height:44px;font-size:1.3rem;color:var(--ink3)}
@@ -434,8 +438,10 @@ footer.wrap{padding-bottom:7.5rem}
 <button type="button" class="fbk-btn" id="fbkBtn" aria-haspopup="dialog" aria-label="Give Eric your feedback"><img src="images/brand/eric-avatar.jpg" alt="" width="66" height="66"><span>Feedback</span></button>
 <div class="fbk-tip" id="fbkTip" role="status" hidden>
   <button type="button" class="fbk-no" id="fbkNo" aria-label="Not now">×</button>
-  <b>Do you like this page?</b>
-  <p>Tell Eric what you think.</p>
+  <span class="fbk-who">Eric</span>
+  <span class="fbk-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+  <b>What do you think?</b>
+  <p>You have a say in making this even better!</p>
   <div><button type="button" class="fbk-a" data-r="Love it"><i>😍</i>Love it</button><button type="button" class="fbk-a" data-r="It's OK"><i>🙂</i>It's OK</button><button type="button" class="fbk-a" data-r="Needs work"><i>🤔</i>Needs work</button></div>
 </div>
 <dialog class="fbk" id="fbk" aria-labelledby="fbkH">
@@ -2683,11 +2689,14 @@ function mockEnd() {
    It never appears while music plays or someone is singing. Closing it keeps it away for a day, sending feedback for 90 days. */
 var Feedback = (function () {
   var DAY = 864e5, answers = 0, box, tip;
-  function quiet() { return (store('fbkAway') || 0) > Date.now(); }
+  /* Eric's bubble comes up 8 seconds into every visit. × closes it for this visit; sending feedback rests it for 90 days. */
+  var away = false;
+  function quiet() { return away || (store('fbkSent') || 0) > Date.now(); }
   function ask() {
     if (quiet() || box.open || !tip.hidden) return;
     if (S.playing || Mic.on) { setTimeout(ask, 2500); return; }
-    tip.hidden = false;
+    tip.hidden = false; if (REDUCED) return;
+    tip.classList.add('typing'); setTimeout(function () { tip.classList.remove('typing'); }, 1000);
   }
   function open() { tip.hidden = true; Piano.stop(); stopMic(); $('#fbkErr').hidden = true; box.showModal(); }
   function close() { box.close(); if (!$('#fbkDone').hidden) { $('#fbkDone').hidden = true; $('#fbkForm').hidden = false; $('#fbkForm').reset(); } }
@@ -2707,19 +2716,19 @@ var Feedback = (function () {
       .catch(function () { err('Sorry, that did not send. Your words are still here: please try again, or email music@cadenza-london.com.'); })
       .then(function () { btn.disabled = false; btn.textContent = 'Send feedback'; });
   }
-  function done() { store('fbkAway', Date.now() + 90 * DAY); $('#fbkForm').hidden = true; $('#fbkDone').hidden = false; $('#fbkDoneH').focus(); }
+  function done() { store('fbkSent', Date.now() + 90 * DAY); $('#fbkForm').hidden = true; $('#fbkDone').hidden = false; $('#fbkDoneH').focus(); }
   return {
     init: function () {
       box = $('#fbk'); tip = $('#fbkTip');
       $('#fbkBtn').addEventListener('click', open);
       $$('.fbk-a', tip).forEach(function (b) { b.addEventListener('click', function () { open(); $$('#fbkForm input[name=rating]').forEach(function (r) { r.checked = r.value === b.dataset.r; }); }); });
-      $('#fbkNo').addEventListener('click', function () { tip.hidden = true; store('fbkAway', Date.now() + DAY); });
+      $('#fbkNo').addEventListener('click', function () { tip.hidden = true; away = true; });
       $('#fbkX').addEventListener('click', close); $('#fbkBack').addEventListener('click', close);
       box.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
       box.addEventListener('click', function (e) { if (e.target === box) close(); });
       $('#fbkForm').addEventListener('submit', send);
       $('#fbkForm').addEventListener('input', function (e) { $('#fbkErr').hidden = true; e.target.removeAttribute('aria-invalid'); });
-      setTimeout(ask, 4000);
+      setTimeout(ask, REDUCED ? 8000 : 7000);          // one second of typing dots, then the words at 8
     },
     answered: function () { if (++answers === 3) setTimeout(ask, 1500); }
   };
