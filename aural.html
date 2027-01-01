@@ -252,6 +252,31 @@ footer a{color:var(--gold-d)}
 .devp pre{white-space:pre-wrap;font-size:.74rem;background:#fff;border:1px solid #F0E2A8;border-radius:8px;padding:.6rem;margin-top:.6rem;max-height:260px;overflow:auto}
 .devp label{display:inline-flex;gap:.35rem;align-items:center}
 
+/* feedback */
+.fbk-btn{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:70;display:inline-flex;align-items:center;gap:.45rem;min-height:46px;padding:0 1.05rem;border-radius:999px;background:var(--ebony);color:#FFF6E3;font-size:.86rem;font-weight:500;box-shadow:0 8px 22px -6px rgba(40,25,10,.55)}
+.fbk-btn:active{transform:scale(.97)}
+.fbk-tip{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:71;width:min(310px,calc(100vw - 28px));background:var(--paper);border:1px solid var(--mari);border-radius:18px;padding:1rem 1.05rem;box-shadow:0 18px 40px -12px rgba(60,35,5,.5);animation:fbkIn .32s cubic-bezier(.2,.9,.3,1)}
+.fbk-tip::after{content:"";position:absolute;right:38px;bottom:-8px;width:14px;height:14px;background:var(--paper);border:solid var(--mari);border-width:0 1px 1px 0;transform:rotate(45deg)}
+.fbk-tip b{display:block;font-family:var(--serif);font-size:1.3rem;font-weight:600;line-height:1.15}.fbk-tip p{font-size:.9rem;color:var(--ink2);margin:.3rem 0 .8rem}
+.fbk-tip div{display:flex;gap:.5rem}
+.fbk-a,.fbk-b{min-height:44px;padding:0 1rem;border-radius:999px;font-size:.88rem;font-weight:500}
+.fbk-a{background:var(--mari);color:var(--ink)}.fbk-b{border:1px solid var(--line);color:var(--ink2)}
+@keyframes fbkIn{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){.fbk-tip{animation:none}}
+.fbk[open]{position:fixed;margin:auto;inset:0;width:min(480px,100vw);height:fit-content;max-height:92dvh;overflow:auto;border:0;border-radius:22px;padding:1.3rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom,0px));background:var(--paper);color:var(--ink)}
+.fbk::backdrop{background:rgba(43,30,20,.55)}
+@media (max-width:560px){.fbk[open]{margin:auto 0 0;border-radius:22px 22px 0 0;width:100vw;max-width:100vw}}
+.fbk h2{font-family:var(--serif);font-weight:500;font-size:1.75rem;line-height:1.1;padding-right:2.6rem}.fbk>form>p,.fbk .fine{font-size:.88rem;color:var(--ink2);margin-top:.35rem}
+.fbk-x{position:absolute;right:.7rem;top:.7rem;width:44px;height:44px;font-size:1.5rem;color:var(--ink3)}
+.fbk fieldset{border:0;margin-top:1rem}.fbk legend,.fbk .lab{display:block;font-size:.88rem;font-weight:500;margin-bottom:.45rem}
+.fbk .pk{display:flex;flex-wrap:wrap;gap:.45rem}.fbk .pk label{position:relative;cursor:pointer}.fbk .pk input{position:absolute;opacity:0;inset:0;pointer-events:none}
+.fbk .pk span{display:flex;align-items:center;min-height:44px;padding:0 .9rem;border-radius:999px;border:1px solid var(--line);background:var(--paper2);font-size:.9rem}
+.fbk .pk input:checked+span{background:var(--mari-l);border-color:var(--mari-d)}.fbk .pk input:focus-visible+span{outline:2px solid var(--gold-d);outline-offset:2px}
+.fbk textarea,.fbk input[type=text],.fbk input[type=email]{width:100%;font:inherit;font-size:16px;color:inherit;background:#fff;border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem}
+.fbk textarea{min-height:96px;resize:vertical}.fbk .two{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.fbk .err{color:var(--bad);font-size:.88rem;margin-top:.6rem}.fbk .send{width:100%;min-height:50px;margin-top:1rem;border-radius:999px;background:linear-gradient(180deg,var(--mari-l),var(--mari));font-weight:500}
+.fbk .send:disabled{opacity:.6}.fbk .hp{position:absolute;left:-9999px}
+footer.wrap{padding-bottom:5.5rem}
 </style>
 <script type="application/ld+json">
 {
@@ -358,6 +383,42 @@ footer a{color:var(--gold-d)}
   © 2026 Cadenza London Music Academy · <a href="https://cadenza-london.com/">cadenza-london.com</a> · <a href="mailto:music@cadenza-london.com">music@cadenza-london.com</a><br>
   Piano sound: Salamander Grand Piano by Alexander Holm, CC BY 3.0. Original practice material in the style of the ABRSM aural tests. Grades 6–8 follow the ABRSM Practical Grades requirements for 2027 &amp; 2028; Trinity's Grade 6–8 aural tests are different. ABRSM is not affiliated with this page.
 </footer>
+
+<button type="button" class="fbk-btn" id="fbkBtn" aria-haspopup="dialog">💬 Feedback</button>
+<div class="fbk-tip" id="fbkTip" role="status" hidden>
+  <b>How is it going?</b>
+  <p>Grades 7 and 8 are brand new. Feel free to tell us what you like, or what we could make better.</p>
+  <div><button type="button" class="fbk-a" id="fbkYes">Share feedback</button><button type="button" class="fbk-b" id="fbkNo">Not now</button></div>
+</div>
+<dialog class="fbk" id="fbk" aria-labelledby="fbkH">
+  <button type="button" class="fbk-x" id="fbkX" aria-label="Close">×</button>
+  <form id="fbkForm" novalidate>
+    <h2 id="fbkH">What do you think?</h2>
+    <p>It takes under a minute. Good or bad, it all helps.</p>
+    <fieldset><legend>How are you finding it?</legend><div class="pk">
+      <label><input type="radio" name="rating" value="Love it"><span>😍 Love it</span></label>
+      <label><input type="radio" name="rating" value="It's OK"><span>🙂 It's OK</span></label>
+      <label><input type="radio" name="rating" value="Needs work"><span>🤔 Needs work</span></label>
+    </div></fieldset>
+    <fieldset><legend>What is it about? <span style="font-weight:400;color:var(--ink3)">(optional)</span></legend><div class="pk">
+      <label><input type="checkbox" name="about" value="The questions"><span>The questions</span></label>
+      <label><input type="checkbox" name="about" value="The sound"><span>The sound</span></label>
+      <label><input type="checkbox" name="about" value="The scores"><span>The scores</span></label>
+      <label><input type="checkbox" name="about" value="Something is wrong"><span>Something is wrong</span></label>
+      <label><input type="checkbox" name="about" value="An idea"><span>An idea</span></label>
+    </div></fieldset>
+    <div style="margin-top:1rem"><label class="lab" for="fbkMsg">Your message</label><textarea id="fbkMsg" maxlength="2000" placeholder="Tell us anything…"></textarea></div>
+    <div class="two" style="margin-top:.8rem">
+      <div><label class="lab" for="fbkName">Name (optional)</label><input type="text" id="fbkName" autocomplete="name" maxlength="80"></div>
+      <div><label class="lab" for="fbkMail">Email (optional)</label><input type="email" id="fbkMail" autocomplete="email" maxlength="120"></div>
+    </div>
+    <p class="fine">Leave an email only if you would like a reply. Under 16? Please leave your name and email blank. We also see which grade and test you were on.</p>
+    <label class="hp" aria-hidden="true">Leave empty<input type="text" id="fbkHp" tabindex="-1" autocomplete="off"></label>
+    <p class="err" id="fbkErr" role="alert" hidden></p>
+    <button type="submit" class="send" id="fbkSend">Send feedback</button>
+  </form>
+  <div id="fbkDone" hidden><h2 tabindex="-1" id="fbkDoneH">Thank you!</h2><p class="fine">Your feedback is on its way to us. Happy practising.</p><button type="button" class="send" id="fbkBack">Back to practice</button></div>
+</dialog>
 
 <script>window.CADENZA_SAMPLE_BASE="aural/piano/";</script>
 <script>
@@ -1867,7 +1928,7 @@ function record(ok) {
   var best = store('best') || 0; if (S.score.st > best) store('best', S.score.st);
   $('#sC').textContent = S.score.c; $('#sT').textContent = S.score.t; $('#sS').textContent = S.score.st;
   $('#sP').textContent = Math.round(S.score.c / S.score.t * 100) + '%';
-  renderTabs();
+  renderTabs(); Feedback.answered();
 }
 function progDots() {
   var r = S.round[S.tab] || [], h = '';
@@ -2343,6 +2404,52 @@ function cardSimple(q, el) {
   });
 }
 
+/* ---------- feedback box and its floating prompt ----------
+   The prompt shows once: after 3 answers, or after 2 minutes. It never appears while music plays or someone is singing.
+   "Not now" keeps it away for 7 days, sending feedback for 90. The button is always there. */
+var Feedback = (function () {
+  var DAY = 864e5, answers = 0, shown = false, due = false, box, tip;
+  function quiet() { return (store('fbkQuiet') || 0) > Date.now(); }
+  function tryShow() {
+    if (!due || shown || quiet() || box.open) return;
+    if (S.playing || Mic.on) { setTimeout(tryShow, 2500); return; }
+    shown = true; tip.hidden = false;
+  }
+  function want(ms) { due = true; setTimeout(tryShow, ms); }
+  function open() { shown = true; tip.hidden = true; Piano.stop(); stopMic(); $('#fbkErr').hidden = true; box.showModal(); }
+  function close() { box.close(); if (!$('#fbkDone').hidden) { $('#fbkDone').hidden = true; $('#fbkForm').hidden = false; $('#fbkForm').reset(); } }
+  function err(t) { var e = $('#fbkErr'); e.textContent = t; e.hidden = false; }
+  function send(e) {
+    e.preventDefault();
+    var r = $('#fbkForm input[name=rating]:checked'), msg = $('#fbkMsg').value.trim(), mail = $('#fbkMail').value.trim(), btn = $('#fbkSend');
+    if (!r && !msg) return err('Pick a face or write a few words first.');
+    if (mail && !$('#fbkMail').checkValidity()) return err('That email does not look right. You can also leave it blank.');
+    if ($('#fbkHp').value) return done();
+    $('#fbkErr').hidden = true; btn.disabled = true; btn.textContent = 'Sending…';
+    var data = { _subject: 'Aural practice feedback' + (r ? ': ' + r.value : ''), rating: r ? r.value : '', about: $$('#fbkForm input[name=about]:checked').map(function (x) { return x.value; }).join(', '), message: msg, name: $('#fbkName').value.trim(), grade: 'Grade ' + S.g, test: val(TAB_INFO[S.tab].t), answered: S.score.c + ' of ' + S.score.t + ' correct this visit' };
+    if (mail) data.email = mail;
+    var late = new Promise(function (_, no) { setTimeout(function () { no(new Error('timeout')); }, 15000); });
+    Promise.race([fetch('https://formspree.io/f/xpqydbyq', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) }), late])
+      .then(function (x) { if (!x.ok) throw new Error(x.status); done(); })
+      .catch(function () { err('Sorry, that did not send. Your words are still here: please try again, or email music@cadenza-london.com.'); })
+      .then(function () { btn.disabled = false; btn.textContent = 'Send feedback'; });
+  }
+  function done() { store('fbkQuiet', Date.now() + 90 * DAY); $('#fbkForm').hidden = true; $('#fbkDone').hidden = false; $('#fbkDoneH').focus(); }
+  return {
+    init: function () {
+      box = $('#fbk'); tip = $('#fbkTip');
+      $('#fbkBtn').addEventListener('click', open); $('#fbkYes').addEventListener('click', open);
+      $('#fbkNo').addEventListener('click', function () { tip.hidden = true; store('fbkQuiet', Date.now() + 7 * DAY); });
+      $('#fbkX').addEventListener('click', close); $('#fbkBack').addEventListener('click', close);
+      box.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
+      box.addEventListener('click', function (e) { if (e.target === box) close(); });
+      $('#fbkForm').addEventListener('submit', send);
+      setTimeout(function () { want(0); }, 120000);
+    },
+    answered: function () { if (++answers === 3) want(1500); }
+  };
+})();
+
 /* ---------- boot ---------- */
 function initRoom() {
   function paint() {
@@ -2356,7 +2463,7 @@ function initRoom() {
   paint();
 }
 function boot() {
-  Stage.build(); renderGrades(); initRoom();
+  Stage.build(); renderGrades(); initRoom(); Feedback.init();
   Piano.on(function (ev) {
     S.playing = ev === 'play';
     $('#play').classList.toggle('playing', S.playing);
@@ -2369,7 +2476,7 @@ function boot() {
     stopMic(); playQ(S.tab);
   });
   document.addEventListener('keydown', function (e) {
-    if (e.target.closest && e.target.closest('input,textarea,select')) return;
+    if ($('#fbk').open || (e.target.closest && e.target.closest('input,textarea,select,.fbk-btn,.fbk-tip'))) return;
     if (e.code === 'Space') {
       var pad = $('#pad');
       e.preventDefault();
