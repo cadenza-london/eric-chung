@@ -2049,7 +2049,9 @@ function gradeRhythm(target, beats, sung, times, offset, nominal) {
   var gaps = pairs.slice(1).map(function (p, i) { var q = pairs[i]; return { i: p[0], db: beats[p[0]] - beats[q[0]], dt: times[p[1]] - times[q[1]] }; });
   var sp = null, best = 1e9;                                                     // the singer's own speed: the one that fits the most gaps
   gaps.forEach(function (g) { var s = g.dt / g.db, cost = gaps.reduce(function (x, h) { return x + Math.min(0.5, Math.abs(h.dt / s - h.db)); }, 0) + Math.abs(Math.log(s / nominal)) * 0.4; if (s > 0 && cost < best) { best = cost; sp = s; } });
-  var bad = gaps.filter(function (g) { return Math.abs(g.dt / sp - g.db) > Math.max(0.27, 0.13 / sp, g.db * 0.2); }).map(function (g) { return g.i; });
+  /* a wrong gap has two ends: blame the note that is further from its written place, not always the later one */
+  var late = pairs.map(function (p) { return times[p[1]] / sp - beats[p[0]]; }), mid = late.slice().sort(function (x, y) { return x - y; })[Math.floor(late.length / 2)], bad = [];
+  gaps.forEach(function (g, k) { if (Math.abs(g.dt / sp - g.db) > Math.max(0.27, 0.13 / sp, g.db * 0.2)) { var w = Math.abs(late[k] - mid) > Math.abs(late[k + 1] - mid) + 1e-6 ? pairs[k][0] : g.i; if (bad.indexOf(w) < 0) bad.push(w); } });
   return { bad: bad, ok: 1 - bad.length / gaps.length, speed: sp / nominal, starts: pairs.map(function (p) { return { i: p[0], t: times[p[1]] }; }), sp: sp };
 }
 
@@ -2249,19 +2251,15 @@ var Cue = (function () {
     });
     var len = Math.max.apply(null, events.filter(function (e) { return !e.click && e.b >= at - 1e-6; }).map(function (e) { return e.b; }).concat([at])) - at, one = (q.bars || 4) * BL[q.meter], two = len > one + 1 && mode !== 'sing';
     [0].concat(two ? [one + 2] : []).forEach(function (o, k) {
-      for (var t = 0; t < one - 1e-6; t += bu) (function (t, n) {
-        out.push({ b: at + o + t, fn: function () {
-          if (!n) show(mode === 'sing' ? { t: 'Sing now!', s: q.g === 6 ? 'Sing the melody in the score. The piano plays along.' : 'Sing your part in the score. The piano plays the other part.', sing: 1, n: 1, dots: beats(one, bu, per), btn: STOP }
-            : { t: two ? (k ? 'Listen: second time' : 'Listen: first time') : 'Listen', s: q.kind === 'sight' ? 'This is how your part goes with the piano.' : 'Do not sing yet.', n: 1, dots: beats(one, bu, per), btn: STOP });
-          if (q.kind === 'change' && !n) $('#cueS').textContent = k ? 'What is different from the first time?' : 'Remember this one.';
-          num(n % per + 1); light(n + 1);
-        } });
-      })(t, Math.round(t / bu));
+      /* no counting here: once the music starts, keeping the beat is part of the test */
+      out.push({ b: at + o, fn: function () {
+        show(mode === 'sing' ? { t: 'Sing now!', s: q.g === 6 ? 'Sing the melody in the score. The piano plays along.' : 'Sing your part in the score. The piano plays the other part.', sing: 1, n: '🎤', btn: STOP }
+          : { t: two ? (k ? 'Listen: second time' : 'Listen: first time') : 'Listen', s: q.done ? 'Compare it with your answer.' : q.kind === 'change' ? (k ? 'What is different from the first time?' : 'Remember this one.') : q.kind === 'sight' ? 'This is how your part goes with the piano.' : 'Do not sing yet.', n: '♪', btn: STOP });
+      } });
       if (!k && two) out.push({ b: at + one + 0.02, fn: function () { show({ t: 'Short gap', s: 'The same music comes again.', n: '…', btn: STOP }); if (q.kind === 'change') $('#cueS').textContent = 'The second playing comes next.'; } });
     });
     return out;
   }
-  function beats(one, bu, per) { var a = []; for (var i = 0; i < Math.round(one / bu); i++) a.push(i % per === 0); return a; }
   /* after the piano stops: say whose turn it is, with the button right there */
   function turn(q, mode) {
     if (q.done || S.q[S.tab] !== q) { hide(); return; }
