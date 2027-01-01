@@ -2446,6 +2446,7 @@ var Feedback = (function () {
       box.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
       box.addEventListener('click', function (e) { if (e.target === box) close(); });
       $('#fbkForm').addEventListener('submit', send);
+      $('#fbkForm').addEventListener('input', function (e) { $('#fbkErr').hidden = true; e.target.removeAttribute('aria-invalid'); });
       setTimeout(function () { want(0); }, 120000);
     },
     answered: function () { if (++answers === 3) want(1500); }
