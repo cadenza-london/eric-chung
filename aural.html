@@ -317,6 +317,8 @@ footer.wrap{padding-bottom:7.5rem}
 @media(max-width:620px){.cue{padding:.75rem .85rem .85rem}.cue-t{gap:.75rem;flex-wrap:wrap}.cue-n{width:56px;height:56px;font-size:2rem}.cue-w b{font-size:1.35rem}.cue-w span{font-size:.9rem}.cue-k{height:58px}.cue-b{width:100%}.cue-b.mini{width:auto;min-height:44px;padding:0 .85rem}.cue-w{min-width:0;flex-basis:40%}}
 @media(prefers-reduced-motion:reduce){.cue-n.hit{animation:none}}
 .play3d.nudge::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:4px solid #B4432E;animation:nudge 1.5s ease-out infinite;pointer-events:none}@keyframes nudge{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.28);opacity:0}}@media(prefers-reduced-motion:reduce){.play3d.nudge::after{animation:none}}
+.lvl{display:flex;align-items:center;gap:.7rem;margin-top:.5rem;font-size:.8rem;color:var(--ink3)}.lvl[hidden]{display:none}.lvl i{flex:1;max-width:320px;height:10px;border-radius:5px;background:var(--line);overflow:hidden}.lvl b{display:block;height:100%;width:0;border-radius:5px;background:var(--ok)}
+.micrep{margin-top:.5rem;font-size:.78rem;color:var(--ink3);overflow-wrap:anywhere}
 /* library of real pieces */
 .lib{margin-top:2.6rem}.in-mock .lib{display:none}
 .lib h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.7rem,5vw,2.3rem);line-height:1.1}.lib h2:focus{outline:none}
@@ -1930,35 +1932,66 @@ var Mic = (function () {
     }
     return -1;
   }
+  function read() { an.getFloatTimeDomainData(buf); var m = 0, r = 0, i; for (i = 0; i < buf.length; i++) m += buf[i]; m /= buf.length; for (i = 0; i < buf.length; i++) r += (buf[i] - m) * (buf[i] - m); return Math.sqrt(r / buf.length); }
   function loop(ts) {
     if (!on) return;
     raf = requestAnimationFrame(loop);
     if (ts - last < 30) return;
     last = ts;
-    an.getFloatTimeDomainData(buf);
-    var rms = 0; for (var i = 0; i < buf.length; i++) rms += buf[i] * buf[i]; rms = Math.sqrt(rms / buf.length);
-    var mf = null;
-    if (rms > 0.012) { var f = yin(buf, Piano.ctx().sampleRate); if (f > 70 && f < 1100) mf = 69 + 12 * Math.log2(f / 440); }
+    var rms = read(), mf = null; D.peak = Math.max(D.peak, rms);
+    /* phones without automatic gain can be very quiet, so the gate follows the singer's own loudness instead of being fixed */
+    floor.push(rms); if (floor.length > 60) floor.shift();
+    var gate = clamp(Math.max.apply(null, floor) * 0.08, 0.003, 0.012);
+    if (rms > gate) { var f = yin(buf, an.context.sampleRate); if (f > 70 && f < 1100) mf = 69 + 12 * Math.log2(f / 440); }
     if (cb) cb({ t: ts / 1000, mf: mf, rms: rms });
   }
-  var turn = 0;
-  function start(onFrame) {
-    var md = navigator.mediaDevices, me = ++turn;
-    if (!md || !md.getUserMedia) return Promise.reject(new Error('unsupported'));
-    Piano.session(true); var a = Piano.unlock(); if (!a) { Piano.session(false); return Promise.reject(new Error('unsupported')); }
-    return md.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).catch(function (e) {
-      if (e && (e.name === 'NotAllowedError' || e.name === 'NotFoundError')) throw e;
-      return new Promise(function (r) { setTimeout(r, 250); }).then(function () { return md.getUserMedia({ audio: true }); });     // some phones refuse the settings, or need a moment to switch over
-    }).then(function (s) {
-      if (me !== turn) { s.getTracks().forEach(function (t) { t.stop(); }); throw new Error('cancelled'); }
-      if (a.state !== 'running') a.resume().catch(function () {});
-      stream = s; src = a.createMediaStreamSource(s);
-      an = a.createAnalyser(); an.fftSize = 2048; buf = new Float32Array(2048);
-      src.connect(an); on = true; cb = onFrame; raf = requestAnimationFrame(loop);
-    }).catch(function (e) { if (me === turn) Piano.session(false); throw e; });
+  var turn = 0, own = null, busy = false, floor = [], D = {};
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function named(e, at) { D.err = (e && e.name || 'Error') + ' at ' + at; D.at = at; return e; }
+  function wake(c) { if (c.state === 'running') return Promise.resolve(); return Promise.race([Promise.resolve().then(function () { return c.resume(); }).catch(function () {}), wait(700)]); }
+  function unhook() { if (src) { try { src.disconnect(); } catch (e) {} src = null; } if (an) { try { an.disconnect(); } catch (e) {} an = null; } }
+  function free() { unhook(); if (own) { try { own.close(); } catch (e) {} own = null; } if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; } }
+  /* listen through context c, and make sure real samples arrive: an iPhone can hand over a microphone that reads as pure silence */
+  function hook(c) {
+    unhook();
+    return wake(c).then(function () {
+      src = c.createMediaStreamSource(stream); an = c.createAnalyser(); an.fftSize = 2048; buf = new Float32Array(2048);
+      var mute = c.createGain(); mute.gain.value = 0; src.connect(an); an.connect(mute); mute.connect(c.destination);   // Safari only runs nodes that lead somewhere
+      var n = 0;
+      return (function look() { return wait(80).then(function () { if (!an) return false; if (read() > 1e-6) return true; return ++n < 12 ? look() : false; }); })();
+    });
   }
-  function stop() { turn++; on = false; cancelAnimationFrame(raf); if (src) { try { src.disconnect(); } catch (e) {} src = null; } if (stream) stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; cb = null; Piano.session(false); }
-  return { start: start, stop: stop, get on() { return on; } };
+  function start(onFrame) {
+    var md = navigator.mediaDevices, me = ++turn, C = window.AudioContext || window.webkitAudioContext, strict = { echoCancellation: false, noiseSuppression: false, autoGainControl: false };
+    D = { peak: 0, way: '', err: '', at: '' }; floor = []; free();
+    if (!md || !md.getUserMedia) return Promise.reject(named(new Error('unsupported'), 'support'));
+    Piano.session(true); var a = Piano.unlock(); if (!a) { Piano.session(false); return Promise.reject(named(new Error('unsupported'), 'audio')); }
+    busy = true;
+    function live() { if (me !== turn) { var e = new Error('cancelled'); throw e; } }
+    function grab(c) { return md.getUserMedia({ audio: c }).then(function (s) { if (me !== turn) { s.getTracks().forEach(function (t) { t.stop(); }); live(); } stream = s; }); }
+    function fresh() { if (own) { try { own.close(); } catch (e) {} } own = new C(); return hook(own); }       // a context made after the microphone always matches its sample rate
+    function tryHook(way, f) { live(); D.way = way; return Promise.resolve().then(f).catch(function (e) { named(e, way); return false; }).then(function (ok) { live(); return ok; }); }
+    return grab(strict).catch(function (e) {
+      if (e && (e.message === 'cancelled' || e.name === 'NotAllowedError' || e.name === 'NotFoundError')) throw e;
+      return wait(300).then(function () { live(); return grab(true); });
+    }).catch(function (e) { throw e.message === 'cancelled' ? e : named(e, 'microphone'); })
+      .then(function () { return tryHook('shared', function () { return hook(a); }); })
+      .then(function (ok) { return ok || tryHook('own', fresh); })
+      .then(function (ok) {
+        if (ok) return true;
+        free(); return wait(250).then(function () { live(); return grab(true); }).catch(function (e) { throw e.message === 'cancelled' ? e : named(e, 'second microphone'); }).then(function () { return tryHook('plain', fresh); });
+      })
+      .then(function (ok) {
+        if (!ok && !D.err) { D.err = 'silent so far'; ok = true; }                                     // noise reduction can read as silence until someone sings
+        if (!ok) { var e = new Error('silent'); e.name = 'SilentError'; throw e; }
+        busy = false; on = true; cb = onFrame; last = 0; raf = requestAnimationFrame(loop);
+      })
+      .catch(function (e) { if (me === turn) { busy = false; D.ctx = a.state + ' ' + a.sampleRate + (own ? ' / ' + own.state + ' ' + own.sampleRate : ''); free(); Piano.session(false); } throw e; });
+  }
+  function stop() { turn++; on = busy = false; cancelAnimationFrame(raf); free(); cb = null; Piano.session(false); }
+  /* one short line that explains a failure, for a screenshot */
+  function report() { var v = /OS (\d+[_.]\d+)/.exec(navigator.userAgent), ses = ''; try { ses = navigator.audioSession ? navigator.audioSession.type : 'none'; } catch (e) {} return 'Mic check: ' + [D.err || 'ok', D.way || 'no stream', 'level ' + (D.peak || 0).toFixed(4), D.ctx || '', 'session ' + ses, v ? 'iOS ' + v[1].replace('_', '.') : ''].filter(Boolean).join(' · '); }
+  return { report: report, get busy() { return busy; }, start: start, stop: stop, get on() { return on; } };
 })();
 
 /* group pitch frames into sung notes */
@@ -2254,12 +2287,14 @@ var Cue = (function () {
   var HEAR = { pulse: 'Tap the pad on every beat.', rhythm: 'Tap it back when the music stops.', cadence: 'How does the phrase end?', modulation: 'Which key does it reach?', listen: 'Listen to the whole piece.' };
   function playing(q) { if (above()) show({ state: 'play', t: 'Listen', s: HEAR[q.kind] || 'Listen carefully.', n: '♪', btn: STOP }); }
   function ended() { if (state === 'play') hide(); }
-  return { prompt: prompt, playing: playing, ended: ended, plan: plan, turn: turn, singing: singing, hide: hide };
+  function starting(q) { cur = q; show({ t: 'Starting the microphone…', s: 'Tap Allow if you are asked. Wait for “Sing now!”', n: '🎤', btn: STOP }); }
+  return { starting: starting, prompt: prompt, playing: playing, ended: ended, plan: plan, turn: turn, singing: singing, hide: hide };
 })();
 function singWith(q) {
   q.ui.played = true; Piano.unlock(); Piano.stop(); q.ui.hold = true;                                        // the microphone ignores the piano's own introduction
   var cues = Cue.plan(q, q.accEvents, 'sing'); cues.push({ b: q.phraseAt - 0.3, fn: function () { q.ui.hold = false; } });
   var box = $('#sightScore'), r = box.getBoundingClientRect(); if (r.top < 70 || r.bottom > window.innerHeight - 200) window.scrollTo({ top: window.scrollY + r.top - 80, behavior: REDUCED ? 'auto' : 'smooth' });
+  if (Mic.busy) return;
   (Mic.on ? Promise.resolve() : beginSing(q, true)).then(function (r) {                    // the piano waits until the microphone question has been answered
     if (r === 'cancelled' || S.q[S.tab] !== q || q.done) return;
     Piano.playSeq(q.accEvents, { bpm: q.bpm, cues: cues }).then(function (i) { if (!i.stopped) { q.ui.hold = false; if (S.q[S.tab] === q && Mic.on && !q.done) Cue.singing(q); else Cue.turn(q, 'sing'); } });
@@ -2432,7 +2467,7 @@ function cardSing(q, el) {
     (sight ? '<div class="row"><button type="button" class="act' + (q.acc ? '' : ' primary') + '" id="againBtn">' + PLAY_SVG + ' Hear the starting note</button>' + (q.acc ? '' : '</div>') : '') +
     (q.acc ? '<button type="button" class="act primary" id="accBtn">' + PLAY_SVG + ' Sing with ' + (q.g === 6 ? 'accompaniment' : 'the piano') + '</button><button type="button" class="act" id="demoBtn">Hear how it goes</button></div>' : '') +
     '<canvas class="lane" id="lane" aria-label="Your singing pitch"></canvas>' +
-    '<div class="live"><b id="liveN">—</b><span id="liveC">Press "Start singing" and sing into your microphone.</span></div>' +
+    '<div class="live"><b id="liveN">—</b><span id="liveC">Press "Start singing" and sing into your microphone.</span></div><div class="lvl" id="lvl" hidden><span>Microphone</span><i><b></b></i></div><p class="micrep" id="micRep" hidden></p>' +
     '<div class="sungrow" id="sung"></div>' +
     '<div class="row"><button type="button" class="act primary recbtn" id="recBtn">🎤 Start singing</button><button type="button" class="act" id="selfBtn">Mark it myself</button>' + (sight ? '' : '<button type="button" class="act" id="againBtn">' + PLAY_SVG + ' Hear it again</button>') + '</div>' +
     '<div id="selfBox" hidden><p class="lbl-s">' + (sight && !q.acc ? 'How was the pitch?' : 'How were the pitch and the rhythm?') + '</p><div class="opts"><button type="button" class="opt" data-s="2">' + (sight && !q.acc ? 'Secure' : 'Both secure') + '</button><button type="button" class="opt" data-s="1">' + (sight && !q.acc ? 'Nearly there' : 'One needs work') + '</button><button type="button" class="opt" data-s="0">' + (sight && !q.acc ? 'Needs work' : 'Both need work') + '</button></div></div>' +
@@ -2447,7 +2482,7 @@ function cardSing(q, el) {
     $('#accBtn').addEventListener('click', function () { singWith(q); });
     $('#demoBtn').addEventListener('click', function () { Piano.unlock(); stopMic(); playQ(S.tab, { events: q.demoEvents }); });
   }
-  $('#recBtn').addEventListener('click', function () { Mic.on ? finishSing(q) : beginSing(q); });
+  $('#recBtn').addEventListener('click', function () { if (Mic.busy) return; Mic.on ? finishSing(q) : beginSing(q); });
   $('#selfBtn').addEventListener('click', function () { stopMic(); Cue.hide(); $('#selfBox').hidden = false; });
   $$('#selfBox .opt').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -2471,36 +2506,44 @@ function sightScore(q, hl, cap, all, hr) {
 }
 function beginSing(q, withPiano) {
   if (!withPiano) { Piano.stop(); q.ui.hold = false; }
-  q.ui.frames = []; q.ui.seg = Segmenter(); $('#sung').innerHTML = '';
+  q.ui.frames = []; q.ui.seg = Segmenter(); q.ui.lastVoice = 0; $('#sung').innerHTML = ''; $('#micRep').hidden = true;
+  var rb = $('#recBtn'); rb.textContent = 'Starting…'; $('#liveC').textContent = 'Starting the microphone. Tap Allow if you are asked.';
+  if (!withPiano) Cue.starting(q);
+  var t0 = 0, heard = 0;
   return Mic.start(function (fr) {
+    var lv = $('#lvl b'); if (lv) lv.style.width = clamp((Math.log10(Math.max(fr.rms, 1e-4)) + 3.2) / 2.5 * 100, 0, 100) + '%';
+    if (!t0) t0 = fr.t; if (fr.rms > 0.004) heard++;
+    if (!q.ui.hold && !q.ui.lastVoice && fr.t - t0 > 6 && $('#micRep').hidden) { $('#micRep').textContent = Mic.report(); $('#micRep').hidden = false; $('#selfBox').hidden = false; }
     if (q.ui.hold) { $('#liveN').textContent = '—'; $('#liveC').textContent = 'Wait for the ready beats…'; return; }
     q.ui.frames.push(fr); if (q.ui.frames.length > 400) q.ui.frames.shift();
     var n = q.ui.seg.push(fr);
     $('#liveN').textContent = fr.mf == null ? '—' : midiName(Math.round(fr.mf));
-    $('#liveC').textContent = fr.mf == null ? 'Listening…' : (function (c) { return Math.abs(c) <= 10 ? 'In tune' : (c > 0 ? c + ' cents sharp' : -c + ' cents flat'); })(Math.round((fr.mf - Math.round(fr.mf)) * 100));
+    $('#liveC').textContent = fr.mf == null ? (q.ui.lastVoice || fr.t - t0 < 4 ? 'Listening…' : heard > 15 ? 'I can hear you. Sing one clear note at a time, like "la".' : 'I cannot hear you yet. Sing louder, or closer to the microphone.') : (function (c) { return Math.abs(c) <= 10 ? 'In tune' : (c > 0 ? c + ' cents sharp' : -c + ' cents flat'); })(Math.round((fr.mf - Math.round(fr.mf)) * 100));
     if (n != null) { var ch = document.createElement('span'); ch.className = 'chip'; ch.textContent = midiName(n); $('#sung').appendChild(ch); }
     if (fr.mf != null) q.ui.lastVoice = fr.t;
     if (q.ui.lastVoice && fr.t - q.ui.lastVoice > (q.ui.seg.notes.length >= q.target.length ? 1.2 : q.ui.seg.notes.length >= q.target.length * 0.5 ? 2.6 : 8)) finishSing(q);
     if (q.ui.frames.length && fr.t - q.ui.frames[0].t > 25) finishSing(q);
     drawLane(q);
   }).then(function () {
-    var b = $('#recBtn'); b.classList.add('rec'); b.textContent = '■ Stop';
+    var b = $('#recBtn'); b.classList.add('rec'); b.textContent = '■ Stop'; $('#lvl').hidden = false;
     $('#liveC').textContent = q.ui.hold ? 'Wait for the ready beats…' : 'Listening… sing now.'; if (!withPiano) Cue.singing(q);
   }).catch(function (e) {
     if (e && e.message === 'cancelled') return 'cancelled';
     var n = e && e.name, ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform || '') && navigator.maxTouchPoints > 1);
     $('#liveC').textContent = n === 'NotAllowedError' ? 'The microphone is blocked for this page. ' + (ios ? 'Tap the page menu beside the web address, then Website Settings, and set Microphone to Allow.' : 'Click the icon beside the web address, allow the microphone, and try again.') + ' Or sing anyway and mark yourself.'
       : n === 'NotFoundError' ? 'No microphone was found. Plug one in and try again, or sing anyway and mark yourself.'
+      : n === 'SilentError' ? 'The microphone is on, but no sound is coming through. Close other apps or calls that use it, then tap Start singing again. Or sing anyway and mark yourself.'
       : 'The microphone did not start. Close other apps that use it and tap Start singing again, or sing anyway and mark yourself.';
+    if (rb) rb.textContent = '🎤 Start singing'; $('#micRep').textContent = Mic.report(); $('#micRep').hidden = false;
     $('#liveC').dataset.e = n || ''; $('#selfBox').hidden = false; if (!withPiano) Cue.hide();
   });
 }
-function stopMic() { Mic.stop(); var b = $('#recBtn'); if (b) { b.classList.remove('rec'); b.textContent = '🎤 Start singing'; } }
+function stopMic() { Mic.stop(); var l = $('#lvl'); if (l) l.hidden = true; var b = $('#recBtn'); if (b) { b.classList.remove('rec'); b.textContent = '🎤 Start singing'; } }
 function finishSing(q) {
   stopMic(); Cue.hide();
   if (q.done) return;
   var sung = q.ui.seg.notes.slice();
-  if (!sung.length) { $('#liveC').textContent = 'No notes heard. Try again closer to the microphone, or mark yourself.'; return; }
+  if (!sung.length) { $('#liveC').textContent = 'No notes heard. Try again closer to the microphone, or mark yourself.'; $('#selfBox').hidden = false; $('#micRep').textContent = Mic.report(); $('#micRep').hidden = false; return; }
   q.done = true;
   var res = gradeSung(q.target, sung), free = q.kind === 'sight' && !q.acc;             // Grades 4-5 sight-singing is in free time, so only its pitch is judged
   res.pitch = res.score >= 0.85 ? 2 : res.score >= 0.6 ? 1 : 0;
