@@ -316,6 +316,7 @@ footer.wrap{padding-bottom:7.5rem}
 .has-cue .fbk-btn,.has-cue .fbk-tip{display:none}.has-cue main{padding-bottom:230px}
 @media(max-width:620px){.cue{padding:.75rem .85rem .85rem}.cue-t{gap:.75rem;flex-wrap:wrap}.cue-n{width:56px;height:56px;font-size:2rem}.cue-w b{font-size:1.35rem}.cue-w span{font-size:.9rem}.cue-k{height:58px}.cue-b{width:100%}.cue-b.mini{width:auto;min-height:44px;padding:0 .85rem}.cue-w{min-width:0;flex-basis:40%}}
 @media(prefers-reduced-motion:reduce){.cue-n.hit{animation:none}}
+.play3d.nudge::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:4px solid #B4432E;animation:nudge 1.5s ease-out infinite;pointer-events:none}@keyframes nudge{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.28);opacity:0}}@media(prefers-reduced-motion:reduce){.play3d.nudge::after{animation:none}}
 /* library of real pieces */
 .lib{margin-top:2.6rem}.in-mock .lib{display:none}
 .lib h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.7rem,5vw,2.3rem);line-height:1.1}.lib h2:focus{outline:none}
@@ -608,9 +609,13 @@ var Piano = (function () {
     s(36, 'data'); v.setUint32(40, n * 2, true);
     return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
   }
+  /* iPhone: "playback" lets the piano sound with the silent switch on, but Safari then refuses the microphone,
+     so the session changes to "play-and-record" before the microphone is asked for and back when it stops. */
+  var micWanted = false;
+  function session(mic) { micWanted = mic; try { var n = navigator.audioSession, t = mic ? 'play-and-record' : 'playback'; if (n && n.type !== t) n.type = t; } catch (e) {} }
   function unlock() {
     var a = ctx(); if (!a) return null;
-    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    session(micWanted);
     if (!silentEl) {
       try { silentEl = new Audio(silentWav()); silentEl.loop = true; silentEl.volume = 0.01; silentEl.setAttribute('playsinline', ''); var pr = silentEl.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
     }
@@ -765,6 +770,7 @@ var Piano = (function () {
     setRoom: setRoom, set3D: set3D, heardNow: heardNow,
     get room() { return room; }, get hrtf() { return hrtf; },
     get analyser() { return ana; }, get loaded() { return loaded; }, get errors() { return errors; },
+    session: session,
     on: function (fn) { listeners.push(fn); },
     status: function () { return LIST.map(function (s) { return { name: s.name, ok: !!buffers[s.midi] }; }); }
   };
@@ -1751,7 +1757,7 @@ var Notation = (function () {
   var GL = { '-1': '♭', '0': '♮', '1': '♯' }, CLEF_DY = 9;
   function checkTag(hl, hr, i) { var p = (hl || []).indexOf(i) >= 0, r = (hr || []).indexOf(i) >= 0; return p || r ? { t: p && r ? 'P R' : p ? 'P' : 'R', col: p ? 'var(--bad)' : 'var(--rhy)' } : null; }
   function clefMark(x, y, bass) { return bass ? '<text x="' + x + '" y="' + (y(6) + CLEF_DY) + '" font-size="36" class="clef">𝄢</text>' : '<text x="' + x + '" y="' + (y(2) + 12.5) + '" font-size="46" class="clef">𝄞</text>'; }
-  var CSS = '<style>.sl{stroke:var(--ink2);stroke-width:1}.bl{stroke:var(--ink2);stroke-width:1.2}.clef{font-family:var(--music);fill:var(--ink)}.acc{font-family:var(--music);fill:var(--ink)}.ts{font-family:var(--serif);font-weight:700;font-size:23px;fill:var(--ink);text-anchor:middle;font-variant-numeric:lining-nums}.tag{font:600 11px Jost,sans-serif;text-anchor:middle}</style>';
+  var CSS = '<style>.sl{stroke:var(--ink2);stroke-width:1}.bl{stroke:var(--ink2);stroke-width:1.2}.clef{font-family:var(--music);fill:var(--ink)}.acc{font-family:var(--music);fill:var(--ink)}text.ts{font-family:var(--serif);font-weight:700;font-size:23px;fill:var(--ink);text-anchor:middle;font-variant-numeric:lining-nums}.tag{font:600 11px Jost,sans-serif;text-anchor:middle}</style>';
   /* Any number of staves, lined up by time.
      staves: [{ clef, you, hl, notes | voices: [{ notes, dir }] }] top first. A note is { ps: [pitches], dur, t? }; no pitches = a rest.
      o: K, meter, cap, perLine, labels [{ t, text }] under the music, marks [{ t, text }] above it */
@@ -1897,7 +1903,7 @@ var Notation = (function () {
     var W = x + 8, H = top + 36 + 34, lines = '';
     for (var s = 0; s < 5; s++) lines += '<line x1="0" x2="' + W + '" y1="' + (top + s * gap) + '" y2="' + (top + s * gap) + '" class="sl"/>';
     return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + (o.fit ? '100%' : Math.round(W * 1.15)) + '" style="' + (o.fit ? 'max-width:' + Math.round(W * 1.15) + 'px' : 'max-width:none') + '" role="img" aria-label="' + esc(o.label || 'Music notation') + '">' +
-      '<style>.sl{stroke:var(--ink2);stroke-width:1}.bl{stroke:var(--ink2);stroke-width:1.2}.clef{font-family:var(--music);fill:var(--ink)}.acc{font-family:var(--music);fill:var(--ink)}.ts{font-family:var(--serif);font-weight:700;font-size:23px;fill:var(--ink);text-anchor:middle;font-variant-numeric:lining-nums}.tag{font:600 11px Jost,sans-serif;text-anchor:middle}</style>' +
+      '<style>.sl{stroke:var(--ink2);stroke-width:1}.bl{stroke:var(--ink2);stroke-width:1.2}.clef{font-family:var(--music);fill:var(--ink)}.acc{font-family:var(--music);fill:var(--ink)}text.ts{font-family:var(--serif);font-weight:700;font-size:23px;fill:var(--ink);text-anchor:middle;font-variant-numeric:lining-nums}.tag{font:600 11px Jost,sans-serif;text-anchor:middle}</style>' +
       lines + parts.join('') + '</svg>';
   }
   function block(notes, o) { return '<div class="score">' + (o && o.cap ? '<div class="cap">' + esc(o.cap) + '</div>' : '') + svg(notes, o) + '</div>'; }
@@ -1905,7 +1911,7 @@ var Notation = (function () {
 })();
 
 var Mic = (function () {
-  var stream = null, an = null, buf = null, raf = 0, on = false, last = 0, cb = null;
+  var stream = null, src = null, an = null, buf = null, raf = 0, on = false, last = 0, cb = null;
   function yin(b, sr) {
     var W = 1024, maxT = Math.min(Math.floor(sr / 70), 900), d = new Float32Array(maxT), rs = 0;
     d[0] = 1;
@@ -1935,16 +1941,23 @@ var Mic = (function () {
     if (rms > 0.012) { var f = yin(buf, Piano.ctx().sampleRate); if (f > 70 && f < 1100) mf = 69 + 12 * Math.log2(f / 440); }
     if (cb) cb({ t: ts / 1000, mf: mf, rms: rms });
   }
+  var turn = 0;
   function start(onFrame) {
-    var a = Piano.unlock();
-    if (!a || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.reject(new Error('unsupported'));
-    return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).then(function (s) {
-      stream = s; var src = a.createMediaStreamSource(s);
+    var md = navigator.mediaDevices, me = ++turn;
+    if (!md || !md.getUserMedia) return Promise.reject(new Error('unsupported'));
+    Piano.session(true); var a = Piano.unlock(); if (!a) { Piano.session(false); return Promise.reject(new Error('unsupported')); }
+    return md.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).catch(function (e) {
+      if (e && (e.name === 'NotAllowedError' || e.name === 'NotFoundError')) throw e;
+      return new Promise(function (r) { setTimeout(r, 250); }).then(function () { return md.getUserMedia({ audio: true }); });     // some phones refuse the settings, or need a moment to switch over
+    }).then(function (s) {
+      if (me !== turn) { s.getTracks().forEach(function (t) { t.stop(); }); throw new Error('cancelled'); }
+      if (a.state !== 'running') a.resume().catch(function () {});
+      stream = s; src = a.createMediaStreamSource(s);
       an = a.createAnalyser(); an.fftSize = 2048; buf = new Float32Array(2048);
       src.connect(an); on = true; cb = onFrame; raf = requestAnimationFrame(loop);
-    });
+    }).catch(function (e) { if (me === turn) Piano.session(false); throw e; });
   }
-  function stop() { on = false; cancelAnimationFrame(raf); if (stream) stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; cb = null; }
+  function stop() { turn++; on = false; cancelAnimationFrame(raf); if (src) { try { src.disconnect(); } catch (e) {} src = null; } if (stream) stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; cb = null; Piano.session(false); }
   return { start: start, stop: stop, get on() { return on; } };
 })();
 
@@ -2095,8 +2108,10 @@ function nextQ() {
   if (set.list.length >= 10) { set.list = []; syncRound(S.tab); }
   newQ(S.tab); renderTabs(); renderStage(); renderCard();
   $('#play').focus({ preventScroll: true });
+  var t = $('#qcard').getBoundingClientRect().top; if (t < 0 || t > window.innerHeight * 0.6) window.scrollTo({ top: window.scrollY + t - 80, behavior: REDUCED ? 'auto' : 'smooth' });
 }
 function record(ok, lv) {
+  setTimeout(Cue.prompt, 0);
   var set = setOf(S.tab), e = set.list[set.pos], C = S.score; ok = !!ok;
   if (lv == null) lv = ok ? 2 : 0;
   e.lv = e.res == null ? lv : Math.round((e.lv + lv) / 2);                       // 2 secure, 1 nearly there, 0 needs work
@@ -2158,8 +2173,9 @@ function wireNext() { var n = $('#nextBtn'); if (n) n.addEventListener('click', 
    Says in words what is being heard: key chord, starting note, ready beats, then "Sing now" or "Listen".
    It is built from the events themselves, so it cannot disagree with what is played. */
 var Cue = (function () {
-  var cur = null;
+  var cur = null, state = null;
   function show(o) {
+    state = o.state || 'busy';
     var box = $('#cue'); box.hidden = false; document.body.classList.add('has-cue'); box.classList.toggle('sing', !!o.sing);
     $('#cueB').textContent = o.t; $('#cueS').textContent = o.s || ''; num(o.n || '');
     $('#cueK').hidden = !o.keys; $('#cueD').hidden = !o.dots;
@@ -2167,7 +2183,7 @@ var Cue = (function () {
     var b = $('#cueBtn'); b.hidden = !o.btn; if (o.btn) { b.textContent = o.btn[0]; b.classList.toggle('mini', o.btn === STOP); b.onclick = o.btn[1]; }
   }
   function num(n) { var e = $('#cueN'); e.hidden = n === ''; e.textContent = n; e.classList.remove('hit'); void e.offsetWidth; e.classList.add('hit'); }
-  function hide() { cur = null; $('#cue').hidden = true; document.body.classList.remove('has-cue'); }
+  function hide() { cur = null; state = null; $('#cue').hidden = true; document.body.classList.remove('has-cue'); }
   function light(n) { $$('#cueD i').forEach(function (x, i) { x.classList.toggle('on', i < n); }); }
   function keyboard(intro, start, name) {
     var ms = intro.map(function (e) { return e.m; }), lo = Math.min.apply(null, ms) - 2, hi = Math.max.apply(null, ms) + 3, blk = function (m) { return [1, 3, 6, 8, 10].indexOf(mod(m, 12)) >= 0; };
@@ -2224,14 +2240,30 @@ var Cue = (function () {
       btn: [acc ? 'Start' : '🎤 Start singing', function () { if (acc) singWith(q); else beginSing(q); }] }); mark();
   }
   function singing(q) { cur = q; show({ t: 'Sing now!', s: 'The microphone is listening. Stop when you finish.', n: '🎤', sing: 1, btn: ['■ I have finished', function () { finishSing(q); }] }); }
-  return { plan: plan, turn: turn, singing: singing, hide: hide };
+  /* a question that has not been heard yet: the play button pulses, and if it has scrolled off the top the guide offers it */
+  function prompt() {
+    var q = S.q[S.tab], need = !!q && !q.done && !q.ui.played && !S.playing && !Mic.on && !document.body.classList.contains('mock-end');
+    $('#play').classList.toggle('nudge', need);
+    if (state && state !== 'prompt') return;
+    if (!need || !above()) { if (state === 'prompt') hide(); return; }
+    if (state === 'prompt' && cur === q) return;
+    var sight = q.kind === 'sight';
+    show({ state: 'prompt', t: 'Press play', s: sight ? 'Hear the key chord and your starting note first.' : 'Listen first, then answer.', n: '♪', btn: ['▶ Play', function () { $('#play').click(); }] }); cur = q;
+  }
+  function above() { return $('#play').getBoundingClientRect().bottom < 90; }
+  var HEAR = { pulse: 'Tap the pad on every beat.', rhythm: 'Tap it back when the music stops.', cadence: 'How does the phrase end?', modulation: 'Which key does it reach?', listen: 'Listen to the whole piece.' };
+  function playing(q) { if (above()) show({ state: 'play', t: 'Listen', s: HEAR[q.kind] || 'Listen carefully.', n: '♪', btn: STOP }); }
+  function ended() { if (state === 'play') hide(); }
+  return { prompt: prompt, playing: playing, ended: ended, plan: plan, turn: turn, singing: singing, hide: hide };
 })();
 function singWith(q) {
-  Piano.unlock(); Piano.stop(); q.ui.hold = true;                                        // the microphone ignores the piano's own introduction
-  if (!Mic.on) beginSing(q, true);
+  q.ui.played = true; Piano.unlock(); Piano.stop(); q.ui.hold = true;                                        // the microphone ignores the piano's own introduction
   var cues = Cue.plan(q, q.accEvents, 'sing'); cues.push({ b: q.phraseAt - 0.3, fn: function () { q.ui.hold = false; } });
   var box = $('#sightScore'), r = box.getBoundingClientRect(); if (r.top < 70 || r.bottom > window.innerHeight - 200) window.scrollTo({ top: window.scrollY + r.top - 80, behavior: REDUCED ? 'auto' : 'smooth' });
-  Piano.playSeq(q.accEvents, { bpm: q.bpm, cues: cues }).then(function (i) { if (!i.stopped) { q.ui.hold = false; if (S.q[S.tab] === q && Mic.on && !q.done) Cue.singing(q); else Cue.turn(q, 'sing'); } });
+  (Mic.on ? Promise.resolve() : beginSing(q, true)).then(function (r) {                    // the piano waits until the microphone question has been answered
+    if (r === 'cancelled' || S.q[S.tab] !== q || q.done) return;
+    Piano.playSeq(q.accEvents, { bpm: q.bpm, cues: cues }).then(function (i) { if (!i.stopped) { q.ui.hold = false; if (S.q[S.tab] === q && Mic.on && !q.done) Cue.singing(q); else Cue.turn(q, 'sing'); } });
+  });
 }
 function playQ(id, o) {
   o = o || {};
@@ -2248,8 +2280,10 @@ function playQ(id, o) {
   }
   if (q.kind === 'rhythm') { q.ui.taps = []; q.ui.listening = true; updatePad(); }
   var guide = /^(echo|sight|change)$/.test(q.kind) && events.some(function (e) { return e.b === 2 && !e.click; }) && events !== q.soloEvents, mode = q.acc && events === q.events ? 'note' : 'listen';
+  q.ui.played = true; Cue.prompt(); if (!guide) Cue.playing(q);
   if (guide) opt.cues = Cue.plan(q, events, mode);
   return Piano.playSeq(events, opt).then(function (info) {
+    if (!guide && !info.stopped) Cue.ended();
     if (guide && !info.stopped && S.q[S.tab] === q) Cue.turn(q, q.kind === 'sight' && events === q.events ? 'note' : mode === 'note' ? 'note' : q.kind === 'sight' ? 'listen' : 'echo');
     if (S.q[id] !== q) { q.ui.live = q.ui.listening = false; return info; }
     if (q.kind === 'pulse') { q.ui.live = false; if (!o.count && !info.stopped) afterPulse(q); if (o.count) renderStage(); }
@@ -2264,12 +2298,13 @@ function renderCard() {
   if (!$('#qnav')) card.innerHTML = '<div class="qnav" id="qnav"></div><div id="qslot"></div>';
   $('#lib').hidden = id !== 'listen' || !pieceList().length;                        // the real pieces belong to the listening test only
   var slot = $('#qslot'); renderNav();
-  if (entry.node) { slot.replaceChildren(entry.node); return; }                    // seen before: bring the same card back
+  if (entry.node) { slot.replaceChildren(entry.node); Cue.prompt(); return; }                    // seen before: bring the same card back
   entry.node = document.createElement('div'); slot.replaceChildren(entry.node); card = entry.node;
   var title = { pulse: 'Which time is it in?', cadence: 'Which cadence is it?', modulation: 'Which key does it reach?', echo: q.twoPart ? 'Sing the ' + PART_NAME[q.g] + ' back' : 'Sing it back', sight: q.acc ? (q.g === 6 ? 'Sing with accompaniment' : 'Sing the ' + (q.g === 7 ? 'upper' : 'lower') + ' part') : 'Sight-sing', change: 'What changed?', rhythm: 'Tap the rhythm, then name the time', listen: S.g === 8 ? 'Describe the music' : 'Listening questions', intervals: 'Which interval?', chords: 'Which chord?' }[id];
   card.innerHTML = '<div class="qhead"><h3>' + esc(title) + '</h3></div><div id="qbody"></div>';
   ({ pulse: cardPulse, echo: cardSing, sight: cardSing, change: cardChange, rhythm: cardRhythm, listen: S.g === 8 ? cardDescribe : cardListen, cadence: cardCadence, modulation: cardModulation, intervals: cardSimple, chords: cardSimple })[id](q, $('#qbody'));
   if (SANDBOX && window.Dev) Dev.show(q);
+  Cue.prompt();
 }
 
 /* Pulse */
@@ -2437,7 +2472,7 @@ function sightScore(q, hl, cap, all, hr) {
 function beginSing(q, withPiano) {
   if (!withPiano) { Piano.stop(); q.ui.hold = false; }
   q.ui.frames = []; q.ui.seg = Segmenter(); $('#sung').innerHTML = '';
-  Mic.start(function (fr) {
+  return Mic.start(function (fr) {
     if (q.ui.hold) { $('#liveN').textContent = '—'; $('#liveC').textContent = 'Wait for the ready beats…'; return; }
     q.ui.frames.push(fr); if (q.ui.frames.length > 400) q.ui.frames.shift();
     var n = q.ui.seg.push(fr);
@@ -2451,12 +2486,16 @@ function beginSing(q, withPiano) {
   }).then(function () {
     var b = $('#recBtn'); b.classList.add('rec'); b.textContent = '■ Stop';
     $('#liveC').textContent = q.ui.hold ? 'Wait for the ready beats…' : 'Listening… sing now.'; if (!withPiano) Cue.singing(q);
-  }).catch(function () {
-    $('#liveC').textContent = 'The microphone is not available here. Sing anyway, then mark yourself.';
-    $('#selfBox').hidden = false; if (!withPiano) Cue.hide();
+  }).catch(function (e) {
+    if (e && e.message === 'cancelled') return 'cancelled';
+    var n = e && e.name, ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform || '') && navigator.maxTouchPoints > 1);
+    $('#liveC').textContent = n === 'NotAllowedError' ? 'The microphone is blocked for this page. ' + (ios ? 'Tap the page menu beside the web address, then Website Settings, and set Microphone to Allow.' : 'Click the icon beside the web address, allow the microphone, and try again.') + ' Or sing anyway and mark yourself.'
+      : n === 'NotFoundError' ? 'No microphone was found. Plug one in and try again, or sing anyway and mark yourself.'
+      : 'The microphone did not start. Close other apps that use it and tap Start singing again, or sing anyway and mark yourself.';
+    $('#liveC').dataset.e = n || ''; $('#selfBox').hidden = false; if (!withPiano) Cue.hide();
   });
 }
-function stopMic() { if (Mic.on) Mic.stop(); var b = $('#recBtn'); if (b) { b.classList.remove('rec'); b.textContent = '🎤 Start singing'; } }
+function stopMic() { Mic.stop(); var b = $('#recBtn'); if (b) { b.classList.remove('rec'); b.textContent = '🎤 Start singing'; } }
 function finishSing(q) {
   stopMic(); Cue.hide();
   if (q.done) return;
@@ -2852,6 +2891,7 @@ function initRoom() {
   paint();
 }
 function boot() {
+  var tick = 0; window.addEventListener('scroll', function () { if (!tick) tick = setTimeout(function () { tick = 0; Cue.prompt(); }, 120); }, { passive: true });
   Stage.build(); renderGrades(); initRoom(); Feedback.init();
   Piano.on(function (ev) {
     S.playing = ev === 'play';
