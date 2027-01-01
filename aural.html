@@ -2262,6 +2262,7 @@ function playQ(id, o) {
 function renderCard() {
   var id = S.tab, q = S.q[id], card = $('#qcard'), set = setOf(id), entry = set.list[set.pos];
   if (!$('#qnav')) card.innerHTML = '<div class="qnav" id="qnav"></div><div id="qslot"></div>';
+  $('#lib').hidden = id !== 'listen' || !pieceList().length;                        // the real pieces belong to the listening test only
   var slot = $('#qslot'); renderNav();
   if (entry.node) { slot.replaceChildren(entry.node); return; }                    // seen before: bring the same card back
   entry.node = document.createElement('div'); slot.replaceChildren(entry.node); card = entry.node;
@@ -2721,7 +2722,7 @@ var Lib = (function () {
       });
     });
   }
-  if (pieceList().length) { $('#lib').hidden = false; $('#libAll').addEventListener('click', function () { if (now) Piano.stop(); whole = true; draw(); $('#libH').focus({ preventScroll: true }); }); $('#libH').textContent = 'The ' + pieceList().length + ' real pieces'; draw(); }
+  if (pieceList().length) { $('#libAll').addEventListener('click', function () { if (now) Piano.stop(); whole = true; draw(); $('#libH').focus({ preventScroll: true }); }); $('#libH').textContent = 'The ' + pieceList().length + ' real pieces'; draw(); }
   return { draw: draw };
 })();
 
