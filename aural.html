@@ -262,6 +262,13 @@ footer a{color:var(--gold-d)}
 .mk>b{font-weight:500}.mk .mkv{justify-self:end;font-size:.82rem;font-weight:500;padding:.12rem .7rem;border-radius:99px;background:#fff}.mk .why{grid-column:1/-1;font-size:.88rem;color:var(--ink2)}
 .m2{background:var(--ok-bg)}.m2 .mkv{color:var(--ok)}.m1{background:var(--gold-p)}.m1 .mkv{color:var(--gold-d)}.m0{background:var(--bad-bg)}.m0 .mkv{color:var(--bad)}
 .freebie{display:inline-block;margin-top:.9rem;padding:.55rem 1rem;border-radius:14px;background:var(--gold-p);border:1px solid var(--gold-l);font-size:.95rem}.freebie b{font-weight:600;color:var(--gold-d)}
+.mock{margin:1rem 0 0}
+.mk-in{display:flex;gap:.9rem 1.2rem;align-items:center;flex-wrap:wrap;padding:1rem 1.1rem;border-radius:var(--r);background:var(--ebony);color:#FFF6E3}
+.mk-in>div{flex:1 1 230px}.mk-in h2{font-family:var(--serif);font-weight:600;font-size:1.45rem;line-height:1.1}.mk-in p{font-size:.88rem;color:#E9D9BF;margin-top:.25rem}
+.mk-in button{min-height:46px;padding:0 1.2rem;border-radius:99px;background:var(--mari);color:var(--ink);font-weight:500}.mk-in .quiet{background:none;border:1px solid rgba(255,246,227,.4);color:#FFF6E3}
+.mk-steps{display:flex;gap:4px;margin-top:.6rem}.mk-steps i{flex:1;height:6px;border-radius:4px;background:rgba(255,246,227,.22)}.mk-steps i.done{background:var(--mari)}.mk-steps i.now{background:#FFF6E3}
+.in-mock .tabs,.in-mock .stats,.in-mock #demoBtn{display:none}.in-mock .stage{margin-top:1rem}.mock-end .stage,.mock-end .stats{display:none}
+.mres{display:grid;gap:.5rem;margin-top:1rem}.mres .mk{grid-template-columns:1fr auto}.mres .row{grid-column:1/-1;margin-top:.4rem}
 /* feedback */
 .fbk-btn{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:70;width:74px;text-align:center}
 .fbk-btn img{display:block;width:66px;height:66px;margin:0 auto;border-radius:50%;object-fit:cover;border:3px solid var(--mari);background:var(--mari);box-shadow:0 8px 22px -6px rgba(40,25,10,.6)}
@@ -338,6 +345,7 @@ footer.wrap{padding-bottom:7.5rem}
 </section>
 
 <main class="wrap">
+  <section class="mock" id="mock" aria-live="polite"></section>
   <nav class="tabs" role="tablist" aria-label="Aural tests" id="tabs"></nav>
 
   <section class="stats" aria-label="Your session">
@@ -922,11 +930,10 @@ function genPulse(g) {
   var meters = g <= 2 ? ['2/4', '3/4'] : g <= 4 ? ['2/4', '3/4', '4/4'] : ['2/4', '3/4', '4/4', '6/8'];
   var meter = pick(meters), kk = pick(keysFor(Math.min(g, 3))), K = makeKey(kk, 67);
   var bars = { '2/4': 8, '3/4': 6, '4/4': 4, '6/8': 6 }[meter], bl = BL[meter], bu = BEAT[meter];
-  var rh = genRhythm(meter, bars, Math.min(g + 1, 4)), on = onsets(rh);
-  var degs = walk(K, on.length, { lo: 0, hi: 7, start: pick([0, 2, 4]), end: 0, leap: 0.2 });
+  var prog = progression(bars, K.m), rh, on, degs = null;
+  while (!degs) { rh = genRhythm(meter, bars, Math.min(g + 1, 4)); on = onsets(rh); degs = lineOver(K, rh, prog, meter, 0, 8, { step: true, start: [0, 2, 4], end: [0] }); }   // tune notes on the beat belong to the chord
   var ev = melodyEvents(K, rh, degs, 0, 0.5);
   ev.forEach(function (e) { if (mod(e.b, bl) === 0) e.v = 0.66; });
-  var prog = progression(bars, K.m);
   var lhN = [];
   prog.forEach(function (r, b) {
     var s = b * bl, bass = deg2midi(K, r) - 24, ch = triad(r).map(function (d) { return deg2midi(K, d) - 12; });
@@ -966,9 +973,9 @@ function genEcho(g) {
   var start = g <= 2 ? 0 : pick([0, 2, 4].filter(function (d) { return d >= range[0] && d <= range[1]; }));
   var end = g >= 3 ? pick([0, 0, 2, 4]) : 0;
   var degs = walk(K, on.length, { lo: range[0], hi: range[1], start: start, end: end, leap: g <= 2 ? 0.1 : 0.2 });
-  var bl = BL[meter], intro = keyChordEvents(K, 0), phraseAt = 3.5;
+  var bl = BL[meter], intro = keyChordEvents(K, 0), phraseAt = 3.5 + 2 * bl;
   intro.push({ m: deg2midi(K, start), b: 2, d: 1, v: 0.6 });
-  var mel = melodyEvents(K, rh, degs, phraseAt, 0.62), ev = intro.concat(mel);
+  var mel = melodyEvents(K, rh, degs, phraseAt, 0.62), ev = intro.concat(countIn(meter, 3.5), mel);
   var len = bars * bl;
   if (g >= 4) {
     var gap = phraseAt + len + 2;
@@ -976,7 +983,7 @@ function genEcho(g) {
   }
   var bpm = meter === '6/8' ? 1.5 * (52 + rnd(8)) : 76 + rnd(16);
   return {
-    kind: 'echo', K: K, meter: meter, bpm: bpm, events: ev, rh: rh, degs: degs, twice: g >= 4,
+    kind: 'echo', g: g, phraseAt: phraseAt, K: K, meter: meter, bpm: bpm, events: ev, rh: rh, degs: degs, twice: g >= 4,
     target: mel.map(function (e) { return e.m; }), start: spellDeg(K, start), bars: bars,
     notes: mel.map(function (e, i) { return { ps: [spellDeg(K, degs[i])], dur: e.dur }; })
   };
@@ -1046,9 +1053,8 @@ function genChange(g) {
     desc = 'Note ' + (k + 1) + ' (bar ' + (Math.floor(on[k].b / bl) + 1) + ') moved ' + (nd > degs[k] ? 'up' : 'down') + ' from ' + noteName(from, true) + ' to ' + noteName(to, true) + '.';
   }
   var len = bars * bl, gap = len + 2;
-  var evA = melodyEvents(K, rh, degs, 0, 0.6), evB = melodyEvents(K, rh2, degs2, gap, 0.6);
-  var prog = progression(bars, K.m), acc = [];
-  [0, gap].forEach(function (off) { prog.forEach(function (r, b) { acc.push({ m: deg2midi(K, r) - 24, b: off + b * bl, d: bl * 0.9, v: 0.3 }); }); });
+  var at = 3.5 + 2 * bl, evA = melodyEvents(K, rh, degs, at, 0.6), evB = melodyEvents(K, rh2, degs2, at + gap, 0.6);
+  var acc = keyChordEvents(K, 0).concat({ m: deg2midi(K, 0), b: 2, d: 1, v: 0.6 }, countIn(meter, 3.5));   // as in the exam: key chord, key note, two bars counted in, then the tune on its own
   var opts, answer;
   if (g === 1) { opts = ['Near the beginning', 'Near the end']; answer = half === 'first' ? opts[0] : opts[1]; }
   else if (g === 2) { opts = ['The rhythm changed', 'A note changed pitch']; answer = type === 'rhythm' ? opts[0] : opts[1]; }
@@ -1160,7 +1166,7 @@ function composeListening(g, fix) {
   var rh = []; for (var b = 0; b < bars; b++) rh.push(barFromCells(texture === 'chordal' ? 'romantic' : style, meter, b === bars - 1));
   var roots = mode === 'none' ? [] : progression(bars, mode);
   var on = onsets(rh), ev = [], sM = [], sL = [], sH = [], wr = function (L, t, d, ms) { L.push({ t: t, dur: d, ps: ms.map(function (m) { return spellIn(K, m); }) }); };   // sM tune, sL left hand, sH held notes
-  var lo = mode === 'none' ? 0 : 0, hi = mode === 'none' ? 8 : 9, prev = mode === 'none' ? 3 : pick([2, 4, 7]);
+  var lo = mode === 'none' ? 0 : 0, hi = mode === 'none' ? 8 : 9, prev = mode === 'none' ? 3 : pick([2, 4, 7]), pprev = prev - 1;
   on.forEach(function (o, i) {
     var bi = Math.floor(o.b / bl + 1e-6), first = Math.abs(o.b - bi * bl) < 1e-6, d;
     if (mode === 'none') { d = clamp(prev + pick([-2, -1, 1, 2, 3, -3]), lo, hi); }
@@ -1171,12 +1177,13 @@ function composeListening(g, fix) {
       d = cands[0] === prev && cands.length > 1 && Math.random() < 0.5 ? cands[1] : cands[0];
       if (bi === bars - 1) d = Math.abs(prev - 7) < Math.abs(prev - 0) ? 7 : 0;
     } else {
-      d = clamp(prev + (Math.random() < 0.8 ? pick([-1, 1]) : pick([-2, 2])), lo, hi);
-      if (isAug2(K, prev, d)) d = prev + (d > prev ? 2 : -2);
+      var bt = (o.b - bi * bl) / BEAT[meter], onB = Math.abs(bt - Math.round(bt)) < 1e-6 || texture === 'chordal', okc = function (x) { return [0, 2, 4].indexOf(mod(x - roots[bi], 7)) >= 0; };
+      if (onB) { var cs = []; for (var z = lo; z <= hi; z++) if (okc(z) && Math.abs(z - prev) <= 3) cs.push(z); var near = cs.filter(function (z) { return okc(prev) ? z !== prev : Math.abs(z - prev) <= 1; }); d = pick(near.length ? near : cs); }
+      else { d = prev + (i > 1 && ev.length > 1 && Math.random() < 0.65 ? Math.sign(prev - pprev) || pick([-1, 1]) : pick([-1, 1])); if (d < lo || d > hi) d = prev - (d - prev); if (isAug2(K, prev, d)) d = prev - (d - prev); }
     }
     if (mode !== 'none' && i === on.length - 1) d = Math.abs(prev - 7) < Math.abs(prev) ? 7 : 0;
     if (mode !== 'none' && bi === 3 && on[i + 1] && Math.floor(on[i + 1].b / bl + 1e-6) === 4) d = [4, 1, 6].sort(function (a, c) { return Math.abs(a - prev) - Math.abs(c - prev); })[0];
-    prev = d;
+    pprev = prev; prev = d;
     var dur = artic === 'staccato' ? Math.min(o.d * 0.42, 0.45) : o.d * 1.03;
     wr(sM, o.b, o.d, [deg2midi(K, d)]);
     ev.push({ m: deg2midi(K, d), b: o.b, d: dur, v: dv(o.b) * (first ? 1.06 : 0.94) });
@@ -1204,7 +1211,12 @@ function composeListening(g, fix) {
       var nr = bi < bars - 1 ? roots[bi + 1] : 0, cur = r2 - 7, step = meter === '6/8' ? 0.5 : (speed === 'fast' ? 1 : 0.5), slots = Math.round(bl / step);
       for (var q3 = 0; q3 < slots; q3++) {
         var target = nr - 7 + (Math.abs(nr - 7 - cur) > 3 ? (nr - 7 > cur ? -7 : 7) : 0);
-        if (q3 > 0) cur += target > cur ? 1 : target < cur ? -1 : pick([-1, 1]);
+        if (q3 > 0) {
+          var tb = q3 * step / BEAT[meter], chordy = Math.abs(tb - Math.round(tb)) < 1e-6, was = cur;
+          cur += target > cur ? 1 : target < cur ? -1 : pick([-1, 1]);
+          if (chordy) for (var tr = 0; tr < 4 && [0, 2, 4].indexOf(mod(cur - r2, 7)) < 0; tr++) cur += target >= was ? 1 : -1;
+          if (isAug2(K, was, cur)) cur += cur > was ? 1 : -1;
+        }
         wr(sL, s + q3 * step, step, [deg2midi(K, cur) - 12]);
         ev.push({ m: deg2midi(K, cur) - 12, b: s + q3 * step, d: step * (artic === 'staccato' ? 0.45 : 0.98), v: av(s + q3 * step) });
       }
@@ -1925,7 +1937,7 @@ function renderGrades() {
   $('#gnote').textContent = 'Grade ' + S.g + ': ' + GRADE_NOTE[S.g - 1];
 }
 function setGrade(g) {
-  leaveQ();
+  leaveQ(); endMock();
   S.g = g; store('grade', g); S.q = {}; S.round = {}; tabsFor(g).forEach(function (id) { var set = setOf(id); if (set.list.length) { S.q[id] = set.list[set.pos].q; syncRound(id); } });
   renderGrades();
   var list = tabsFor(g);
@@ -1951,7 +1963,7 @@ function selectTab(id) {
   renderTabs(); renderStage(); renderCard();
 }
 /* Every question of the current set of ten is kept, card and all, so it can be opened again. Sets are kept per grade and test. */
-function setOf(id) { var k = S.g + id; return S.sets[k] || (S.sets[k] = { list: [], pos: -1 }); }
+function setOf(id) { var k = S.mock ? 'mock' + S.mock.id + '-' + S.mock.i : S.g + id; return S.sets[k] || (S.sets[k] = { list: [], pos: -1 }); }
 function syncRound(id) { S.round[id] = setOf(id).list.filter(function (e) { return e.res != null; }).map(function (e) { return e.res; }); }
 function newQ(id) {
   var q = GEN[id](S.g), set = setOf(id); q.ui = {}; q.done = false; S.q[id] = q;
@@ -1965,6 +1977,7 @@ function goTo(i) {
   leaveQ(); set.pos = i; S.q[S.tab] = set.list[i].q; renderStage(); renderCard();
 }
 function nextQ() {
+  if (S.mock) { mockNext(); return; }
   var set = setOf(S.tab);
   if (set.pos < set.list.length - 1) { goTo(set.pos + 1); return; }
   leaveQ();
@@ -1972,8 +1985,11 @@ function nextQ() {
   newQ(S.tab); renderTabs(); renderStage(); renderCard();
   $('#play').focus({ preventScroll: true });
 }
-function record(ok) {
+function record(ok, lv) {
   var set = setOf(S.tab), e = set.list[set.pos], C = S.score; ok = !!ok;
+  if (lv == null) lv = ok ? 2 : 0;
+  e.lv = e.res == null ? lv : Math.round((e.lv + lv) / 2);                       // 2 secure, 1 nearly there, 0 needs work
+  if (S.mock) { e.res = e.res == null ? ok : e.res && ok; renderMock(); return; }
   if (e.res == null) { e.res = ok; C.t++; if (ok) { C.c++; C.st++; } else C.st = 0; }
   else if (e.res && !ok) { e.res = false; C.c--; C.st = 0; }                      // a question with two parts counts once
   var best = store('best') || 0; if (C.st > best) store('best', C.st);
@@ -1982,6 +1998,7 @@ function record(ok) {
   syncRound(S.tab); renderTabs(); renderNav(); Feedback.answered();
 }
 function renderNav() {
+  if (S.mock) { $('#qnav').innerHTML = ''; return; }
   var set = setOf(S.tab), nav = $('#qnav'), h = '', old = set.list[set.pos] && set.list[set.pos].res != null;
   for (var i = 0; i < 10; i++) { var e = set.list[i], st = !e ? '' : e.res == null ? 'open' : e.res ? 'ok' : 'bad'; h += '<button type="button" class="' + st + '" data-i="' + i + '"' + (e ? '' : ' disabled') + ' aria-current="' + (i === set.pos) + '" aria-label="Question ' + (i + 1) + (st === 'ok' ? ', correct' : st === 'bad' ? ', needs work' : st === 'open' ? ', not answered yet' : ', not reached yet') + '">' + (i + 1) + '</button>'; }
   nav.innerHTML = '<p>Question ' + (set.pos + 1) + ' of 10. ' + (set.list.length > 1 ? 'Tap a number to look back at it.' : 'You can look back at any question after you answer it.') + '</p><div class="qnums">' + h + '</div>';
@@ -1990,16 +2007,17 @@ function renderNav() {
 function pills(arr) { $('#stageMeta').innerHTML = arr.filter(Boolean).map(function (p) { return '<span class="pill">' + esc(p) + '</span>'; }).join(''); }
 function renderStage() {
   var id = S.tab, q = S.q[id], I = TAB_INFO[id];
+  renderMock();
   $('#nowK').textContent = val(I.k); $('#nowT').textContent = val(I.t);
   var Q = $('#stageQ'), H = $('#stageH');
   if (id === 'pulse') { Q.textContent = 'Tap along with the beat'; H.textContent = 'Press play, then tap the pad (or the space bar) on every beat while the music plays. Then say which time it is in.'; pills([q.meter === '6/8' ? '6 bars' : (q.total / BL[q.meter]) + ' bars']); }
-  if (id === 'echo') { Q.textContent = q.twoPart ? 'Listen, then sing the ' + PART_NAME[q.g] : 'Listen, then sing it back'; H.textContent = 'You will hear the key chord and your starting note, then ' + (q.twoPart ? 'a two-bar count-in and the phrase' : 'the phrase') + (q.twice ? ', played twice.' : '.') + (q.g >= 7 ? ' Follow the ' + PART_NAME[q.g] + ' from your starting note, not the tune on top.' : ''); pills([q.K.n, 'Starts on ' + noteName(q.start, true), q.bars + ' bars']); }
+  if (id === 'echo') { Q.textContent = q.twoPart ? 'Listen, then sing the ' + PART_NAME[q.g] : 'Listen, then sing it back'; H.textContent = 'You will hear the key chord and your starting note, then ' + 'a two-bar count-in and the phrase' + (q.twice ? ', played twice.' : '.') + (q.g >= 7 ? ' Follow the ' + PART_NAME[q.g] + ' from your starting note, not the tune on top.' : ''); pills([q.K.n, 'Starts on ' + noteName(q.start, true), q.bars + ' bars']); }
   if (id === 'sight') { if (q.acc) { Q.textContent = q.g === 6 ? 'Sing this melody with the accompaniment' : 'Sing the ' + (q.g === 7 ? 'upper' : 'lower') + ' part from the score'; H.textContent = 'Press play for the key chord and your starting note. Then use "Sing with ' + (q.g === 6 ? 'accompaniment' : 'the piano') + '": you get a two-bar count-in, then sing ' + (q.g === 6 ? 'the melody below while the piano accompanies you' : 'your part while the piano plays the other one') + '. Headphones help the microphone hear only you.'; pills([q.K.n, q.meter + ' time', '4 bars']); } else { Q.textContent = 'Sing these notes'; H.textContent = 'Press play for the key chord and the first note, then sing the notes on the stave below at a steady speed.'; pills([q.K.n, q.notes.length + ' notes']); } }
   if (id === 'cadence') { Q.textContent = 'How does the phrase end?'; H.textContent = 'You will hear the key chord, then a phrase played twice. ' + (q.g === 6 ? 'Does it end with a perfect cadence (finished) or an imperfect cadence (unfinished)?' : 'Name the cadence first. Then hear its ' + (q.g === 7 ? 'two' : 'three') + ' chords on their own and name each one.'); pills([q.K.n.replace(/ (major|minor)/, ' $1'), 'Played twice']); }
   if (id === 'modulation') { Q.textContent = 'Where does the music end up?'; H.textContent = (q.g === 7 ? 'You will hear the home key chord, then a passage that starts in that key and moves to another.' : 'Two passages: the first starts in a major key, the second in a minor key. Each moves to another key.') + ' In the exam each passage is played once, so try to answer after one hearing.'; pills(q.passages.map(function (p, i) { return (q.g === 8 ? i + 1 + ': ' : '') + 'Starts in ' + p.K.n; })); }
-  if (id === 'change') { Q.textContent = 'The phrase is played twice'; H.textContent = S.g === 1 ? 'One note changes in the second playing. Was the change near the beginning or near the end?' : S.g === 2 ? 'Something changes in the second playing. Was it the rhythm, or a note\'s pitch?' : 'Something changes in the second playing. Was it rhythm or pitch, and in which half?'; pills([q.K.n, q.bars + ' bars']); }
+  if (id === 'change') { Q.textContent = 'The phrase is played twice'; H.textContent = 'You will hear the key chord, the key note and a two-bar count-in first. ' + (S.g === 1 ? 'One note changes in the second playing. Was the change near the beginning or near the end?' : S.g === 2 ? 'Something changes in the second playing. Was it the rhythm, or a note\'s pitch?' : 'Something changes in the second playing. Was it rhythm or pitch, and in which half?'); pills([q.K.n, q.bars + ' bars']); }
   if (id === 'rhythm') { Q.textContent = 'Listen, then tap the rhythm'; H.textContent = 'The phrase is played twice. Tap one tap for every note on the pad below, then say which time it is in.'; pills([q.K.n]); }
-  if (id === 'listen') { Q.textContent = 'Listen to the whole piece'; H.textContent = S.g === 8 ? 'Then describe what you noticed, out loud, as you would to the examiner. In the exam you are not told what to listen for.' : 'Then answer the questions below. Play it as many times as you like.'; pills(['Piece ' + q.n, (q.bars || 8) + ' bars']); }
+  if (id === 'listen') { Q.textContent = 'Listen to the whole piece'; H.textContent = S.mock && S.g < 8 ? 'The examiner says: listen for ' + q.questions.map(function (x) { return x.title.toLowerCase(); }).join(', then ') + '.' : S.g === 8 ? 'Then describe what you noticed, out loud, as you would to the examiner. In the exam you are not told what to listen for.' : 'Then answer the questions below. Play it as many times as you like.'; pills(['Piece ' + q.n, (q.bars || 8) + ' bars']); }
   if (id === 'intervals') { Q.textContent = 'Name the interval'; H.textContent = q.dir === 'together' ? 'Two notes played together.' : 'Two notes, one after the other, going ' + q.dir + '.'; pills([]); }
   if (id === 'chords') { Q.textContent = 'Name the chord'; H.textContent = 'Played as a broken chord, then all together.'; pills([]); }
 }
@@ -2017,7 +2035,7 @@ function markOptions(root, chosen, answer) {
     else if (b.dataset.o === chosen) b.classList.add('bad');
   });
 }
-function nextRow(extra) { return '<div class="row">' + (extra || '') + '<button type="button" class="act primary next" id="nextBtn">' + (setOf(S.tab).list.length >= 10 && setOf(S.tab).pos === 9 ? 'Start a new set of 10 →' : 'Next question →') + '</button></div>'; }
+function nextRow(extra) { return '<div class="row">' + (extra || '') + '<button type="button" class="act primary next" id="nextBtn">' + (S.mock ? (S.mock.i < S.mock.steps.length - 1 ? 'Next part →' : 'See how I did →') : setOf(S.tab).list.length >= 10 && setOf(S.tab).pos === 9 ? 'Start a new set of 10 →' : 'Next question →') + '</button></div>'; }
 function scoreFold(q) { return '<details class="sfold"><summary>See the score (' + q.score.bars + ' bars)</summary>' + Notation.full(q.score, q.score.back ? 'After B, the opening A returns unchanged' : 'The score') + '</details>'; }
 function wireNext() { var n = $('#nextBtn'); if (n) n.addEventListener('click', nextQ); }
 
@@ -2147,7 +2165,7 @@ function cardRhythm(q, el) {
       var ok = bi >= 0 && bd <= tol; if (ok) { used[bi] = 1; hits++; } flags.push(ok);
     });
     var extra = taps.length - hits, score = Math.max(0, (hits - extra * 0.5) / on.length), ok = score >= 0.85;
-    record(ok);
+    record(ok, ok ? 2 : score >= 0.6 ? 1 : 0);
     var W = 640, H = 70, span = q.total, s = '<svg class="tline" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Your rhythm against the phrase">';
     function X(b) { return 14 + b / span * (W - 28); }
     for (var bb = 0; bb <= span; bb += BL[q.meter]) s += '<line x1="' + X(bb) + '" x2="' + X(bb) + '" y1="6" y2="64" stroke="var(--line)"/>';
@@ -2177,7 +2195,7 @@ function updatePad() {
 /* Sing back / sight-sing */
 function cardSing(q, el) {
   var sight = q.kind === 'sight';
-  el.innerHTML = (q.acc ? clefPick() + '<div id="sightScore">' + sightScore(q) + '</div>' : sight ? Notation.block(q.notes, { K: q.K, meter: null, cap: 'Sing these notes', label: 'Notes to sing' }) : '') +
+  el.innerHTML = (sight ? clefPick() + '<div id="sightScore">' + sightScore(q) + '</div>' : '') +
     (q.acc ? '<div class="row"><button type="button" class="act primary" id="accBtn">' + PLAY_SVG + ' Sing with ' + (q.g === 6 ? 'accompaniment' : 'the piano') + '</button><button type="button" class="act" id="demoBtn">Hear how it goes</button></div>' : '') +
     '<canvas class="lane" id="lane" aria-label="Your singing pitch"></canvas>' +
     '<div class="live"><b id="liveN">—</b><span id="liveC">Press "Start singing" and sing into your microphone.</span></div>' +
@@ -2187,9 +2205,11 @@ function cardSing(q, el) {
     '<div id="fb"></div>';
   q.ui.frames = []; q.ui.seg = Segmenter();
   drawLane(q);
-  $('#againBtn').addEventListener('click', function () { stopMic(); playQ(S.tab); });
-  if (q.acc) {
+  $('#againBtn').addEventListener('click', function () { if (S.mock) { $('#play').click(); return; } stopMic(); playQ(S.tab); });
+  if (sight) {
     $$('#clef button').forEach(function (b) { b.addEventListener('click', function () { S.clef = b.dataset.c; store('clef', S.clef); $$('#clef button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); $('#sightScore').innerHTML = sightScore(q); }); });
+  }
+  if (q.acc) {
     $('#accBtn').addEventListener('click', function () { Piano.unlock(); Piano.stop(); if (!Mic.on) beginSing(q); Piano.playSeq(q.accEvents, { bpm: q.bpm }); });
     $('#demoBtn').addEventListener('click', function () { Piano.unlock(); stopMic(); playQ(S.tab, { events: q.demoEvents }); });
   }
@@ -2198,7 +2218,7 @@ function cardSing(q, el) {
   $$('#selfBox .opt').forEach(function (b) {
     b.addEventListener('click', function () {
       if (q.done) return; q.done = true;
-      var s = +b.dataset.s; record(s === 2);
+      var s = +b.dataset.s; record(s === 2, s);
       $$('#selfBox .opt').forEach(function (x) { x.disabled = true; });
       b.classList.add(s === 2 ? 'ok' : s === 1 ? 'pick' : 'bad');
       showSingAnswer(q, null);
@@ -2208,6 +2228,7 @@ function cardSing(q, el) {
 function clefPick() { return '<div class="clefpick" id="clef" role="group" aria-label="Clef"><span>Read from</span>' + ['treble', 'bass'].map(function (c) { return '<button type="button" data-c="' + c + '" aria-pressed="' + (S.clef === c) + '">' + (c === 'treble' ? 'Treble clef' : 'Bass clef') + '</button>'; }).join('') + '</div>'; }
 function octDown(ns) { return ns.map(function (n) { return { ps: n.ps.map(function (p) { return Object.assign({}, p, { oct: p.oct - 1 }); }), dur: n.dur }; }); }
 function sightScore(q, hl, cap, all, hr) {
+  if (!q.acc) { var lowC = S.clef === 'bass'; return Notation.block(lowC ? octDown(q.notes) : q.notes, { K: q.K, clef: S.clef, hl: hl || [], hr: hl ? [] : null, cap: cap || 'Sing these notes', label: 'Notes to sing' }); }
   var bass = S.clef === 'bass', me = { notes: bass ? octDown(q.notes) : q.notes, clef: S.clef, you: 'YOU SING', hl: hl, hr: hr };
   cap = cap || (q.g === 6 ? 'Sing this melody' : 'Sing the ' + (q.g === 7 ? 'upper' : 'lower') + ' part (in gold)');
   if (q.g === 6) return Notation.system([me].concat(all ? q.accStaves : []), { K: q.K, meter: q.meter, cap: cap });
@@ -2246,7 +2267,7 @@ function finishSing(q) {
   res.pitch = res.score >= 0.85 ? 2 : res.score >= 0.6 ? 1 : 0;
   if (!free) { var t = 0, beats = q.notes.map(function (n) { var b = t; t += n.dur; return b; }); res.rh = gradeRhythm(q.target, beats, sung, q.ui.seg.times, res.offset, 60 / q.bpm); res.rhythm = !res.rh ? 0 : res.rh.ok >= 0.85 ? 2 : res.rh.ok >= 0.6 ? 1 : 0; }
   var ok = res.pitch === 2 && (free || res.rhythm === 2);
-  record(ok);
+  record(ok, free ? res.pitch : ok ? 2 : res.pitch + res.rhythm >= 2 ? 1 : 0);
   $$('#sung .chip').forEach(function (c, i) { c.classList.add(res.sungOk.indexOf(i) >= 0 ? 'hit' : 'mis'); });
   showSingAnswer(q, res);
 }
@@ -2270,7 +2291,7 @@ function showSingAnswer(q, res) {
     msg += '</div><p class="note">This is practice feedback, not an exam mark.' + (res.rhythm == null ? ' This test is sung in free time, so only the pitch is checked.' : '') + '</p>' + (res.rh ? rhythmLine(q, res.rh) : '');
   }
   var key = res && (hl.length || hr.length) ? (hl.length ? 'P = check the pitch' : '') + (hl.length && hr.length ? ', ' : '') + (hr.length ? 'R = check the rhythm' : '') : '';
-  $('#fb').innerHTML = msg + (q.acc ? sightScore(q, hl, key || 'The full score', true, hr) : q.score ? (q.score.staves.forEach(function (S) { S.hl = S.you ? hl : null; S.hr = S.you ? hr : null; }), Notation.full(q.score, key || 'The full score, your part in gold')) : Notation.block(q.notes, { K: q.K, meter: q.kind === 'sight' ? null : q.meter, hl: hl, hr: hr, cap: key || (q.kind === 'sight' ? 'The notes' : 'What was played') })) +
+  $('#fb').innerHTML = msg + (q.kind === 'sight' ? sightScore(q, hl, key || (q.acc ? 'The full score' : 'The notes'), true, hr) : q.score ? (q.score.staves.forEach(function (S) { S.hl = S.you ? hl : null; S.hr = S.you ? hr : null; }), Notation.full(q.score, key || 'The full score, your part in gold')) : Notation.block(q.notes, { K: q.K, meter: q.kind === 'sight' ? null : q.meter, hl: hl, hr: hr, cap: key || (q.kind === 'sight' ? 'The notes' : 'What was played') })) +
     nextRow(q.soloEvents ? '<button type="button" class="act" id="soloBtn">' + PLAY_SVG + ' Hear the ' + PART_NAME[q.g] + ' alone</button>' : '');
   if (q.soloEvents) $('#soloBtn').addEventListener('click', function () { playQ('echo', { events: q.soloEvents }); });
   wireNext();
@@ -2294,6 +2315,7 @@ function drawLane(q) {
   uniq.forEach(function (m) {
     var y = Y(m), grd = c.createLinearGradient(0, 0, w, 0);
     grd.addColorStop(0, 'rgba(237,170,71,0.05)'); grd.addColorStop(1, 'rgba(237,170,71,0.35)');
+    if (S.mock && !q.done) return;
     c.fillStyle = grd; c.fillRect(34, y - 5, w - 40, 10);
     c.fillStyle = 'rgba(255,235,200,0.8)'; c.fillText(q.K && q.K.scale.indexOf(mod(m - q.K.tonic, 12)) >= 0 ? noteName(spellIn(q.K, m)) : midiName(m), 4, y + 4);
   });
@@ -2305,7 +2327,7 @@ function drawLane(q) {
     var xa = w - 8 - (tEnd - a.t) / span * (w - 50), xb = w - 8 - (tEnd - b.t) / span * (w - 50);
     if (xa < 34) continue;
     var on = uniq.some(function (m) { return Math.abs(b.mf - m) < 0.4; });
-    c.strokeStyle = on ? '#7FE0A4' : '#FFD27A'; c.shadowColor = c.strokeStyle; c.shadowBlur = 10;
+    c.strokeStyle = on && !(S.mock && !q.done) ? '#7FE0A4' : '#FFD27A'; c.shadowColor = c.strokeStyle; c.shadowBlur = 10;
     c.beginPath(); c.moveTo(xa, Y(a.mf)); c.lineTo(xb, Y(b.mf)); c.stroke();
   }
   c.shadowBlur = 0;
@@ -2357,7 +2379,7 @@ function cardListen(q, el) {
       var f = $('.lfb', blk); f.hidden = false; f.className = 'lfb ' + (ok ? 'ok' : 'bad');
       f.textContent = (ok ? '✓ ' : '✗ Answer: ' + Q.answer + '. ') + Q.why;
     });
-    var ok = right / q.questions.length >= 0.75; record(ok);
+    var ok = right / q.questions.length >= 0.75; record(ok, ok ? 2 : right / q.questions.length >= 0.5 ? 1 : 0);
     $('#subL').hidden = true; $('#subNote').textContent = '';
     $('#fb').innerHTML = '<div class="result"><span class="big">' + right + '/' + q.questions.length + '</span><span class="band">' +
       (right === q.questions.length ? 'Every feature spotted.' : ok ? 'Good listening. Check the ones in red.' : 'Play it again and listen for one feature at a time.') + '<br><span class="note">' + esc(q.about) + '</span></span></div>' + scoreFold(q) +
@@ -2407,7 +2429,7 @@ function cardCadence(q, el) {
         f.hidden = false; f.className = 'lfb ' + (ok ? 'ok' : 'bad'); f.textContent = (ok ? '✓ ' : '✗ ') + q.tail[i] + ': ' + chordWords(q.tail[i]) + ', ' + chordLetters(q.K, q.tail[i]) + '.';
       });
       $('#chChk').hidden = true;
-      var all = right + (q.ui.ok1 ? 1 : 0); record(all === n + 1);
+      var all = right + (q.ui.ok1 ? 1 : 0); record(all === n + 1, all === n + 1 ? 2 : all >= (n + 1) / 2 ? 1 : 0);
       finish(all === n + 1, all + ' of ' + (n + 1) + ' right (cadence and chords).');
     });
   }
@@ -2435,7 +2457,7 @@ function cardModulation(q, el) {
         var ok = b.dataset.o === p.answer; if (ok) right++; markOptions(row, b.dataset.o, p.answer);
         $('.mfb', row).innerHTML = '<div class="fb ' + (ok ? 'ok' : 'bad') + '"><b>' + (ok ? 'Correct: ' : 'It was the ') + esc(p.answer.charAt(0).toLowerCase() + p.answer.slice(1)) + '.</b><span class="why">' + esc(p.why) + '</span></div><div class="row"><button type="button" class="act" data-cmp>' + PLAY_SVG + ' Compare the two key chords</button></div>' + Notation.full(p.score, 'The score: see where the new key begins');
         $('[data-cmp]', row).addEventListener('click', function () { playQ('modulation', { events: keyChordEvents(p.K, 0).concat(keyChordEvents(p.N, 2.5)) }); });
-        if (!left) { q.done = true; record(right === q.passages.length); $('#fb').innerHTML = nextRow(two ? '' : '<button type="button" class="act" id="againBtn">' + PLAY_SVG + ' Hear it again</button>'); if (!two) $('#againBtn').addEventListener('click', function () { playPassage(0); }); wireNext(); }
+        if (!left) { q.done = true; record(right === q.passages.length, right === q.passages.length ? 2 : right ? 1 : 0); $('#fb').innerHTML = nextRow(two ? '' : '<button type="button" class="act" id="againBtn">' + PLAY_SVG + ' Hear it again</button>'); if (!two) $('#againBtn').addEventListener('click', function () { playPassage(0); }); wireNext(); }
         else { q.events = q.passages[1 - i].events; q.bpm = q.passages[1 - i].bpm; }
       });
     });
@@ -2453,7 +2475,7 @@ function cardDescribe(q, el) {
     $('#againBtn').addEventListener('click', function () { playQ('listen'); });
     $('#descChk').addEventListener('click', function () {
       if (q.done) return; q.done = true;
-      var n = $$('.desc input:checked', el).length, ok = n >= 5; record(ok); $$('.desc input', el).forEach(function (x) { x.disabled = true; }); $('#descChk').hidden = true;
+      var n = $$('.desc input:checked', el).length, ok = n >= 5; record(ok, ok ? 2 : n >= 3 ? 1 : 0); $$('.desc input', el).forEach(function (x) { x.disabled = true; }); $('#descChk').hidden = true;
       $('#fb2').innerHTML = '<div class="fb ' + (ok ? 'ok' : 'mid') + '"><b>' + n + ' of ' + Qs.length + ' features.</b><span class="why">' + (ok ? 'A full description.' : 'Play it again and listen for the ones you missed. Texture, structure, character and style are the best places to start.') + ' ' + esc(q.about) + ' This is a practice guide, not an official mark.</span></div>' + scoreFold(q) + nextRow().replace('Next question', 'Next piece');
       wireNext();
     });
@@ -2473,6 +2495,69 @@ function cardSimple(q, el) {
       wireNext();
     });
   });
+}
+
+/* ---------- mock aural test ----------
+   Every test for the grade, once, in syllabus order, with no hints. Results are in words, never marks. */
+var MOCK_STEPS = { 1: ['pulse', 'echo', 'echo', 'echo', 'change', 'listen'], 4: ['echo', 'sight', 'listen', 'rhythm'], 6: ['echo', 'sight', 'cadence', 'listen', 'rhythm'], 7: ['echo', 'sight', 'cadence', 'modulation', 'listen', 'rhythm'], 8: ['echo', 'cadence', 'sight', 'modulation', 'listen'] };
+function stepsFor(g) { return MOCK_STEPS[g <= 3 ? 1 : g <= 5 ? 4 : g]; }
+/* the two features an examiner may ask for at each grade: [first, second] */
+var ASK = { 1: [['dyn'], ['art']], 2: [['dyn', 'art'], ['tempo']], 3: [['dyn', 'art', 'tempo'], ['tonal']], 4: [['dyn', 'art', 'tempo', 'tonal'], ['char']], 5: [['dyn', 'art', 'tempo', 'tonal', 'char'], ['period']], 6: [['tex', 'form'], ['dyn', 'art', 'tempo', 'tonal', 'char', 'period', 'tex', 'form']], 7: [['dyn', 'art', 'tempo', 'tonal', 'char', 'period', 'tex', 'form'], ['dyn', 'art', 'tempo', 'tonal', 'char', 'period', 'tex', 'form']] };
+function examQ(id, g) {
+  var q = GEN[id](g);
+  if (id !== 'listen' || g === 8) return q;
+  for (;;) {
+    var a = pick(ASK[g][0]), b = pick(ASK[g][1].filter(function (x) { return x !== a; })), Q = [a, b].map(function (k) { return q.questions.filter(function (x) { return x.id === k; })[0]; });
+    if (Q[0] && Q[1]) { q.questions = Q; return q; }
+    q = GEN[id](g);
+  }
+}
+function startMock() {
+  leaveQ(); S.mock = { id: Date.now(), g: S.g, steps: stepsFor(S.g), i: -1, plays: [], back: S.tab };
+  document.body.classList.add('in-mock'); mockNext(); $('#mock').scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
+}
+function mockNext() {
+  var M = S.mock; leaveQ();
+  if (M.i < M.steps.length - 1) { M.i++; mockShow(); return; }
+  mockEnd();
+}
+function mockShow() {
+  var M = S.mock, id = S.tab = M.steps[M.i], set = setOf(id);
+  document.body.classList.remove('mock-end');
+  if (!set.list.length) { var q = examQ(id, M.g); q.ui = {}; q.done = false; if (id === 'listen') q.n = ++S.pieceN; set.list.push({ q: q, node: null, res: null }); set.pos = 0; }
+  S.q[id] = set.list[0].q; renderStage(); renderCard();
+}
+function endMock() { if (!S.mock) return; var b = S.mock.back; S.mock = null; document.body.classList.remove('in-mock', 'mock-end'); var set = setOf(b); S.q = {}; if (set.list.length) S.q[b] = set.list[set.pos].q; }
+function quitMock(tab) { leaveQ(); endMock(); tabsFor(S.g).forEach(function (id) { var set = setOf(id); if (set.list.length) { S.q[id] = set.list[set.pos].q; syncRound(id); } }); S.tab = null; selectTab(tab || tabsFor(S.g)[0]); renderMock(); }
+function renderMock() {
+  var box = $('#mock'), M = S.mock;
+  if (!M) {
+    box.innerHTML = '<div class="mk-in"><div><h2>Grade ' + S.g + ' mock aural test</h2><p>Every part in exam order, with no hints. It takes a few minutes.</p></div><button type="button" id="mkGo">Start the mock</button></div>';
+    $('#mkGo').addEventListener('click', startMock); return;
+  }
+  if (document.body.classList.contains('mock-end')) return;
+  var id = M.steps[M.i], e = S.sets['mock' + M.id + '-' + M.i], p = M.plays[M.i] || 0, done = e && e.list[0].res != null;
+  box.innerHTML = '<div class="mk-in"><div><h2>Mock test: part ' + (M.i + 1) + ' of ' + M.steps.length + '</h2><p>' + (done ? 'Look at the answer, then go to the next part.' : !p ? 'Press play once, then answer.' + (id === 'sight' ? ' You may look at the music first.' : '') : p === 1 ? 'Now answer. If you need to hear it again you can, but in the exam a second try may affect your result.' : 'You have heard it ' + (p === 2 ? 'twice' : p + ' times') + '.') + '</p><div class="mk-steps">' + M.steps.map(function (_, i) { return '<i class="' + (i < M.i ? 'done' : i === M.i ? 'now' : '') + '"></i>'; }).join('') + '</div></div><button type="button" class="quiet" id="mkQuit">Leave</button></div>';
+  $('#mkQuit').addEventListener('click', function () { quitMock(); });
+}
+function mockEnd() {
+  var M = S.mock, W = ['Needs work', 'Nearly there', 'Secure'], rows = [], seen = {};
+  M.steps.forEach(function (id, i) {
+    var e = S.sets['mock' + M.id + '-' + i].list[0], r = seen[id];
+    if (!r) { r = seen[id] = { id: id, lv: [], i: [], again: 0 }; rows.push(r); }
+    r.lv.push(e.lv || 0); r.i.push(i); if ((M.plays[i] || 0) > 1) r.again++;
+  });
+  rows.forEach(function (r) { r.l = Math.round(sum(r.lv) / r.lv.length); });
+  var weak = rows.slice().sort(function (a, b) { return a.l - b.l; })[0], allOk = weak.l === 2;
+  document.body.classList.add('mock-end');
+  $('#mock').innerHTML = '<div class="mk-in"><div><h2>Mock test finished</h2><p>' + (allOk ? 'Every part was secure. Try another mock for a fresh set of questions.' : 'Start with <b>' + esc(val(TAB_INFO[weak.id].t)) + '</b>. It will help you most.') + '</p></div><button type="button" id="mkNew">Another mock</button><button type="button" class="quiet" id="mkOut">Back to practice</button></div>';
+  $('#qcard').innerHTML = '<div class="qhead"><h3>How each part went</h3></div><p class="note">This is practice feedback, not an exam mark.</p><div class="mres">' + rows.map(function (r) {
+    return '<div class="mk m' + r.l + '"><b>' + esc(val(TAB_INFO[r.id].k)) + ': ' + esc(val(TAB_INFO[r.id].t)) + '</b><span class="mkv">' + W[r.l] + '</span>' + (r.again ? '<span class="why">You listened again before answering. In the exam that may affect your result.</span>' : '') + '<div class="row">' + r.i.map(function (i, k) { return '<button type="button" class="act sm" data-see="' + i + '">See the answer' + (r.i.length > 1 ? ' ' + (k + 1) : '') + '</button>'; }).join('') + (r.l < 2 ? '<button type="button" class="act sm primary" data-prac="' + r.id + '">Practise this</button>' : '') + '</div></div>';
+  }).join('') + '</div>';
+  $('#mkNew').addEventListener('click', function () { var b = M.back; startMock(); S.mock.back = b; }); $('#mkOut').addEventListener('click', function () { quitMock(); });
+  $$('[data-see]').forEach(function (b) { b.addEventListener('click', function () { M.i = +b.dataset.see; M.review = true; mockShow(); $('#mock').innerHTML = '<div class="mk-in"><div><h2>Looking back at part ' + (M.i + 1) + '</h2></div><button type="button" id="mkRes">Back to my results</button></div>'; $('#mkRes').addEventListener('click', function () { leaveQ(); mockEnd(); }); var nb = $('#nextBtn'); if (nb) nb.hidden = true; }); });
+  $$('[data-prac]').forEach(function (b) { b.addEventListener('click', function () { quitMock(b.dataset.prac); }); });
+  $('#mock').scrollIntoView({ block: 'start' });
 }
 
 /* ---------- feedback box and its floating prompt ----------
@@ -2545,7 +2630,8 @@ function boot() {
   $('#play').addEventListener('click', function () {
     Piano.unlock();
     if (S.playing) { Piano.stop(); return; }
-    stopMic(); playQ(S.tab);
+    stopMic(); if (S.mock && !S.q[S.tab].done) { S.mock.plays[S.mock.i] = (S.mock.plays[S.mock.i] || 0) + 1; renderMock(); }
+    playQ(S.tab);
   });
   document.addEventListener('keydown', function (e) {
     if ($('#fbk').open || (e.target.closest && e.target.closest('input,textarea,select,.fbk-btn,.fbk-tip'))) return;
