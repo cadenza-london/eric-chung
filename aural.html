@@ -252,6 +252,7 @@ footer a{color:var(--gold-d)}
 .devp pre{white-space:pre-wrap;font-size:.74rem;background:#fff;border:1px solid #F0E2A8;border-radius:8px;padding:.6rem;margin-top:.6rem;max-height:260px;overflow:auto}
 .devp label{display:inline-flex;gap:.35rem;align-items:center}
 
+.beta{display:inline-block;padding:.1em .6em;border-radius:99px;background:var(--mari);color:var(--ink);font-size:.9em;letter-spacing:.06em}
 /* feedback */
 .fbk-btn{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:70;display:inline-flex;align-items:center;gap:.45rem;min-height:46px;padding:0 1.05rem;border-radius:999px;background:var(--ebony);color:#FFF6E3;font-size:.86rem;font-weight:500;box-shadow:0 8px 22px -6px rgba(40,25,10,.55)}
 .fbk-btn:active{transform:scale(.97)}
@@ -272,8 +273,8 @@ footer a{color:var(--gold-d)}
 .fbk .pk{display:flex;flex-wrap:wrap;gap:.45rem}.fbk .pk label{position:relative;cursor:pointer}.fbk .pk input{position:absolute;opacity:0;inset:0;pointer-events:none}
 .fbk .pk span{display:flex;align-items:center;min-height:44px;padding:0 .9rem;border-radius:999px;border:1px solid var(--line);background:var(--paper2);font-size:.9rem}
 .fbk .pk input:checked+span{background:var(--mari-l);border-color:var(--mari-d)}.fbk .pk input:focus-visible+span{outline:2px solid var(--gold-d);outline-offset:2px}
-.fbk textarea,.fbk input[type=text],.fbk input[type=email]{width:100%;font:inherit;font-size:16px;color:inherit;background:#fff;border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem}
-.fbk textarea{min-height:96px;resize:vertical}.fbk .two{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.fbk textarea,.fbk select,.fbk input[type=text],.fbk input[type=email]{width:100%;font:inherit;font-size:16px;color:inherit;background:#fff;border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem}
+.fbk textarea{min-height:96px;resize:vertical}.fbk select{min-height:50px}.fbk [aria-invalid=true]{border-color:var(--bad)}.fbk .two{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
 .fbk .err{color:var(--bad);font-size:.88rem;margin-top:.6rem}.fbk .send{width:100%;min-height:50px;margin-top:1rem;border-radius:999px;background:linear-gradient(180deg,var(--mari-l),var(--mari));font-weight:500}
 .fbk .send:disabled{opacity:.6}.fbk .hp{position:absolute;left:-9999px}
 footer.wrap{padding-bottom:5.5rem}
@@ -311,7 +312,7 @@ footer.wrap{padding-bottom:5.5rem}
 
 <section class="wrap hero">
   <div>
-    <p class="eyebrow">Free aural practice · ABRSM-style · Grades 1–8</p>
+    <p class="eyebrow">Free aural practice <span class="beta">Beta</span> · ABRSM-style · Grades 1–8</p>
     <h1>Hear every note <em>as if you're in the room</em></h1>
     <p class="lede">A real concert grand, recorded note by note and placed around you, low notes to your left and high notes to your right. Pick your grade, choose a test and press play. Headphones give the best sound.</p>
   </div>
@@ -387,14 +388,14 @@ footer.wrap{padding-bottom:5.5rem}
 <button type="button" class="fbk-btn" id="fbkBtn" aria-haspopup="dialog">💬 Feedback</button>
 <div class="fbk-tip" id="fbkTip" role="status" hidden>
   <b>How is it going?</b>
-  <p>Grades 7 and 8 are brand new. Feel free to tell us what you like, or what we could make better.</p>
+  <p>This page is in beta and Grades 7 and 8 are brand new. Feel free to tell us what you like, or what we could make better.</p>
   <div><button type="button" class="fbk-a" id="fbkYes">Share feedback</button><button type="button" class="fbk-b" id="fbkNo">Not now</button></div>
 </div>
 <dialog class="fbk" id="fbk" aria-labelledby="fbkH">
   <button type="button" class="fbk-x" id="fbkX" aria-label="Close">×</button>
   <form id="fbkForm" novalidate>
     <h2 id="fbkH">What do you think?</h2>
-    <p>It takes under a minute. Good or bad, it all helps.</p>
+    <p>This page is in beta, so your feedback shapes what comes next.</p>
     <fieldset><legend>How are you finding it?</legend><div class="pk">
       <label><input type="radio" name="rating" value="Love it"><span>😍 Love it</span></label>
       <label><input type="radio" name="rating" value="It's OK"><span>🙂 It's OK</span></label>
@@ -409,10 +410,11 @@ footer.wrap{padding-bottom:5.5rem}
     </div></fieldset>
     <div style="margin-top:1rem"><label class="lab" for="fbkMsg">Your message</label><textarea id="fbkMsg" maxlength="2000" placeholder="Tell us anything…"></textarea></div>
     <div class="two" style="margin-top:.8rem">
-      <div><label class="lab" for="fbkName">Name (optional)</label><input type="text" id="fbkName" autocomplete="name" maxlength="80"></div>
-      <div><label class="lab" for="fbkMail">Email (optional)</label><input type="email" id="fbkMail" autocomplete="email" maxlength="120"></div>
+      <div><label class="lab" for="fbkName">Name</label><input type="text" id="fbkName" required autocomplete="name" maxlength="80"></div>
+      <div><label class="lab" for="fbkMail">Email</label><input type="email" id="fbkMail" required autocomplete="email" maxlength="120"></div>
     </div>
-    <p class="fine">Leave an email only if you would like a reply. Under 16? Please leave your name and email blank. We also see which grade and test you were on.</p>
+    <div style="margin-top:.8rem"><label class="lab" for="fbkGrade">Grade</label><select id="fbkGrade" required><option value="">Choose your grade</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Beginner, no grade yet</option><option>Above Grade 8</option><option>I'm a teacher or parent</option></select></div>
+    <p class="fine">Under 16? Please ask a parent or guardian to use their name and email. We use your details only to reply about your feedback. We also see which grade and test you were practising.</p>
     <label class="hp" aria-hidden="true">Leave empty<input type="text" id="fbkHp" tabindex="-1" autocomplete="off"></label>
     <p class="err" id="fbkErr" role="alert" hidden></p>
     <button type="submit" class="send" id="fbkSend">Send feedback</button>
@@ -2423,11 +2425,11 @@ var Feedback = (function () {
     e.preventDefault();
     var r = $('#fbkForm input[name=rating]:checked'), msg = $('#fbkMsg').value.trim(), mail = $('#fbkMail').value.trim(), btn = $('#fbkSend');
     if (!r && !msg) return err('Pick a face or write a few words first.');
-    if (mail && !$('#fbkMail').checkValidity()) return err('That email does not look right. You can also leave it blank.');
+    var miss = [['#fbkName', 'your name'], ['#fbkMail', 'a valid email'], ['#fbkGrade', 'your grade']].filter(function (f) { var el = $(f[0]), bad = !el.value.trim() || !el.checkValidity(); el.setAttribute('aria-invalid', String(bad)); return bad; });
+    if (miss.length) { err('Please add ' + miss.map(function (f) { return f[1]; }).join(' and ') + '.'); $(miss[0][0]).focus(); return; }
     if ($('#fbkHp').value) return done();
     $('#fbkErr').hidden = true; btn.disabled = true; btn.textContent = 'Sending…';
-    var data = { _subject: 'Aural practice feedback' + (r ? ': ' + r.value : ''), rating: r ? r.value : '', about: $$('#fbkForm input[name=about]:checked').map(function (x) { return x.value; }).join(', '), message: msg, name: $('#fbkName').value.trim(), grade: 'Grade ' + S.g, test: val(TAB_INFO[S.tab].t), answered: S.score.c + ' of ' + S.score.t + ' correct this visit' };
-    if (mail) data.email = mail;
+    var data = { _subject: 'Aural practice feedback' + (r ? ': ' + r.value : ''), rating: r ? r.value : '', about: $$('#fbkForm input[name=about]:checked').map(function (x) { return x.value; }).join(', '), message: msg, name: $('#fbkName').value.trim(), email: mail, grade: $('#fbkGrade').value, practising: 'Grade ' + S.g, test: val(TAB_INFO[S.tab].t), answered: S.score.c + ' of ' + S.score.t + ' correct this visit' };
     var late = new Promise(function (_, no) { setTimeout(function () { no(new Error('timeout')); }, 15000); });
     Promise.race([fetch('https://formspree.io/f/xpqydbyq', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) }), late])
       .then(function (x) { if (!x.ok) throw new Error(x.status); done(); })
