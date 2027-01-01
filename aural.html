@@ -298,6 +298,20 @@ footer a{color:var(--gold-d)}
 .fbk .err{color:var(--bad);font-size:.88rem;margin-top:.6rem}.fbk .send{width:100%;min-height:50px;margin-top:1rem;border-radius:999px;background:linear-gradient(180deg,var(--mari-l),var(--mari));font-weight:500}
 .fbk .send:disabled{opacity:.6}.fbk .hp{position:absolute;left:-9999px}
 footer.wrap{padding-bottom:7.5rem}
+/* library of real pieces */
+.lib{margin-top:2.6rem}.in-mock .lib{display:none}
+.lib h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.7rem,5vw,2.3rem);line-height:1.1}.lib h2:focus{outline:none}
+.lib-p{color:var(--ink2);max-width:62ch;margin:.5rem 0 1rem}
+.lib-f{margin-bottom:1rem}.lib-f .chipb{min-width:0;padding:0 .95rem;font-family:var(--sans);font-size:.95rem}.lib-f .chipb[aria-pressed="true"]{background:var(--gold-d);border-color:var(--gold-d);color:#fff}
+.lib-l{display:grid;gap:.8rem;margin-bottom:1rem}@media(min-width:860px){.lib-l{grid-template-columns:1fr 1fr;align-items:start}}
+.pc{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:1rem 1.1rem;min-width:0}
+.pc-h{display:flex;gap:.9rem;align-items:flex-start}.pc-h>div{min-width:0}
+.pc-p{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--gold-d);color:#fff;display:grid;place-items:center;cursor:pointer}.pc-p svg{width:22px;height:22px;fill:currentColor}.pc-p:focus-visible{outline:3px solid var(--gold-l);outline-offset:2px}
+.pc b{display:block;font-weight:600;line-height:1.3}.pc-c{color:var(--ink2);font-size:.95rem}.pc-m{color:var(--ink3);font-size:.88rem;margin-top:.15rem}
+.pc .sfold{margin-top:.8rem}.pc ul{margin:.7rem 0 .2rem;padding-left:1.1rem;font-size:.95rem;color:var(--ink2)}.pc li{margin-bottom:.35rem}
+.eng{margin-top:.7rem;background:#fff;border:1px solid var(--line);border-radius:12px;padding:.7rem;overflow-x:auto}.eng img{display:block;width:100%;height:auto}.eng+.note{margin-top:.5rem}
+.pc a,.real a{color:var(--gold-d);font-weight:500}.real{margin:.8rem 0 0}
+.swp{display:none}@media(max-width:600px){.eng img{min-width:560px}.swp{display:inline}}
 </style>
 <script type="application/ld+json">
 {
@@ -388,6 +402,15 @@ footer.wrap{padding-bottom:7.5rem}
 
   <section class="qcard" id="qcard" aria-live="polite"></section>
 
+  <section class="lib" id="lib" aria-labelledby="libH" hidden>
+    <h2 id="libH" tabindex="-1">The real pieces</h2>
+    <p class="lib-p">The listening test mixes new music with extracts from these real piano pieces. Play them, follow the score, and open the full piece. The composers' names and the features give away answers, so try the test first.</p>
+    <div class="chips lib-f" id="libF" role="group" aria-label="Period"></div>
+    <div class="lib-l" id="libL"></div>
+    <div class="row"><button type="button" class="act" id="libAll" hidden></button></div>
+    <p class="note" style="margin-top:.9rem">Every piece is out of copyright. Scores: Mutopia Project, free to use (public domain, CC0).</p>
+  </section>
+
 </main>
 
 <section class="cta">
@@ -405,7 +428,7 @@ footer.wrap{padding-bottom:7.5rem}
 </section>
 <footer class="wrap">
   © 2026 Cadenza London Music Academy · <a href="https://cadenza-london.com/">cadenza-london.com</a> · <a href="mailto:music@cadenza-london.com">music@cadenza-london.com</a><br>
-  Piano sound: Salamander Grand Piano by Alexander Holm, CC BY 3.0. Original practice material in the style of the ABRSM aural tests. Grades 6–8 follow the ABRSM Practical Grades requirements for 2027 &amp; 2028; Trinity's Grade 6–8 aural tests are different. ABRSM is not affiliated with this page.
+  Piano sound: Salamander Grand Piano by Alexander Holm, CC BY 3.0. Practice material is original, in the style of the ABRSM aural tests, except for the out-of-copyright pieces listed under “The real pieces” (scores from the <a href="https://www.mutopiaproject.org/">Mutopia Project</a>). Grades 6–8 follow the ABRSM Practical Grades requirements for 2027 &amp; 2028; Trinity's Grade 6–8 aural tests are different. ABRSM is not affiliated with this page.
 </footer>
 
 <button type="button" class="fbk-btn" id="fbkBtn" aria-haspopup="dialog" aria-label="Give Eric your feedback"><img src="images/brand/eric-avatar.jpg" alt="" width="66" height="66"><span>Feedback</span></button>
@@ -446,6 +469,7 @@ footer.wrap{padding-bottom:7.5rem}
   <div id="fbkDone" hidden><h2 tabindex="-1" id="fbkDoneH">Thank you!</h2><p class="fine">Your feedback is on its way to us. Happy practising.</p><button type="button" class="send" id="fbkBack">Back to practice</button></div>
 </dialog>
 
+<script src="aural/pieces.js"></script>
 <script>window.CADENZA_SAMPLE_BASE="aural/piano/";</script>
 <script>
 'use strict';
@@ -1092,7 +1116,7 @@ function genPulseWhy(meter, g) {
 }
 
 /* ---------- D. Listening — an original piece composed to order ---------- */
-var PERIOD = { baroque: 'Baroque (c.1600–1750)', classical: 'Classical (c.1750–1820)', romantic: 'Romantic (c.1820–1900)', modern: '20th century' };
+var PERIOD = { baroque: 'Baroque (c.1600–1750)', classical: 'Classical (c.1750–1820)', romantic: 'Romantic (c.1820–1900)', modern: '20th century', impressionist: 'Impressionist (c.1890–1920)' };
 var DYN_OPT = { f: 'Loud (forte)', p: 'Quiet (piano)', cresc: 'Gets gradually louder (crescendo)', dim: 'Gets gradually quieter (diminuendo)', fp: 'Loud, then suddenly quiet', pf: 'Quiet, then suddenly loud' };
 var DYN_WHY = { f: 'Strong, full tone from start to finish.', p: 'Soft and gentle all the way through.', cresc: 'Each phrase grew stronger than the last.', dim: 'The sound faded away bar by bar.', fp: 'Halfway through, the volume dropped at once, with no gradual fade.', pf: 'Halfway through, it burst out loudly at once.' };
 var ART_OPT = { legato: 'Smooth and connected (legato)', staccato: 'Short and detached (staccato)' };
@@ -1285,6 +1309,67 @@ function composeListening(g, fix) {
     about: 'An original piece in a ' + PERIOD[style].replace(/ \(.*\)/, '') + ' style, ' + (mode === 'none' ? 'in whole-tone harmony' : 'in ' + K.n) + ', ' + meter + ' time, ' + bars + ' bars.'
   };
 }
+
+/* ---------- Real pieces ----------
+   Extracts from out-of-copyright piano music (aural/pieces.js). Every answer is written for that extract and true of it as played here. */
+var MOOD_NOT = {
+  'Playful and light-hearted': ['Sad and mournful', 'Solemn, like a funeral march', 'Dreamy and still'],
+  'Restless and driving': ['Calm and peaceful', 'Dreamy and still', 'Grand and stately'],
+  'Calm and peaceful': ['Agitated and stormy', 'Bold and triumphant', 'Crisp and march-like'],
+  'Graceful and gentle': ['Agitated and stormy', 'Dark and creeping', 'Bold and triumphant'],
+  'Lively and march-like': ['Calm and peaceful', 'Sad and mournful', 'Dreamy and still'],
+  'Solemn, like a funeral march': ['Playful and light-hearted', 'Light and scurrying', 'Graceful and dance-like'],
+  'Graceful and dance-like': ['Solemn, like a funeral march', 'Agitated and stormy', 'Dark and creeping'],
+  'Sad and mournful': ['Playful and light-hearted', 'Bold and triumphant', 'Crisp and march-like'],
+  'Gently rocking, like a boat': ['Crisp and march-like', 'Bold and triumphant', 'Agitated and stormy'],
+  'Dreamy and tender': ['Crisp and march-like', 'Agitated and stormy', 'Dark and creeping'],
+  'Crisp and march-like': ['Dreamy and tender', 'Sad and mournful', 'Gently rocking, like a boat'],
+  'Light and scurrying': ['Calm and peaceful', 'Solemn, like a funeral march', 'Dreamy and still'],
+  'Dark and creeping': ['Playful and light-hearted', 'Bold and triumphant', 'Graceful and dance-like'],
+  'Dreamy and still': ['Crisp and march-like', 'Agitated and stormy', 'Playful and light-hearted']
+};
+var FORM_OPT = { binary: 'Binary (A B): two different sections', ternary: 'Ternary (A B A): the opening comes back at the end', rondo: 'Rondo (A B A C A): the opening keeps returning' };
+var Q_FROM = { dyn: 1, dynx: 2, art: 1, tempo: 2, tonal: 3, tonalq: 3, tonalb: 3, tonalx: 6, char: 4, period: 5, periodx: 5, tex: 6, form: 6 };
+function pieceQs(P, g) {
+  var Q = [];
+  function add(id, title, q, ans, pool, why, keep) {
+    var o = pool.filter(function (x) { return x !== ans; }); if (!keep) o = shuffle(o);
+    Q.push({ id: id, title: title, q: q, answer: ans, options: keep ? pool : shuffle([ans].concat(o.slice(0, 3))), why: why });
+  }
+  Object.keys(P.q).forEach(function (k) {
+    if (Q_FROM[k] > g) return;
+    var a = P.q[k][0], why = P.q[k][1], MM = ['Major', 'Minor'];
+    if (k === 'dyn') { if (g === 1 && !/^(f|p|cresc|dim)$/.test(a)) return; add('dyn', 'Dynamics', 'How loud is the music?', DYN_OPT[a], (g === 1 || a !== 'fp' ? ['f', 'p', 'cresc', 'dim'] : ['f', 'p', 'cresc', 'fp']).map(function (x) { return DYN_OPT[x]; }), why); }
+    if (k === 'dynx') add('dyn', 'Dynamics', 'How loud is the music?', a, [a, 'Quiet all the way through', 'Loud all the way through', 'One long crescendo'], why);
+    if (k === 'art') add('art', 'Articulation', 'How are the notes played?', ART_OPT[a], [ART_OPT.legato, ART_OPT.staccato], why);
+    if (k === 'tempo') add('tempo', 'Tempo', 'What happens to the speed?', TEMPO_OPT[a], a === 'rit' ? [TEMPO_OPT.fast, TEMPO_OPT.rit, TEMPO_OPT.accel] : [TEMPO_OPT.fast, TEMPO_OPT.slow, TEMPO_OPT.rit, TEMPO_OPT.accel], why);
+    if (k === 'tonal') add('tonal', 'Tonality', 'Is it in a major or a minor key?', a === 'major' ? 'Major' : 'Minor', MM, why);
+    if (k === 'tonalq') add('tonal', 'Tonality', 'Does it begin and end in a major or a minor key?', a, MM, why);
+    if (k === 'tonalb') add('tonal', 'Tonality', 'Does it begin in a major or a minor key?', a, MM, why);
+    if (k === 'tonalx') add('tonal', 'Tonality', 'What happens to the key?', a, ['Major throughout', 'Minor throughout', 'Minor, moving to major', 'Major, moving to minor'], why);
+    if (k === 'char') add('char', 'Character', 'Which words best describe the mood?', a, [a].concat(MOOD_NOT[a]), why);
+    if (k === 'period') add('period', 'Style and period', 'When might this music have been written?', PERIOD[a], [PERIOD.baroque, PERIOD.classical, PERIOD.romantic, PERIOD.modern], why);
+    if (k === 'periodx') add('period', 'Style and period', 'When might this music have been written?', a, [PERIOD.baroque, PERIOD.classical, PERIOD.romantic, a], why);
+    if (k === 'tex') add('tex', 'Texture', 'How are the parts arranged?', TEX_OPT[a] || a, TEX_OPT[a] ? [TEX_OPT.melody, TEX_OPT.contrapuntal, TEX_OPT.chordal] : [a, TEX_OPT.melody, TEX_OPT.contrapuntal, TEX_OPT.chordal], why);
+    if (k === 'form') add('form', 'Structure', 'How is the piece built?', FORM_OPT[a], [FORM_OPT.binary, FORM_OPT.ternary, FORM_OPT.rondo], why);
+  });
+  var order = ['dyn', 'art', 'tempo', 'tonal', 'char', 'period', 'tex', 'form'];
+  return Q.sort(function (a, b) { return order.indexOf(a.id) - order.indexOf(b.id); });
+}
+function pieceEvents(P) { return P.ev.map(function (e) { return { m: e[0], b: e[1], d: e[2], v: e[3] }; }); }
+function pieceTempo(P) { return P.rit ? function (b) { return b <= P.rit[0] ? 1 : Math.max(P.rit[1], 1 - (1 - P.rit[1]) * (b - P.rit[0]) / 4); } : null; }
+function pieceName(P) { return P.title + (P.cat ? ', ' + P.cat : ''); }
+function pieceList() { return window.AURAL_PIECES || []; }
+function piecesFor(g) { var need = g <= 2 ? 2 : g === 8 ? 5 : 3; return pieceList().filter(function (P) { return pieceQs(P, g).length >= need; }); }
+var pieceBag = {};
+function realPiece(g) {
+  var all = piecesFor(g); if (!all.length) return null;
+  var bag = pieceBag[g]; if (!bag || !bag.length) bag = pieceBag[g] = shuffle(all);        // every piece once before any comes back
+  var P = bag.pop();
+  return { kind: 'listen', real: P, bpm: P.bpm, tempoAt: pieceTempo(P), events: pieceEvents(P), questions: pieceQs(P, g), meter: P.meter,
+    about: 'This was ' + pieceName(P) + ', by ' + P.by + ' (' + P.dates + '), ' + (/^\d/.test(P.year) ? 'written in ' : /^c/.test(P.year) ? 'written ' : '') + P.year + '. ' + P.key + ', ' + P.meter + ' time.' };
+}
+function genListen(g) { return (Math.random() < (g >= 4 ? 0.6 : 0.35) && realPiece(g)) || composeListening(g); }
 
 /* ---------- GRADES 6–8 ----------
    Written against the "Aural test requirements" in ABRSM's Piano Practical Grades Qualification Specification 2027 & 2028.
@@ -1629,7 +1714,7 @@ function genChord(g) {
   };
 }
 
-var GEN = { pulse: genPulse, echo: genEcho, sight: genSight, change: genChange, rhythm: genRhythmQ, listen: composeListening, cadence: genCadence, modulation: genModulation, intervals: genInterval, chords: genChord };
+var GEN = { pulse: genPulse, echo: genEcho, sight: genSight, change: genChange, rhythm: genRhythmQ, listen: genListen, cadence: genCadence, modulation: genModulation, intervals: genInterval, chords: genChord };
 
 /* =====================================================================
    6. NOTATION (SVG, treble clef)   7. MICROPHONE + pitch   8. APP
@@ -2036,7 +2121,11 @@ function markOptions(root, chosen, answer) {
   });
 }
 function nextRow(extra) { return '<div class="row">' + (extra || '') + '<button type="button" class="act primary next" id="nextBtn">' + (S.mock ? (S.mock.i < S.mock.steps.length - 1 ? 'Next part →' : 'See how I did →') : setOf(S.tab).list.length >= 10 && setOf(S.tab).pos === 9 ? 'Start a new set of 10 →' : 'Next question →') + '</button></div>'; }
-function scoreFold(q) { return '<details class="sfold"><summary>See the score (' + q.score.bars + ' bars)</summary>' + Notation.full(q.score, q.score.back ? 'After B, the opening A returns unchanged' : 'The score') + '</details>'; }
+var MUTOPIA = 'https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=';
+function engraving(P) {
+  return '<details class="sfold"><summary>See the score</summary><div class="eng" tabindex="0" role="group" aria-label="Score, scroll sideways on a small screen"><img loading="lazy" src="aural/pieces/' + P.id + '.svg" alt="Score of ' + esc(pieceName(P)) + ', ' + esc(P.bars.toLowerCase()) + '" style="aspect-ratio:' + P.ar + (P.ar > 4 ? ';min-width:920px' : '') + '"></div><p class="note"><span class="swp">Swipe sideways to see the whole line. </span>' + esc(P.bars) + '. Dots at the end mean the piece carries on. Engraved by ' + esc(P.eng) + ' for the Mutopia Project.</p></details>';
+}
+function scoreFold(q) { if (q.real) return engraving(q.real) + '<p class="real"><a href="' + MUTOPIA + q.real.mid + '" target="_blank" rel="noopener">Full piece and sheet music ↗</a> · <a href="#lib">All ' + pieceList().length + ' real pieces</a></p>'; return '<details class="sfold"><summary>See the score (' + q.score.bars + ' bars)</summary>' + Notation.full(q.score, q.score.back ? 'After B, the opening A returns unchanged' : 'The score') + '</details>'; }
 function wireNext() { var n = $('#nextBtn'); if (n) n.addEventListener('click', nextQ); }
 
 function playQ(id, o) {
@@ -2475,7 +2564,7 @@ function cardDescribe(q, el) {
     $('#againBtn').addEventListener('click', function () { playQ('listen'); });
     $('#descChk').addEventListener('click', function () {
       if (q.done) return; q.done = true;
-      var n = $$('.desc input:checked', el).length, ok = n >= 5; record(ok, ok ? 2 : n >= 3 ? 1 : 0); $$('.desc input', el).forEach(function (x) { x.disabled = true; }); $('#descChk').hidden = true;
+      var n = $$('.desc input:checked', el).length, ok = n >= Math.min(5, Qs.length); record(ok, ok ? 2 : n >= 3 ? 1 : 0); $$('.desc input', el).forEach(function (x) { x.disabled = true; }); $('#descChk').hidden = true;
       $('#fb2').innerHTML = '<div class="fb ' + (ok ? 'ok' : 'mid') + '"><b>' + n + ' of ' + Qs.length + ' features.</b><span class="why">' + (ok ? 'A full description.' : 'Play it again and listen for the ones you missed. Texture, structure, character and style are the best places to start.') + ' ' + esc(q.about) + ' This is a practice guide, not an official mark.</span></div>' + scoreFold(q) + nextRow().replace('Next question', 'Next piece');
       wireNext();
     });
@@ -2496,6 +2585,35 @@ function cardSimple(q, el) {
     });
   });
 }
+
+/* ---------- library of real pieces ---------- */
+var Lib = (function () {
+  var NAMES = [['all', 'All'], ['baroque', 'Baroque'], ['classical', 'Classical'], ['romantic', 'Romantic'], ['late', '1888 onwards']], on = 'all', now = null, whole = false;
+  var STOP_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg>', PL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
+  var SHOW = ['inv8', 'turca', 'chop20', 'tmarch', 'halling', 'clair'];        // one or two from each period until the full list is opened
+  function group(P) { return /^(baroque|classical|romantic)$/.test(P.period) ? P.period : 'late'; }
+  function face(b, play) { b.innerHTML = play ? STOP_SVG : PL; b.setAttribute('aria-label', (play ? 'Stop ' : 'Play ') + b.dataset.t); }
+  function draw() {
+    var F = pieceList().filter(function (P) { return on === 'all' || group(P) === on; }), L = whole || on !== 'all' ? F : SHOW.map(function (i) { return F.filter(function (P) { return P.id === i; })[0]; }).filter(Boolean); now = null;
+    $('#libAll').hidden = L.length === F.length; $('#libAll').textContent = 'Show all ' + F.length + ' pieces';
+    $('#libF').innerHTML = NAMES.map(function (n) { return '<button type="button" class="chipb" data-f="' + n[0] + '" aria-pressed="' + (n[0] === on) + '">' + n[1] + '</button>'; }).join('');
+    $('#libL').innerHTML = L.map(function (P) {
+      return '<article class="pc" id="pc-' + P.id + '"><div class="pc-h"><button type="button" class="pc-p" data-id="' + P.id + '" data-t="' + esc(P.title) + '" aria-label="Play ' + esc(P.title) + '">' + PL + '</button><div><b>' + esc(P.title) + '</b><p class="pc-c">' + esc(P.by) + ' (' + esc(P.dates) + ')</p><p class="pc-m">' + [P.cat, P.year, P.key, P.meter].filter(Boolean).map(esc).join(' · ') + '</p></div></div>' +
+        engraving(P) + '<details class="sfold"><summary>What to listen for</summary><ul>' + pieceQs(P, 8).map(function (Q) { return '<li><strong>' + esc(Q.title) + ':</strong> ' + esc(Q.answer) + '. ' + esc(Q.why) + '</li>'; }).join('') + '</ul></details><p class="real"><a href="' + MUTOPIA + P.mid + '" target="_blank" rel="noopener">Full piece and sheet music ↗</a></p></article>';
+    }).join('');
+    $$('#libF .chipb').forEach(function (b) { b.addEventListener('click', function () { if (now) Piano.stop(); on = b.dataset.f; draw(); $('#libF [data-f="' + on + '"]').focus(); }); });
+    $$('#libL .pc-p').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (now === b) { Piano.stop(); return; }
+        leaveQ(); var P = pieceList().filter(function (x) { return x.id === b.dataset.id; })[0];
+        var pr = Piano.playSeq(pieceEvents(P), { bpm: P.bpm, tempoAt: pieceTempo(P) }); now = b; face(b, true);
+        pr.then(function () { if (now === b) now = null; face(b, false); });
+      });
+    });
+  }
+  if (pieceList().length) { $('#lib').hidden = false; $('#libAll').addEventListener('click', function () { if (now) Piano.stop(); whole = true; draw(); $('#libH').focus({ preventScroll: true }); }); $('#libH').textContent = 'The ' + pieceList().length + ' real pieces'; draw(); }
+  return { draw: draw };
+})();
 
 /* ---------- mock aural test ----------
    Every test for the grade, once, in syllabus order, with no hints. Results are in words, never marks. */
