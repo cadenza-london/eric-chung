@@ -304,7 +304,7 @@ footer a{color:var(--gold-d)}
 footer.wrap{padding-bottom:7.5rem}
 /* the guide: what is happening now, always on screen while a test with a count-in plays */
 .cue{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:75;width:min(660px,calc(100vw - 24px));background:#2E2420;color:#FFF6E6;border:2px solid var(--mari);border-radius:22px;padding:.9rem 1.1rem 1rem;box-shadow:0 22px 50px -14px rgba(40,20,0,.7)}
-.cue[hidden]{display:none}.cue.sing{background:#1F5A3A;border-color:#7FD3A0}
+.cue[hidden]{display:none}.cue.sing{background:#1F5A3A;border-color:#7FD3A0}.cue.go{animation:cueGo .55s ease-out 3}@keyframes cueGo{0%{box-shadow:0 0 0 0 rgba(80,210,130,.95),0 22px 50px -14px rgba(40,20,0,.7)}100%{box-shadow:0 0 0 26px rgba(80,210,130,0),0 22px 50px -14px rgba(40,20,0,.7)}}@media(min-width:621px){.cue.go .cue-w b{font-size:2rem}}@media(prefers-reduced-motion:reduce){.cue.go{animation:none}}
 .cue-t{display:flex;align-items:center;gap:1rem}.cue-n{flex:none;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--mari);color:var(--ink);font-size:2.5rem;font-weight:600;line-height:1}
 .cue.sing .cue-n{background:#C9F2D8;color:#14452B}.cue-n.hit{animation:cueHit .28s ease-out}@keyframes cueHit{0%{transform:scale(1.16)}100%{transform:none}}
 .cue-w{min-width:0;flex:1}.cue-w b{display:block;font-family:var(--serif);font-size:1.65rem;font-weight:600;line-height:1.1}.cue-w span{display:block;font-size:.98rem;color:#F0DFC4;margin-top:.15rem}.cue.sing .cue-w span{color:#DDF5E6}
@@ -2211,7 +2211,7 @@ var Cue = (function () {
   var cur = null, state = null;
   function show(o) {
     state = o.state || 'busy';
-    var box = $('#cue'); box.hidden = false; document.body.classList.add('has-cue'); box.classList.toggle('sing', !!o.sing);
+    var box = $('#cue'); box.hidden = false; document.body.classList.add('has-cue'); box.classList.toggle('sing', !!o.sing); box.classList.remove('go'); if (/^Start singing now/.test(o.t)) { void box.offsetWidth; box.classList.add('go'); }
     $('#cueB').textContent = o.t; $('#cueS').textContent = o.s || ''; num(o.n || '');
     $('#cueK').hidden = !o.keys; $('#cueD').hidden = !o.dots;
     if (o.dots) $('#cueD').innerHTML = o.dots.map(function (b, i) { return '<i' + (b && i ? ' class="bar"' : '') + '></i>'; }).join('');
@@ -2253,7 +2253,7 @@ var Cue = (function () {
     [0].concat(two ? [one + 2] : []).forEach(function (o, k) {
       /* no counting here: once the music starts, keeping the beat is part of the test */
       out.push({ b: at + o, fn: function () {
-        show(mode === 'sing' ? { t: 'Sing now!', s: q.g === 6 ? 'Sing the melody in the score. The piano plays along.' : 'Sing your part in the score. The piano plays the other part.', sing: 1, n: '🎤', btn: STOP }
+        show(mode === 'sing' ? { t: 'Start singing now!', s: q.g === 6 ? 'Sing the melody in the score. The piano plays along.' : 'Sing your part in the score. The piano plays the other part.', sing: 1, n: '🎤', btn: STOP }
           : { t: two ? (k ? 'Listen: second time' : 'Listen: first time') : 'Listen', s: q.done ? 'Compare it with your answer.' : q.kind === 'change' ? (k ? 'What is different from the first time?' : 'Remember this one.') : q.kind === 'sight' ? 'This is how your part goes with the piano.' : 'Do not sing yet.', n: '♪', btn: STOP });
       } });
       if (!k && two) out.push({ b: at + one + 0.02, fn: function () { show({ t: 'Short gap', s: 'The same music comes again.', n: '…', btn: STOP }); if (q.kind === 'change') $('#cueS').textContent = 'The second playing comes next.'; } });
@@ -2270,7 +2270,7 @@ var Cue = (function () {
     show({ t: acc ? 'Ready to sing?' : 'Your turn', s: acc ? 'Press the button. You get ready beats first, then you sing.' : q.kind === 'sight' ? 'Press the button, then sing the notes in the score, in your own time.' : 'Press the button, then sing back what you heard.', n: '🎤', keys: 1, sing: !acc,
       btn: [acc ? 'Start' : '🎤 Start singing', function () { if (acc) singWith(q); else beginSing(q); }] }); mark();
   }
-  function singing(q) { cur = q; show({ t: 'Sing now!', s: 'The microphone is listening. Stop when you finish.', n: '🎤', sing: 1, btn: ['■ I have finished', function () { finishSing(q); }] }); }
+  function singing(q) { cur = q; show({ t: 'Start singing now!', s: 'The microphone is listening. Stop when you finish.', n: '🎤', sing: 1, btn: ['■ I have finished', function () { finishSing(q); }] }); }
   /* a question that has not been heard yet: the play button pulses, and if it has scrolled off the top the guide offers it */
   function prompt() {
     var q = S.q[S.tab], need = !!q && !q.done && !q.ui.played && !S.playing && !Mic.on && !document.body.classList.contains('mock-end');
@@ -2285,7 +2285,7 @@ var Cue = (function () {
   var HEAR = { pulse: 'Tap the pad on every beat.', rhythm: 'Tap it back when the music stops.', cadence: 'How does the phrase end?', modulation: 'Which key does it reach?', listen: 'Listen to the whole piece.' };
   function playing(q) { if (above()) show({ state: 'play', t: 'Listen', s: HEAR[q.kind] || 'Listen carefully.', n: '♪', btn: STOP }); }
   function ended() { if (state === 'play') hide(); }
-  function starting(q) { cur = q; show({ t: 'Starting the microphone…', s: 'Tap Allow if you are asked. Wait for “Sing now!”', n: '🎤', btn: STOP }); }
+  function starting(q) { cur = q; show({ t: 'Starting the microphone…', s: 'Tap Allow if you are asked. Wait for “Start singing now!”', n: '🎤', btn: STOP }); }
   return { starting: starting, prompt: prompt, playing: playing, ended: ended, plan: plan, turn: turn, singing: singing, hide: hide };
 })();
 function singWith(q) {
@@ -2524,7 +2524,7 @@ function beginSing(q, withPiano) {
     drawLane(q);
   }).then(function () {
     var b = $('#recBtn'); b.classList.add('rec'); b.textContent = '■ Stop'; $('#lvl').hidden = false;
-    $('#liveC').textContent = q.ui.hold ? 'Wait for the ready beats…' : 'Listening… sing now.'; if (!withPiano) Cue.singing(q);
+    $('#liveC').textContent = q.ui.hold ? 'Wait for the ready beats…' : 'Start singing now! I am listening…'; if (!withPiano) Cue.singing(q);
   }).catch(function (e) {
     if (e && e.message === 'cancelled') return 'cancelled';
     var n = e && e.name, ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform || '') && navigator.maxTouchPoints > 1);
